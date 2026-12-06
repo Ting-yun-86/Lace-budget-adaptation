@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "phase": "scaffold_only",
+  "protocol": "v2.2",
+  "budget": {"BE": 150, "BM": 750, "r": 5},
+  "note": "工程示例，未冻结；不自动触发科学实验"
+}
