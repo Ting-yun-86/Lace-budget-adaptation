@@ -1,0 +1,32 @@
+# LACE Budget Adaptation
+
+异构昂贵约束多目标优化的 LLM 自动算法设计工作区。
+
+当前阶段：总体协议 v2.2 已归档，尚未执行 M0 或科学实验。现有代码仅建立追溯基础设施，不实现求解器。
+
+## 目录
+
+- `docs/plan_v2.2.md`：总体研究协议。
+- `docs/worklog.md`：工作记录与验证结果。
+- `configs/`：可版本化配置，示例不代表正式冻结值。
+- `src/`：后续模块源码。
+- `scripts/trace_run.py`：创建运行清单、封存账本与结果指纹。
+- `tests/`：追溯工具测试。
+- `runs/<run_id>/`：小型运行清单、预算账本和结果；完成后单独提交。
+- `artifacts/`：不进入 Git 的大文件，后续通过持久存储 URI 和 SHA256 引用。
+
+## 开发与实验流程
+
+1. 在工作分支修改模块，运行 `python -m unittest discover -s tests -v`。
+2. 更新工作日志，提交源码和配置。实际运行前工作树必须干净。
+3. `python scripts/trace_run.py start --config configs/example.json --seed 17`
+4. 在输出的运行目录填写 `ledger.jsonl` 和 `result.json`。本命令不自动运行实验，不生成真实账本。
+5. `python scripts/trace_run.py seal --run-id <run_id> --status completed`
+6. 审查数据后，将该运行目录及工作日志提交，推送到 GitHub。
+
+运行清单保存源码提交 SHA、配置 SHA256、种子、Python/平台、起止时间和结果文件 SHA256。结果提交通过 manifest 指向运行时的源码提交，避免把结果提交本身误记为源码版本。
+
+`completed` 只表示记录封存状态，不代表科学验收通过。算法失败使用 `algorithm_failed`，基础设施未决使用 `unresolved`，二者不能混同。运行工具目前按单写入者使用，不是并发评价执行器；完整计费、恢复和预算防超支将在 M1 实现。
+
+不要提交密钥、原始大数据或模型权重。脱敏后的提示与响应在后续设计模块纳入版本化记录。GitHub 仓库承载协作与追溯；昂贵优化实验的云端计算资源需另行配置。
+
