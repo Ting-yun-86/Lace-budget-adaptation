@@ -1,0 +1,10 @@
+[
+  {"id":"U01","item":"其他设备、云端及聊天中的结果接触与提示修改历史","state":"unknown","blocks":"未使用验证/测试资格；不阻止开发","resolution":"补充有范围和时间的人工声明及可访问记录","owner":"研究负责人"},
+  {"id":"U02","item":"其余 MW/LIRCMOP 成员的完整运行与使用历史","state":"not_proven","blocks":"对应成员的未见资格","resolution":"按拟选成员继续核查运行和报告；协议列名不能证明已运行或未运行","owner":"M0 后续审计"},
+  {"id":"U03","item":"所有历史阶段累计成本、prepared/unknown 请求和缓存复用","state":"not_reconciled","blocks":"历史总成本精确结论；不阻止 M1 开发","resolution":"需要时按原单位逐请求对账，禁止把 FE 直接折算为新 MEC/EEC 成本","owner":"历史账本审计"},
+  {"id":"U04","item":"MEC/EEC 独立评价、预算保护和标签隔离","state":"requires_implementation","blocks":"M1 验收和后续真实工程小试；不阻止开始 M1","resolution":"分组独立接口、可信账本、缓存与末批合成测试","owner":"M1"},
+  {"id":"U05","item":"参考前沿、目标尺度、边界容差和全部候选数值一致性","state":"requires_validation","blocks":"M1 数值验收及正式 HV 比较","resolution":"固定实现和参考数据哈希，独立核对公式/目标/约束，不读取未解封测试成绩","owner":"M1"},
+  {"id":"U06","item":"历史依赖实际安装版本和上游一致性","state":"partially_known","blocks":"精确复现历史环境的主张","resolution":"requirements 仅为声明；核对具体运行环境与源码版本后再声称复现","owner":"M1/历史复现"},
+  {"id":"U07","item":"旧源码和完整材料的再分发许可","state":"not_fully_verified","blocks":"直接公开复制相关源码/原文","resolution":"保留来源与哈希；源码头注明研究使用及致谢，正式复制前核查适用许可","owner":"源码接入"},
+  {"id":"U08","item":"未逐份阅读的归档内容及索引覆盖范围外材料","state":"not_exhaustive","blocks":"全部历史均已审计的声明","resolution":"1021 个归档文件仅完成完整性校验，按具体历史问题继续定向阅读","owner":"M0 后续审计"}
+]

@@ -3,63 +3,103 @@
     "id": "eoh",
     "logical_root": "EoH",
     "available": true,
-    "coverage": "inventory_and_selected_review",
+    "coverage": "targeted_content_review_plus_limited_inventory",
     "license_status": "unknown",
     "external_history": "unknown",
-    "inventory_limit_reached": true
+    "inventory_limit_reached": true,
+    "reviewed_evidence_ids": [
+      "E1",
+      "E2",
+      "R01",
+      "R10",
+      "R11"
+    ]
   },
   {
     "id": "nnml",
     "logical_root": "NNML",
     "available": true,
-    "coverage": "inventory_and_selected_review",
+    "coverage": "targeted_content_review_plus_limited_inventory",
     "license_status": "unknown",
     "external_history": "unknown",
-    "inventory_limit_reached": false
+    "inventory_limit_reached": false,
+    "reviewed_evidence_ids": [
+      "R06"
+    ]
   },
   {
     "id": "nnml_llm",
     "logical_root": "NNML-LLM",
     "available": true,
-    "coverage": "inventory_and_selected_review",
+    "coverage": "targeted_content_review_plus_limited_inventory",
     "license_status": "unknown",
     "external_history": "unknown",
-    "inventory_limit_reached": true
+    "inventory_limit_reached": true,
+    "reviewed_evidence_ids": [
+      "E3",
+      "E4",
+      "R04",
+      "R05",
+      "R12"
+    ]
   },
   {
     "id": "archive",
     "logical_root": "NNML-LLM_archive_20261025",
     "available": true,
-    "coverage": "inventory_and_selected_review",
+    "coverage": "targeted_content_review_plus_limited_inventory",
     "license_status": "unknown",
     "external_history": "unknown",
-    "inventory_limit_reached": true
+    "inventory_limit_reached": true,
+    "reviewed_evidence_ids": [
+      "R02",
+      "R03",
+      "R13"
+    ]
   },
   {
     "id": "old_experiment",
     "logical_root": "1_R/experiment",
     "available": true,
-    "coverage": "inventory_and_selected_review",
+    "coverage": "targeted_content_review_plus_limited_inventory",
     "license_status": "unknown",
     "external_history": "unknown",
-    "inventory_limit_reached": true
+    "inventory_limit_reached": true,
+    "reviewed_evidence_ids": [
+      "R07"
+    ]
   },
   {
     "id": "old_experiment_v2",
     "logical_root": "1_R/experiment_v2",
     "available": true,
-    "coverage": "inventory_and_selected_review",
+    "coverage": "targeted_content_review_plus_limited_inventory",
     "license_status": "unknown",
     "external_history": "unknown",
-    "inventory_limit_reached": true
+    "inventory_limit_reached": true,
+    "reviewed_evidence_ids": [
+      "E5",
+      "R08"
+    ]
   },
   {
     "id": "behavior_audit",
     "logical_root": "1_R/behavior_audit",
     "available": true,
-    "coverage": "inventory_and_selected_review",
+    "coverage": "targeted_content_review_plus_limited_inventory",
     "license_status": "unknown",
     "external_history": "unknown",
-    "inventory_limit_reached": false
+    "inventory_limit_reached": false,
+    "reviewed_evidence_ids": [
+      "R09"
+    ]
+  },
+  {
+    "id": "m0_audit",
+    "logical_root": "lace-budget-adaptation",
+    "available": true,
+    "coverage": "derived_checks",
+    "license_status": "project_generated",
+    "external_history": "not_applicable"
   }
 ]

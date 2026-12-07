@@ -11,9 +11,9 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "reported_in_historical_index",
-    "results_seen": "unknown",
-    "design_use": "calibration_protocol",
+    "executed": "saved_metadata_verified",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
     "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
@@ -21,6 +21,13 @@
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03",
+      "R04",
+      "R14",
+      "R01",
+      "R14"
     ]
   },
   {
@@ -59,16 +66,19 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "unknown",
-    "results_seen": "unknown",
-    "design_use": "unknown",
-    "role": "pending",
+    "executed": "reported_in_analyzed_history",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
+    "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
     "unknowns": [
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03"
     ]
   },
   {
@@ -83,16 +93,21 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "unknown",
-    "results_seen": "unknown",
-    "design_use": "unknown",
-    "role": "pending",
+    "executed": "saved_metadata_verified",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
+    "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
     "unknowns": [
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03",
+      "R04",
+      "R14"
     ]
   },
   {
@@ -150,14 +165,14 @@
     "implementation_evidence": "E4",
     "dimension": 10,
     "dimension_basis": "historical_protocol_not_formal_freeze",
-    "objectives": null,
-    "constraints": null,
+    "objectives": 2,
+    "constraints": 2,
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "reported_in_historical_index",
-    "results_seen": "unknown",
-    "design_use": "calibration_protocol",
+    "executed": "saved_metadata_verified",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
     "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
@@ -165,7 +180,20 @@
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
-    ]
+    ],
+    "history_evidence_ids": [
+      "R01",
+      "R14"
+    ],
+    "variable_type": "continuous",
+    "bounds": [
+      0,
+      1
+    ],
+    "structural_evidence": "R10",
+    "upstream_default_dimension": 15,
+    "m1_candidate": true,
+    "dimension_choice": "explicit D=10 historical configuration; not upstream default"
   },
   {
     "id": "MW8",
@@ -179,16 +207,19 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "unknown",
-    "results_seen": "unknown",
-    "design_use": "unknown",
-    "role": "pending",
+    "executed": "reported_in_analyzed_history",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
+    "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
     "unknowns": [
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03"
     ]
   },
   {
@@ -251,16 +282,21 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "unknown",
-    "results_seen": "unknown",
-    "design_use": "unknown",
-    "role": "pending",
+    "executed": "saved_metadata_verified",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
+    "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
     "unknowns": [
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03",
+      "R04",
+      "R14"
     ]
   },
   {
@@ -347,9 +383,9 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "reported_in_historical_index",
-    "results_seen": "unknown",
-    "design_use": "calibration_protocol",
+    "executed": "saved_metadata_verified",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
     "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
@@ -357,7 +393,23 @@
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
-    ]
+    ],
+    "history_evidence_ids": [
+      "R03",
+      "R04",
+      "R14",
+      "R01",
+      "R14"
+    ],
+    "variable_type": "continuous",
+    "bounds": [
+      0,
+      1
+    ],
+    "structural_evidence": "R11",
+    "upstream_default_dimension": 30,
+    "m1_candidate": true,
+    "dimension_choice": "explicit D=10 historical configuration; not upstream default"
   },
   {
     "id": "LIRCMOP2",
@@ -443,9 +495,9 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "reported_in_historical_index",
-    "results_seen": "unknown",
-    "design_use": "calibration_protocol",
+    "executed": "saved_metadata_verified",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
     "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
@@ -453,6 +505,10 @@
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R01",
+      "R14"
     ]
   },
   {
@@ -467,16 +523,19 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "unknown",
-    "results_seen": "unknown",
-    "design_use": "unknown",
-    "role": "pending",
+    "executed": "reported_in_analyzed_history",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
+    "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
     "unknowns": [
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03"
     ]
   },
   {
@@ -515,16 +574,19 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "unknown",
-    "results_seen": "unknown",
-    "design_use": "unknown",
-    "role": "pending",
+    "executed": "reported_in_analyzed_history",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
+    "role": "development_candidate",
     "unseen_eligible": false,
     "qualification": "requires_M1_verification",
     "unknowns": [
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03"
     ]
   },
   {
@@ -659,16 +721,19 @@
     "grouping": "all_but_last_MEC_last_EEC; single_constraint_EEC_only",
     "independent_evaluation": "not_verified_joint_evaluate_in_base_adapter",
     "cost_basis": "benchmark_cost_model_not_physical_cost_measurement",
-    "executed": "unknown",
-    "results_seen": "unknown",
-    "design_use": "unknown",
-    "role": "pending",
+    "executed": "reported_in_analyzed_history",
+    "results_seen": "documented_in_analysis_report",
+    "design_use": "historical_analysis_or_calibration",
+    "role": "excluded_three_objective",
     "unseen_eligible": false,
     "qualification": "three_objective_excluded",
     "unknowns": [
       "external_history",
       "reference_front_validation",
       "independent_cost_contract"
+    ],
+    "history_evidence_ids": [
+      "R03"
     ]
   },
   {

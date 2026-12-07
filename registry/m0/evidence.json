@@ -38,5 +38,131 @@
     "sha256": "44a64e1ad4a919f6a7c168fad799ac0cc1a9731f57bd89bd5a98b819c656eb09",
     "inspection": "content_reviewed",
     "access": "local_original_not_published"
+  },
+  {
+    "id": "R01",
+    "source_id": "eoh",
+    "path": "PROJECT_STATE.md",
+    "sha256": "dbe03e4137be2583219720eb1ccc0dbb8c00751248af6b54d437278b9c2d0eea",
+    "inspection": "targeted_content_review",
+    "supports": "Historical development and calibration results informed method revisions.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R02",
+    "source_id": "archive",
+    "path": "README.md",
+    "sha256": "ad4413cf6c2e7f112399e286d9e6f3d09c62d9c724e5d022027633badebc3760",
+    "inspection": "targeted_content_review",
+    "supports": "Archive lineage; original results remain in active project.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R03",
+    "source_id": "archive",
+    "path": "original_tree/docs/plan/nnml_llm_findings_and_open_questions_20261006.md",
+    "sha256": "78d11a8fa1838cb9b4db8bd2472f187fef7eb64c60363ccb9ab7d27b1d11ebea",
+    "inspection": "targeted_content_review",
+    "supports": "Development MW1/MW4/LIRCMOP1; analyzed validation MW3/MW8/MW11/LIRCMOP6/LIRCMOP8/LIRCMOP14.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R04",
+    "source_id": "nnml_llm",
+    "path": "docs/REPAIR_FINAL_REPORT_20261018.md",
+    "sha256": "6428201f7f6614e65a747b77c1b0147a7059037e30e0cc84088c4314b2310389",
+    "inspection": "targeted_content_review",
+    "supports": "Reported 132 repair runs and interpretation on MW1/MW4/MW11/LIRCMOP1.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R05",
+    "source_id": "nnml_llm",
+    "path": "README.md",
+    "sha256": "f2903692d36849caffb050e7b8f0f9ff29657438a60ac4d9cb7a6b6ce46b149e",
+    "inspection": "targeted_content_review",
+    "supports": "Repair completed; full paper suite status differs from later repair study.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R06",
+    "source_id": "nnml",
+    "path": "NNML_deep_reading_notes.md",
+    "sha256": "e30f05062618589a117362b31baf71e2260bdeb75df9462c92e7f4c974fcce06",
+    "inspection": "targeted_content_review",
+    "supports": "MW and LIRCMOP discussed in literature notes; not proof of execution.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R07",
+    "source_id": "old_experiment",
+    "path": "复现说明.md",
+    "sha256": "f333e598b3e8fbc0c508069eb064ac39e7e6b4ca813cc679e5c1fd5d95f1a7d7",
+    "inspection": "targeted_content_review",
+    "supports": "Historical execution and evaluation provenance; not new experiment instructions.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R08",
+    "source_id": "old_experiment_v2",
+    "path": "results/阶段报告.md",
+    "sha256": "a8dbe7b994086c67db2e3d0c903ebf8920986eb6e144fa967d3cc3bc1120a257",
+    "inspection": "targeted_content_review",
+    "supports": "Stage B stopped; formal stage not launched.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R09",
+    "source_id": "behavior_audit",
+    "path": "审计报告.md",
+    "sha256": "1ea94961801ff008cf1124c0172531d18de3bab3c8627dc9efd9eb658bcc0641",
+    "inspection": "targeted_content_review",
+    "supports": "Historical outputs analyzed and future feedback mechanism proposed.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R10",
+    "source_id": "eoh",
+    "path": "output/preparation_20261113/sources/MW7.m",
+    "sha256": "b4454b7354ee56c6c88dddd805c0e5c6d8d307a95621700217bdbbbee2b7872a",
+    "inspection": "targeted_content_review",
+    "supports": "Two objectives, two constraints, continuous bounds; upstream default D=15.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R11",
+    "source_id": "eoh",
+    "path": "output/preparation_20261113/sources/LIRCMOP1.m",
+    "sha256": "0c23debf70975475276baab455f74a03c570301aac8014bc5ee4bccc4d670e35",
+    "inspection": "targeted_content_review",
+    "supports": "Two objectives, two constraints, continuous bounds; upstream default D=30.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R12",
+    "source_id": "nnml_llm",
+    "path": "requirements-paper.txt",
+    "sha256": "8ae38ad1b3ac03f39a4086c76186832c7ff916ff8b41b29e2f5af25db9738a5e",
+    "inspection": "targeted_content_review",
+    "supports": "Declared versions only, not historical installed-environment attestation.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R13",
+    "source_id": "archive",
+    "path": "cleanup/file_index.csv",
+    "sha256": "dea31a606d7f5bd94f259cb93f0bd7f174006eb89cbff7823ebe8c1bad7316eb",
+    "inspection": "targeted_content_review",
+    "supports": "Historical archive index used for integrity checks.",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "R14",
+    "source_id": "m0_audit",
+    "path": "registry/m0/raw_checks.json",
+    "sha256": "8ee1fa9330a42d13c9e1105462b30b5dc25fd9fbae41a508b7f0590d6539623a",
+    "inspection": "metadata_and_hash_verification",
+    "access": "public",
+    "supports": "Saved task metadata, archive file integrity; no score recomputation."
   }
 ]

@@ -40,3 +40,20 @@ class RegistryTests(unittest.TestCase):
     def test_source_reference(self):
         self.data['evidence'][0]['source_id']='missing'
         with self.assertRaises(ValueError): self.check()
+
+    def test_history_reference(self):
+        self.data['problems'][0]['history_evidence_ids']=['missing']
+        with self.assertRaises(ValueError): self.check()
+
+    def test_m1_requires_structure(self):
+        self.data['problems'][0].update(m1_candidate=True,objectives=3)
+        with self.assertRaises(ValueError): self.check()
+
+    def test_saved_run_checks(self):
+        data=json.loads((ROOT/'registry/m0/raw_checks.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(data['repair']),132)
+        self.assertTrue(all(r['fingerprint_matches'] and r['evidence_hash_matches'] and r['status']=='valid' for r in data['repair']))
+        self.assertEqual(len(data['eoh_preparation']),24)
+        self.assertTrue(all(r['identity_matches'] and r['fe_matches'] for r in data['eoh_preparation']))
+        self.assertEqual(data['archive']['index_rows'],1021)
+        self.assertFalse(data['archive']['missing'] or data['archive']['mismatch'])

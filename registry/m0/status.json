@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_date": "2026-12-07",
-  "registration": "partial_evidence_review_complete",
-  "history_coverage": "incomplete",
+  "registration": "targeted_local_history_audit_complete_with_limits",
+  "history_coverage": "external_and_unreviewed_materials_incomplete",
   "ready_for_M1_M2_design": true,
   "ready_for_formal_split": false,
   "new_optimization_runs": 0,
@@ -11,9 +11,17 @@
     "statement": "Other devices/cloud/chats usage cannot currently be confirmed"
   },
   "limits": [
-    "inventory is not full content review",
-    "historical execution counts not independently reconciled",
-    "external history unknown",
-    "source versions pinned by file hashes; repository commits not audited"
-  ]
+    "external viewing and prompt history unknown",
+    "all-paper-suite execution not proven",
+    "not all archived contents reviewed",
+    "historical total costs not reconciled across studies",
+    "reference fronts and runtime versions require M1 acceptance"
+  ],
+  "ready_for_M1_implementation": true,
+  "ready_for_M1_acceptance": false,
+  "m1_candidates": [
+    "MW7",
+    "LIRCMOP1"
+  ],
+  "m1_gate": "development implementation only; numerical and independent billing acceptance still required"
 }

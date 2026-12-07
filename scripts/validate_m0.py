@@ -16,6 +16,10 @@ def validate(root):
             raise ValueError('unsupported event')
     for p in tables['problems']:
         if p['unseen_eligible']: raise ValueError('M0 cannot certify unseen eligibility with incomplete history')
+        if not set(p.get('history_evidence_ids',[]))<=evidence:
+            raise ValueError('unsupported problem history')
+        if p.get('m1_candidate') and not (p.get('objectives')==2 and p.get('constraints',0)>=2 and p.get('structural_evidence') in evidence):
+            raise ValueError('unsupported M1 candidate')
     return True
 
 if __name__=='__main__':

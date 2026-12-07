@@ -20,6 +20,8 @@ def write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 def register(base, output):
+    if (output/'status.json').exists():
+        raise ValueError('Existing audit must not be overwritten. Use append-only extension or a new versioned output.')
     output.mkdir(parents=True, exist_ok=True)
     sources, inventory, evidence = [], [], []
     for sid, relative in SOURCES.items():

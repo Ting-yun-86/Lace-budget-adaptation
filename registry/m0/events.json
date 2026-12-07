@@ -458,5 +458,129 @@
     ],
     "kind": "listed_in_legacy_protocol",
     "date": null
+  },
+  {
+    "id": "MW1-history-followup",
+    "problem_id": "MW1",
+    "evidence_ids": [
+      "R03",
+      "R04",
+      "R14",
+      "R01",
+      "R14"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "MW3-history-followup",
+    "problem_id": "MW3",
+    "evidence_ids": [
+      "R03"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "MW4-history-followup",
+    "problem_id": "MW4",
+    "evidence_ids": [
+      "R03",
+      "R04",
+      "R14"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "MW7-history-followup",
+    "problem_id": "MW7",
+    "evidence_ids": [
+      "R01",
+      "R14"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "MW8-history-followup",
+    "problem_id": "MW8",
+    "evidence_ids": [
+      "R03"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "MW11-history-followup",
+    "problem_id": "MW11",
+    "evidence_ids": [
+      "R03",
+      "R04",
+      "R14"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "LIRCMOP1-history-followup",
+    "problem_id": "LIRCMOP1",
+    "evidence_ids": [
+      "R03",
+      "R04",
+      "R14",
+      "R01",
+      "R14"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "LIRCMOP5-history-followup",
+    "problem_id": "LIRCMOP5",
+    "evidence_ids": [
+      "R01",
+      "R14"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "LIRCMOP6-history-followup",
+    "problem_id": "LIRCMOP6",
+    "evidence_ids": [
+      "R03"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "LIRCMOP8-history-followup",
+    "problem_id": "LIRCMOP8",
+    "evidence_ids": [
+      "R03"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
+  },
+  {
+    "id": "LIRCMOP14-history-followup",
+    "problem_id": "LIRCMOP14",
+    "evidence_ids": [
+      "R03"
+    ],
+    "kind": "execution_and_analysis_history",
+    "date": null,
+    "qualification": "not_unseen_for_new_project"
   }
 ]
