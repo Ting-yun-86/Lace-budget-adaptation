@@ -1,0 +1,462 @@
+[
+  {
+    "id": "MW1-paper-protocol",
+    "problem_id": "MW1",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW1-calibration",
+    "problem_id": "MW1",
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ],
+    "kind": "calibration_planned_and_execution_reported_by_index",
+    "date": null,
+    "dimension": 10,
+    "seeds": [
+      101,
+      202
+    ],
+    "budget": {
+      "original_unit": "FE",
+      "value": 2000
+    },
+    "limitation": "raw event logs not individually reconciled"
+  },
+  {
+    "id": "MW2-paper-protocol",
+    "problem_id": "MW2",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW3-paper-protocol",
+    "problem_id": "MW3",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW4-paper-protocol",
+    "problem_id": "MW4",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW5-paper-protocol",
+    "problem_id": "MW5",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW6-paper-protocol",
+    "problem_id": "MW6",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW7-paper-protocol",
+    "problem_id": "MW7",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW7-calibration",
+    "problem_id": "MW7",
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ],
+    "kind": "calibration_planned_and_execution_reported_by_index",
+    "date": null,
+    "dimension": 10,
+    "seeds": [
+      101,
+      202
+    ],
+    "budget": {
+      "original_unit": "FE",
+      "value": 2000
+    },
+    "limitation": "raw event logs not individually reconciled"
+  },
+  {
+    "id": "MW8-paper-protocol",
+    "problem_id": "MW8",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW9-paper-protocol",
+    "problem_id": "MW9",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW10-paper-protocol",
+    "problem_id": "MW10",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW11-paper-protocol",
+    "problem_id": "MW11",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW12-paper-protocol",
+    "problem_id": "MW12",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW13-paper-protocol",
+    "problem_id": "MW13",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "MW14-paper-protocol",
+    "problem_id": "MW14",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP1-paper-protocol",
+    "problem_id": "LIRCMOP1",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP1-calibration",
+    "problem_id": "LIRCMOP1",
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ],
+    "kind": "calibration_planned_and_execution_reported_by_index",
+    "date": null,
+    "dimension": 10,
+    "seeds": [
+      101,
+      202
+    ],
+    "budget": {
+      "original_unit": "FE",
+      "value": 2000
+    },
+    "limitation": "raw event logs not individually reconciled"
+  },
+  {
+    "id": "LIRCMOP2-paper-protocol",
+    "problem_id": "LIRCMOP2",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP3-paper-protocol",
+    "problem_id": "LIRCMOP3",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP4-paper-protocol",
+    "problem_id": "LIRCMOP4",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP5-paper-protocol",
+    "problem_id": "LIRCMOP5",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP5-calibration",
+    "problem_id": "LIRCMOP5",
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ],
+    "kind": "calibration_planned_and_execution_reported_by_index",
+    "date": null,
+    "dimension": 10,
+    "seeds": [
+      101,
+      202
+    ],
+    "budget": {
+      "original_unit": "FE",
+      "value": 2000
+    },
+    "limitation": "raw event logs not individually reconciled"
+  },
+  {
+    "id": "LIRCMOP6-paper-protocol",
+    "problem_id": "LIRCMOP6",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP7-paper-protocol",
+    "problem_id": "LIRCMOP7",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP8-paper-protocol",
+    "problem_id": "LIRCMOP8",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP9-paper-protocol",
+    "problem_id": "LIRCMOP9",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP10-paper-protocol",
+    "problem_id": "LIRCMOP10",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP11-paper-protocol",
+    "problem_id": "LIRCMOP11",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP12-paper-protocol",
+    "problem_id": "LIRCMOP12",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP13-paper-protocol",
+    "problem_id": "LIRCMOP13",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "LIRCMOP14-paper-protocol",
+    "problem_id": "LIRCMOP14",
+    "evidence_ids": [
+      "E3"
+    ],
+    "kind": "planned_in_protocol_not_execution_proof",
+    "date": null,
+    "seeds": "see evidence E3",
+    "budget": "not_normalized"
+  },
+  {
+    "id": "legacy-dtlz2-protocol",
+    "problem_id": "legacy-dtlz2",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  },
+  {
+    "id": "legacy-dtlz3-protocol",
+    "problem_id": "legacy-dtlz3",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  },
+  {
+    "id": "legacy-dtlz4-protocol",
+    "problem_id": "legacy-dtlz4",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  },
+  {
+    "id": "legacy-zdt1-protocol",
+    "problem_id": "legacy-zdt1",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  },
+  {
+    "id": "legacy-zdt2-protocol",
+    "problem_id": "legacy-zdt2",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  },
+  {
+    "id": "legacy-zdt3-protocol",
+    "problem_id": "legacy-zdt3",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  },
+  {
+    "id": "legacy-zdt4-protocol",
+    "problem_id": "legacy-zdt4",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  },
+  {
+    "id": "legacy-zdt6-protocol",
+    "problem_id": "legacy-zdt6",
+    "evidence_ids": [
+      "E5"
+    ],
+    "kind": "listed_in_legacy_protocol",
+    "date": null
+  }
+]

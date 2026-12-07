@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-07",
+  "registration": "partial_evidence_review_complete",
+  "history_coverage": "incomplete",
+  "ready_for_M1_M2_design": true,
+  "ready_for_formal_split": false,
+  "new_optimization_runs": 0,
+  "manual_statement": {
+    "date": "2026-12-06",
+    "statement": "Other devices/cloud/chats usage cannot currently be confirmed"
+  },
+  "limits": [
+    "inventory is not full content review",
+    "historical execution counts not independently reconciled",
+    "external history unknown",
+    "source versions pinned by file hashes; repository commits not audited"
+  ]
+}

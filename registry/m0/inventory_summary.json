@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "eoh": 500,
+    "nnml": 4,
+    "nnml_llm": 500,
+    "archive": 500,
+    "old_experiment": 500,
+    "old_experiment_v2": 500,
+    "behavior_audit": 15
+  },
+  "inspection": "metadata_only",
+  "full_inventory": "local artifacts/m0/inventory.json; not published",
+  "sha256": "17c4cbf2c4df68b2e2e4894194805aa925721caad6adcea3c711053448b6583c"
+}

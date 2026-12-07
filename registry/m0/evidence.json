@@ -1,0 +1,42 @@
+[
+  {
+    "id": "E1",
+    "source_id": "eoh",
+    "path": "output/README.md",
+    "sha256": "68a5203bb32b74871a1df84b7ed9a9902d9ef4d5327c49e08de6bf3c3b01ab91",
+    "inspection": "content_reviewed",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "E2",
+    "source_id": "eoh",
+    "path": "output/preparation_20261113/fe2000/manifest.json",
+    "sha256": "a29d626d6f360c08c469063688dd53e05132cfbdd2bd6b2d28da55bad4d64fc4",
+    "inspection": "content_reviewed",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "E3",
+    "source_id": "nnml_llm",
+    "path": "results/paper/protocol_manifest.json",
+    "sha256": "d8fdca7a056336a146e1964dc65f25777b9847d6dfa4977ab0297978c0410e8f",
+    "inspection": "content_reviewed",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "E4",
+    "source_id": "nnml_llm",
+    "path": "nnml_repro/benchmarks.py",
+    "sha256": "732536f109d4c1b63cfefd590f198aa1cb790703f5f52cf9d80710c642953bb9",
+    "inspection": "content_reviewed",
+    "access": "local_original_not_published"
+  },
+  {
+    "id": "E5",
+    "source_id": "old_experiment_v2",
+    "path": "manifest.json",
+    "sha256": "44a64e1ad4a919f6a7c168fad799ac0cc1a9731f57bd89bd5a98b819c656eb09",
+    "inspection": "content_reviewed",
+    "access": "local_original_not_published"
+  }
+]

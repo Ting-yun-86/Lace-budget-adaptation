@@ -1,0 +1,65 @@
+[
+  {
+    "id": "eoh",
+    "logical_root": "EoH",
+    "available": true,
+    "coverage": "inventory_and_selected_review",
+    "license_status": "unknown",
+    "external_history": "unknown",
+    "inventory_limit_reached": true
+  },
+  {
+    "id": "nnml",
+    "logical_root": "NNML",
+    "available": true,
+    "coverage": "inventory_and_selected_review",
+    "license_status": "unknown",
+    "external_history": "unknown",
+    "inventory_limit_reached": false
+  },
+  {
+    "id": "nnml_llm",
+    "logical_root": "NNML-LLM",
+    "available": true,
+    "coverage": "inventory_and_selected_review",
+    "license_status": "unknown",
+    "external_history": "unknown",
+    "inventory_limit_reached": true
+  },
+  {
+    "id": "archive",
+    "logical_root": "NNML-LLM_archive_20261025",
+    "available": true,
+    "coverage": "inventory_and_selected_review",
+    "license_status": "unknown",
+    "external_history": "unknown",
+    "inventory_limit_reached": true
+  },
+  {
+    "id": "old_experiment",
+    "logical_root": "1_R/experiment",
+    "available": true,
+    "coverage": "inventory_and_selected_review",
+    "license_status": "unknown",
+    "external_history": "unknown",
+    "inventory_limit_reached": true
+  },
+  {
+    "id": "old_experiment_v2",
+    "logical_root": "1_R/experiment_v2",
+    "available": true,
+    "coverage": "inventory_and_selected_review",
+    "license_status": "unknown",
+    "external_history": "unknown",
+    "inventory_limit_reached": true
+  },
+  {
+    "id": "behavior_audit",
+    "logical_root": "1_R/behavior_audit",
+    "available": true,
+    "coverage": "inventory_and_selected_review",
+    "license_status": "unknown",
+    "external_history": "unknown",
+    "inventory_limit_reached": false
+  }
+]
