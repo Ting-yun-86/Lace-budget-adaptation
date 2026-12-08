@@ -1,0 +1,28 @@
+{
+  "code_commit": "aab8178bc6e4882e1f1a11bb5889fe13b9e9cccc",
+  "calls": {
+    "F": 32,
+    "M": 32,
+    "E": 32
+  },
+  "reports": [
+    {
+      "problem": "MW7",
+      "reference_sha256": "3cfd95ca14e29dd56a1878af5179a4cf8c2e010e01837bb932542955a17407f2",
+      "reference_points": 772,
+      "passed": true,
+      "sample_count": 16,
+      "max_error": 1.000088900582341e-12
+    },
+    {
+      "problem": "LIRCMOP1",
+      "reference_sha256": "841f0d6ef8773cb69193e0b55d9d23bbd5294f2656fff14b4bb3cb1b0e37d422",
+      "reference_points": 1000,
+      "passed": true,
+      "sample_count": 16,
+      "max_error": 1.000088900582341e-12
+    }
+  ],
+  "limitation": "16 feasibility witnesses per reference; not a proof of full Pareto optimality or a formal reference freeze",
+  "private_details_sha256": "38604f8d7f948a2dceb8b011133a7a8a5dfe28f7dd667f08cd43cf954c76f413"
+}

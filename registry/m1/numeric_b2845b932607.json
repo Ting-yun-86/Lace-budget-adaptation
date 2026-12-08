@@ -1,0 +1,15 @@
+{
+  "code_commit": "b2845b932607ea15643671c7f7be209ced320c8a",
+  "fixture_sha256": "eb5c204b46da2d000d5d774fed5874a6cdd08dff8a5a45e9be9dfb69c7a6e351",
+  "calls": {
+    "F": 128,
+    "M": 128,
+    "E": 128
+  },
+  "max_absolute_error": 2.1316282072803006e-14,
+  "new_optimization_runs": 0,
+  "meaning": "finite development evaluations; no optimization loop",
+  "historical_oracle": "saved labels; independent closed-form anchor checks in test_m1.py",
+  "error_count": 0,
+  "private_error_details_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+}

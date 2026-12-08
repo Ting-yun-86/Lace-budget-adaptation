@@ -1,0 +1,17 @@
+[
+  {
+    "local_source_commit": "484944045b571d11c9f083ffbfd9c09c327f2b83",
+    "snapshot": "484944045b571d11c9f083ffbfd9c09c327f2b83.py",
+    "sha256": "1245645a147d14af7b3b2f55b416299217bf1fb7f509c39702e89b6b1390d736"
+  },
+  {
+    "local_source_commit": "b2845b932607ea15643671c7f7be209ced320c8a",
+    "snapshot": "b2845b932607ea15643671c7f7be209ced320c8a.py",
+    "sha256": "3510686012e6f49f86473d8387bda9d3697b9753809d46dd09e13fc7672d026a"
+  },
+  {
+    "local_source_commit": "aab8178bc6e4882e1f1a11bb5889fe13b9e9cccc",
+    "snapshot": "aab8178bc6e4882e1f1a11bb5889fe13b9e9cccc.py",
+    "sha256": "eb7d1279b8ce1dec857949d2e004b60131e2dfce54cc4cb2ef9efc67f7041cdc"
+  }
+]
