@@ -2,7 +2,7 @@
 
 异构昂贵约束多目标优化的 LLM 自动算法设计工作区。
 
-当前阶段：M1 可信评价服务已实现并通过本地工程验收，见 [M1 报告](docs/m1_report.md)及[接口契约](docs/m1_protocol.md)。可接入 M2/M3；尚未实现完整求解器，未运行优化实验。M0 外部历史和正式测试资格仍待确认。
+当前阶段：M2 代理模型、部分观测训练与事前预测冻结已实现，验收进度见 [M2 报告](docs/m2_report.md)，规则见 [M2 契约](docs/m2_protocol.md)。M1 接口保持回归验证。尚未实现完整求解器，未运行优化实验；M0 外部历史和正式测试资格仍待确认。
 
 ## 目录
 
@@ -17,7 +17,7 @@
 
 ## 开发与实验流程
 
-1. 在工作分支修改模块，运行 `python -m unittest discover -s tests -v`。
+1. 使用 Python 3.14，安装 `python -m pip install -r requirements-m2.txt`，修改模块后运行 `python -m unittest discover -s tests -v`。
 2. 更新工作日志，提交源码和配置。实际运行前工作树必须干净。
 3. `python scripts/trace_run.py start --config configs/example.json --seed 17`
 4. 在输出的运行目录填写 `ledger.jsonl` 和 `result.json`。本命令不自动运行实验，不生成真实账本。

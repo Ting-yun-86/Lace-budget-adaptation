@@ -64,6 +64,7 @@ class Executor:
         self.replay_limit=unknown_replay_limit
         self.backend=backend; self.spec=backend.spec; self.budgets=dict(budgets)
         self.cache=cache; self.directory=Path(directory); self.directory.mkdir(parents=True,exist_ok=True)
+        self.prediction_service=None
         self.lock=(self.directory/'owner.lock').open('a+b'); self.lock.seek(0)
         if os.name=='nt':
             import msvcrt
@@ -161,6 +162,8 @@ class Executor:
         if self.get('status')!='running': raise Unresolved(self.get('status'))
         if self.get('initialized')!='1' and not _initial: raise ValueError('initialization required')
         if self.db.execute("SELECT 1 FROM commands WHERE state!='committed'").fetchone(): raise Unresolved('pending command')
+        if self.get('m2_required') and self.prediction_service is None:
+            raise Unresolved('M2 service must be attached before new purchases')
         known={r[0] for r in self.db.execute('SELECT k FROM purchases')}
         available=self.budgets[group]-sum(self.accounting()['logical'][group].values())
         prefix=[]; new=[]
@@ -171,6 +174,8 @@ class Executor:
                 new.append((k,group,encode(x),request,'reserved',None)); known.add(k); available-=1
             prefix.append(x)
         with self.db:
+            if self.prediction_service is not None:
+                self.prediction_service.freeze(request,group,points,new,initial=_initial)
             self.db.execute('INSERT INTO commands VALUES (?,?,?,?,?,NULL)',(request,payload,encode(prefix),len(prefix)<len(points),'prepared'))
             self.db.executemany('INSERT INTO purchases VALUES (?,?,?,?,?,?)',new)
             self.event('prepared',dict(request=request,requested=len(points),prefix=len(prefix),new=len(new)))
