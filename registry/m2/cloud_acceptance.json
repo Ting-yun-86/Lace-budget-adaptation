@@ -1,0 +1,15 @@
+{
+  "code_commit": "86165a471be6f353f0c0097a43b0a1a5f4de96cf",
+  "local_source_commit": "ceaca5c11022543922f36a812c2d093d2cc51b00",
+  "identical_tree": "f56f24856add8cb2dd2dcbf244d4d65750090478",
+  "workflow_run": 48017827383,
+  "job_id": 147311136790,
+  "conclusion": "success",
+  "tests": 56,
+  "test_seconds": 9.434,
+  "python": "3.14.10",
+  "device": "cpu",
+  "torch": "2.10.0+cpu",
+  "source": "https://github.com/Ting-yun-86/Lace-budget-adaptation/actions/runs/48017827383",
+  "limitations": ["Engineering acceptance only", "No RQ1/RQ2 optimization experiment", "Local smoke used CPU execution with torch 2.12.1+cu130"]
+}
