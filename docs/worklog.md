@@ -44,3 +44,11 @@
 - 使用 GitHub 插件完成上传，初始云端提交 3cbb23860736e844c921ecd730a04c0611c730d7；文件树与本地初始提交 f92f1693b20e5eee506f975afcea7c3fbaa62b27 一致。
 - 云端测试通过：https://github.com/Ting-yun-86/Lace-budget-adaptation/actions/runs/47607309720 。
 - 本机 Git HTTPS 连接不稳定；origin 已关联，云端与本地提交历史暂未对齐。网络恢复后 fetch，保留本地备份分支，核验文件树相同后将 main 对齐 origin/main；不要强推覆盖云端。
+
+## 2026-12-08 M3 Linux 接续
+
+- 独立 checkout 接续 69adbd9，保留旧 work 工作区修改；核对底座 tree 8ca81f4822b811ed2ff63a8dd67c1cc53f7d3389。
+- Python 3.14.10 / torch 2.10.0+cpu，基线 62 测试通过。
+- 增加可信 runner/SDK、持久拒绝、操作绑定、跨进程中断恢复测试、固定工程指标与预算探针。
+- Docker 实测未执行请求的 cgroup 内存/进程限额；Gate 2 blocked，不降级隔离，Gate 3 未启动。
+- 完整 Gate 1 尚为 pending，详细剩余项及证据入口见 docs/m3_report.md。

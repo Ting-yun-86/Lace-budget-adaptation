@@ -1,0 +1,44 @@
+# M3 Linux 接续记录（未验收完成）
+
+接续分支 m3-linux-acceptance-c9d7eb2，交接提交 69adbd983f5adf00698c4bcadd57ce6382178e63。
+旧 `/workspace/Lace-budget-adaptation` 的 work 分支及未提交修改原样保留；本次使用
+`/workspace/Lace-budget-adaptation-m3` 独立 checkout，不配置 WSL，不改写 M1/M2 底座。
+
+## 实现
+
+- 新增可信手写控制器 runner/SDK，复用 M1/M2 和短操作适配器。decision 先落盘，原 operation ID 分派，持久回执后提升记忆/RNG。局部模型/快照句柄贯穿训练、激活、预测和恢复。
+- M2 资源拒绝独立持久化且不增加已接纳 fit 名额；同 ID 改 payload 拒绝。
+- 短操作 decision/receipt 绑定加强，错误 STOP 回执不能推进检查点。
+- 预测转录先预占、后持久化结果；重算决策复用同序转录，不免费重预测。
+- 工程 MetricSpec 固定 reference=[2,2]、Q=null、r=5、整批 commit 顺序和百分比检查点；可信反馈不接受策略填写 HV。
+
+## 验证与限制
+
+基线 62 项测试在 Python 3.14.10 / torch 2.10.0+cpu Linux CPU 环境通过，10.803 秒。
+开发阶段第一次子进程测试有两项因编辑源码期间重开旧身份而被拒绝；没有绕过身份检查。
+正式留证在源码提交后、无并发编辑的完整回归中重验，结果以 registry/m3/gate1_linux.json 为准。
+
+Gate 1 = pending：新增完整手写链路、真实退出/重开服务故障测试和训练进程组中断测试；
+但这仍不是全部交接契约的通过声明。隔离 SDK transport、策略/预测累计 CPU 预占、
+初始化全窗口及完整身份/额度篡改检查仍未完成。可信 fixture 直接调用 Python 控制器，不能用于生成代码。
+未知真实结果和未知训练保留 unresolved/null 与预占，不恢复为失败或零分，不自动重训。
+
+Gate 2 = blocked：实际 rootless Docker daemon 无 cgroup driver。请求 memory=64MiB/pids=16/cpu=1 后，
+容器内 memory.max=34359738368、pids.max=max、cpu.max=400000 100000；分配 128MiB 成功。
+因此没有宣称资源隔离生效。bwrap/unshare 的 UID map 又被只读 /proc 拒绝。
+需要具有可委派 cgroup 的 Linux 隔离后端（或经过完整同契约验证的替代方案），不能仅提高内存或安装 Docker CLI 解决。
+未用普通子进程冒充沙箱，未执行不可信代码。
+
+A0/A1 可信独立运行探针、解析 HV、同成本 F 提交和反馈白名单以新增回归为证；
+这些结果不替代 OS 隔离或完整 Gate 2 验收。
+
+Gate 3 = blocked：0/24。run_m3a.py 拒绝未通过前置关卡；完整矩阵执行器尚未交付。
+没有 LLM 调用，没有 RQ1/RQ2 效果结论。
+
+## 证据与费用
+
+registry/m3/gate1_linux.json 保存源码、依赖、环境、日志/账本哈希和每个保留故障任务摘要；
+registry/m3/gate2_linux.json 保存 Docker 命令、镜像 digest、退出码及实际限制。
+完整日志、模型、点和账本只保存在 ignored artifacts/m3。私有文件仍需用户另行持久备份。
+Gate 1 成本合计只覆盖保留的合成进程任务；其余临时单元/预算探针单列，不称为项目历史总成本。
+矩阵 F/M/E、实际/未知成本均为 0；Gate 1 故障 fixture 的未知预占不计入矩阵。

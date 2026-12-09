@@ -21,6 +21,7 @@ class Surrogates:
         if type(seed)!=int or executor.spec.constraints_per_group!=1:
             raise ValueError('M2 requires integer seed and one scalar constraint per group')
         self.db.executescript('''
+        CREATE TABLE IF NOT EXISTS m2_refusals(id TEXT PRIMARY KEY,payload TEXT NOT NULL,result TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS m2_snapshots(id TEXT PRIMARY KEY,body TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS m2_fits(id TEXT PRIMARY KEY,payload TEXT NOT NULL,state TEXT NOT NULL,result TEXT,seconds REAL NOT NULL,steps INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS m2_models(id TEXT PRIMARY KEY,body TEXT NOT NULL,sha TEXT NOT NULL);
@@ -84,6 +85,10 @@ class Surrogates:
         if not isinstance(request,str) or not request: raise ValueError('fit request')
         if mode=='independent' and source_M_id is not None: raise ValueError('unexpected source')
         payload=encode([snapshot,group,mode,source_M_id])
+        refused=self.db.execute('SELECT payload,result FROM m2_refusals WHERE id=?',(request,)).fetchone()
+        if refused:
+            if refused[0]!=payload: raise ValueError('fit ID content mismatch')
+            return json.loads(refused[1])
         old=self.db.execute('SELECT payload,state,result FROM m2_fits WHERE id=?',(request,)).fetchone()
         if old:
             if old[0]!=payload: raise ValueError('fit ID content mismatch')
@@ -100,7 +105,12 @@ class Surrogates:
             if source['group']!='M' or source['kind']!='neural' or source['commit_seq']>data['commit_seq']:
                 raise ValueError('invalid transfer source')
         counts,seconds,steps=self.db.execute('SELECT count(*),coalesce(sum(seconds),0),coalesce(sum(steps),0) FROM m2_fits').fetchone()
-        if counts>=40 or seconds>=600 or steps>=4000: return dict(status='resource_limit',model_id=None)
+        if counts>=40 or seconds>=600 or steps>=4000:
+            result=dict(status='resource_limit',model_id=None)
+            # Persist refusals separately: they consume no accepted-fit quota.
+            with self.db:
+                self.db.execute('INSERT INTO m2_refusals VALUES (?,?,?)',(request,payload,encode(result)))
+            return result
         with self.db:
             self.db.execute('INSERT INTO m2_fits VALUES (?,?,?,?,?,?)',(request,payload,'training',None,0,0))
             self.e.event('training_requested',dict(request=request,snapshot=snapshot,group=group,mode=mode))
@@ -127,11 +137,13 @@ class Surrogates:
             job=dict(model,x=[r['point'] for r in selected],y=y,source=source,
                      mx=[r['point'] for r in observed_m],my=[r['values']['M'][0] for r in observed_m])
             from .m2_network import train_worker
+            getattr(self,'fault_hook',lambda stage:None)('training_reserved')
             context=multiprocessing.get_context('spawn'); reader,writer=context.Pipe(duplex=False)
             process=context.Process(target=train_worker,args=(writer,job),daemon=True)
             start=time.perf_counter()
             try:
                 process.start(); writer.close()
+                getattr(self,'fault_hook',lambda stage:None)('worker_started')
                 if not reader.poll(deadline):
                     process.terminate(); process.join()
                     return self.finish(request,'timeout',None,min(deadline,time.perf_counter()-start),100)

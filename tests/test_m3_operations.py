@@ -16,7 +16,7 @@ class OperationTests(unittest.TestCase):
             e=Executor(Path(tmp)/'run',Backend(),dict(F=10,M=10,E=10),require_initialization=False)
             try:
                 o=Operations(e,Surrogates(e))
-                o.stage(1,dict(operation_id='stop-1',memory_next={'done':True},rng_next=[1]))
+                o.stage(1,dict(operation_id='stop-1',command=dict(type='STOP',reason='strategy_stop'),memory_next={'done':True},rng_next=[1]))
                 self.assertEqual(e.db.execute('SELECT count(*) FROM m3_checkpoints').fetchone()[0],0)
                 with self.assertRaises(Unresolved): o.advance_short(1,'stop-1')
                 def crash(stage):
