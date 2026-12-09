@@ -1,0 +1,40 @@
+"""Trusted projection; raw model hashes never leave this adapter."""
+import json
+
+
+class Views:
+    def __init__(self,executor):
+        self.e=executor; self.db=executor.db
+        self.db.execute('CREATE TABLE IF NOT EXISTS m3_aliases(kind TEXT,raw TEXT,alias TEXT,PRIMARY KEY(kind,raw),UNIQUE(kind,alias))')
+        self.db.commit()
+
+    def alias(self,kind,raw):
+        if kind not in ('point','snapshot','model'): raise ValueError('alias_kind')
+        with self.db:
+            row=self.db.execute('SELECT alias FROM m3_aliases WHERE kind=? AND raw=?',(kind,raw)).fetchone()
+            if row: return row[0]
+            n=self.db.execute('SELECT count(*) FROM m3_aliases WHERE kind=?',(kind,)).fetchone()[0]+1
+            alias=f'{kind}_{n:06d}'
+            self.db.execute('INSERT INTO m3_aliases VALUES (?,?,?)',(kind,raw,alias))
+        return alias
+
+    def resolve(self,kind,alias):
+        row=self.db.execute('SELECT raw FROM m3_aliases WHERE kind=? AND alias=?',(kind,alias)).fetchone()
+        if not row: raise ValueError('unknown_handle')
+        return row[0]
+
+    def project(self,aware=False):
+        if type(aware)!=bool: raise ValueError('access_mode')
+        spec=self.e.spec
+        public=dict(dimension=spec.dimension,bounds=[[0.,1.]]*spec.dimension,
+                    objectives=spec.objectives,directions=['min']*spec.objectives,
+                    constraints_per_group=spec.constraints_per_group,cost_ratio=spec.cost_ratio,
+                    feasibility='g<=0',api_version='m3-v1')
+        points={}
+        for row in self.e.view()['observations']:
+            x=json.dumps(row['point'],separators=(',',':'))
+            p=points.setdefault(x,dict(point_id=self.alias('point',x),x=row['point'],
+                mask={g:False for g in 'FME'},values={}))
+            p['mask'][row['group']]=True; p['values'][row['group']]=row['value']
+        budget=self.e.view(True).get('budget') if aware else None
+        return dict(spec_view=public,observations=list(points.values()),budget_view=budget)
