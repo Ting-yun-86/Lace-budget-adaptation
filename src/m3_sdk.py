@@ -1,5 +1,6 @@
 """Trusted SDK adapter. Never hand this Python object to untrusted code."""
 import random
+from .m3_compute import Compute
 from .m1 import encode, fingerprint
 from .m3_contracts import json_memory
 
@@ -52,7 +53,10 @@ class SDK:
         if count + len(points) > 1000000: raise ValueError('prediction_resource_limit')
         with self.db:
             self.db.execute('INSERT INTO m3_predictions VALUES (?,?,?,NULL,?)', (self.seq,self.calls,payload,'reserved'))
+        compute=Compute(self.db)
+        ticket=compute.begin('prediction',f'{self.seq}:{self.calls}')
         result = self.s.predict(raw, points)
+        compute.finish(ticket)
         with self.db:
             self.db.execute("UPDATE m3_predictions SET result=?,state='committed' WHERE seq=? AND n=?", (encode(result),self.seq,self.calls))
         return result

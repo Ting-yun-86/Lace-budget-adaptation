@@ -1,0 +1,36 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from src.m1 import Executor
+from src.m2 import Surrogates
+from src.m3_runner import Runner
+from src.m3_compute import Compute
+from test_m2 import Backend
+
+class CheckpointTests(unittest.TestCase):
+    def test_tampered_memory_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            e=Executor(Path(tmp)/'run',Backend(),dict(F=100,M=100,E=100),require_initialization=False)
+            try:
+                r=Runner(e,Surrogates(e),{'source':'test'},101)
+                body=json.loads(e.db.execute("SELECT body FROM m3_run WHERE k='checkpoint'").fetchone()[0])
+                body['payload']['seq']=99
+                with e.db: e.db.execute("UPDATE m3_run SET body=? WHERE k='checkpoint'",(json.dumps(body),))
+                with self.assertRaises(ValueError): r.get('checkpoint')
+            finally: e.close()
+
+    def test_unknown_compute_reservation_survives_reopen(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'compute.sqlite'
+            db=sqlite3.connect(path); c=Compute(db)
+            c.begin('policy','decision-1'); db.close()
+            db=sqlite3.connect(path)
+            try:
+                rows=Compute(db).snapshot()
+                self.assertEqual(rows[0][3:], [2.,None,'reserved'])
+                from src.m1 import Unresolved
+                c=Compute(db); c.begin('prediction','1:1')
+                with self.assertRaises(Unresolved): c.begin('prediction','1:2')
+            finally: db.close()

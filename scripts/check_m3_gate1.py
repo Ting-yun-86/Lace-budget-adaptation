@@ -32,7 +32,7 @@ report=dict(source_sha=sha,status='pending',component_tests_exit=run.returncode,
     python=platform.python_version(),platform=platform.platform(),seed=101,
     dependency_lock_sha256=hashlib.sha256(Path('requirements-m2.txt').read_bytes()).hexdigest(),
     cases=cases,synthetic_process_cost=counts,private_artifacts=files,LLM_calls=0,
-    remaining=['isolated SDK transport and full policy/prediction CPU reservations are not yet implemented',
+    remaining=['isolated SDK transport and OS enforcement of policy/prediction CPU limits are not yet implemented',
                'full lifecycle checkpoint identity/resource tampering and initialization interruption coverage remains incomplete'],
     note='Passing subprocess regressions is not full Gate 1 certification; unit-test temporary fixture costs outside retained process cases are not included.')
 Path('registry/m3').mkdir(exist_ok=True)

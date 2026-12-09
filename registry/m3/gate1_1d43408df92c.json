@@ -1,0 +1,660 @@
+{
+  "source_sha": "1d43408df92ce0386aeacd96a1dc75c2e5cad3b6",
+  "status": "pending",
+  "component_tests_exit": 0,
+  "seconds": 95.66354262599998,
+  "python": "3.14.10",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 101,
+  "dependency_lock_sha256": "71e07860e8789456596366c8a83c1e781f77ec22927ae2923ee4e7f9b75236ea",
+  "cases": [
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/baseline/summary.json",
+      "sha256": "450ff3bfa5dd8365259ea4d9aba954ab426565221cf14629c8c3dfc3cc35df7f",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-0/summary.json",
+      "sha256": "8eba9be831c3db274d52af4103c2e86cdffea59001369911f21f79011a05a293",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-1/summary.json",
+      "sha256": "95a1b9f03ccdde52a0a2a9d2003acada68e583a1adddeca4c73af4c566b61828",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-2/summary.json",
+      "sha256": "24c9d35489a0fe7fcd8b16bfd3c68bb2a10b754f94aab76b4d49c35afae7089d",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-3/summary.json",
+      "sha256": "34d2af58256f503d2689b6c18cfd78b229624e0b08409e88da60dfaa2ecd7ac5",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-4/summary.json",
+      "sha256": "e9b3f9d47857ab3f398ccd4ce0a57275a6985ff8b9e99cbcd59d81844dd0ae88",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-5/summary.json",
+      "sha256": "88557938284f8da4d789750a430909f6f9073caf699c6e86a0f2e12ce4806cc4",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-6/summary.json",
+      "sha256": "938d6284d6f3893787fc3f6ae5db564286bc85024ccb1a66bbfdae838c42198e",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-7/summary.json",
+      "sha256": "2e4b7ae65538008ed3ca5accaed4a4a622a0c895023c2642a34699b214eb2b8e",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-8/summary.json",
+      "sha256": "6aa26b8c8555c180e51c312839aae9cbf7b99e2b53bbb1f1f59b1771cf6870f2",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-9/summary.json",
+      "sha256": "c018c7db18173d07def7443a9b8709f1fcca19edd2808ef158f5313e703d3ccf",
+      "status": "completed",
+      "backend_calls": 66,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 22
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 22
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 22,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/training_reserved/summary.json",
+      "sha256": "4a5863692a45dd9f84c68d2a0d3be54764151a6460a87b773c37de1aa7766e6e",
+      "status": "unresolved",
+      "backend_calls": 60,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 20
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 20
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 20
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/worker_started/summary.json",
+      "sha256": "4a5863692a45dd9f84c68d2a0d3be54764151a6460a87b773c37de1aa7766e6e",
+      "status": "unresolved",
+      "backend_calls": 60,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 20
+        },
+        "F": {
+          "reserved": 0,
+          "settled": 20
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 20
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/dispatched/summary.json",
+      "sha256": "07ea03f0fe4315858daa8647f5ff66f84fb9b2b28bd0e148e911f2f0651ae159",
+      "status": "unresolved",
+      "backend_calls": 60,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 20
+        },
+        "F": {
+          "reserved": 2,
+          "settled": 20
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 20
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 1
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        }
+      }
+    },
+    {
+      "path": "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/returned/summary.json",
+      "sha256": "2a70e9f4cdf45530c63ac6ae0fafee51762c1cbff085c0e2d9528f446bfcbedc",
+      "status": "unresolved",
+      "backend_calls": 61,
+      "cost": {
+        "E": {
+          "reserved": 0,
+          "settled": 20
+        },
+        "F": {
+          "reserved": 2,
+          "settled": 20
+        },
+        "M": {
+          "reserved": 0,
+          "settled": 20
+        }
+      },
+      "physical": {
+        "E": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        },
+        "F": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 1
+        },
+        "M": {
+          "cache_receipts": 0,
+          "known_backend": 20,
+          "unknown_backend": 0
+        }
+      }
+    }
+  ],
+  "synthetic_process_cost": {
+    "F": {
+      "settled": 322,
+      "reserved": 4,
+      "known_backend": 322,
+      "unknown_backend": 2
+    },
+    "M": {
+      "settled": 322,
+      "reserved": 0,
+      "known_backend": 322,
+      "unknown_backend": 0
+    },
+    "E": {
+      "settled": 322,
+      "reserved": 0,
+      "known_backend": 322,
+      "unknown_backend": 0
+    }
+  },
+  "private_artifacts": {
+    "artifacts/m3/acceptance-1d43408df92c/tests.log": "049d784d66c0413df1042e74cdb9866f785f68501eb01ade07cb5165b245c00b",
+    "artifacts/m3/acceptance-1d43408df92c/processes/budget-probes.json": "a7261c3fc1c3ca6a7fd9094448fa0d8af983b3440e76e4fa35b0b7413ed4a1f6",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/run_catalog.sqlite": "7025dd86bc18f9b4057f42a9d67dda20120a4706e5999494e51c91bc5ccfb3d5",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/run_catalog.sqlite": "5766de1ee4fca3081e6d32114444044ef86cf8e50fa45063d729355a62d3c261",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/run_catalog.sqlite": "e0f3814e3cbb760ba55440491b574d37894c53b648d7e3af35015ac7db20ba5d",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/training_reserved/summary.json": "4a5863692a45dd9f84c68d2a0d3be54764151a6460a87b773c37de1aa7766e6e",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/training_reserved/backend_calls.jsonl": "afcf329fb64137e3dcf84c21afc888b6a0cfe57f8c75a898c0ea2d444aebbc7c",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/training_reserved/ledger.sqlite": "f08ea09ff70270e2a86d13710b2b132261dd1c9ed0512e768d24e6dea0f6b8dc",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/training_reserved/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/worker_started/summary.json": "4a5863692a45dd9f84c68d2a0d3be54764151a6460a87b773c37de1aa7766e6e",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/worker_started/backend_calls.jsonl": "afcf329fb64137e3dcf84c21afc888b6a0cfe57f8c75a898c0ea2d444aebbc7c",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/worker_started/ledger.sqlite": "63e2b31ae11aee4d4867bdb6e63ddee1d7da83b56639c178291bf36f6940d262",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_training_process_group_interruption_preserves_reservation/worker_started/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/dispatched/summary.json": "07ea03f0fe4315858daa8647f5ff66f84fb9b2b28bd0e148e911f2f0651ae159",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/dispatched/backend_calls.jsonl": "afcf329fb64137e3dcf84c21afc888b6a0cfe57f8c75a898c0ea2d444aebbc7c",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/dispatched/ledger.sqlite": "fa267a253e1dbc1d6827596068e9325f0e1e09931cb0d18a04e5de9a21efc566",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/dispatched/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/returned/summary.json": "2a70e9f4cdf45530c63ac6ae0fafee51762c1cbff085c0e2d9528f446bfcbedc",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/returned/backend_calls.jsonl": "eac209c890de0e7193e5c35397987912df5aceb75cddf38969dff166dd8fb2a8",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/returned/ledger.sqlite": "31226617ac451961ded026e958ea09c32eae3281069616a7c5ef31c8d7aa1885",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_unknown_result_stops_without_retry_or_zero_score/returned/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-9/summary.json": "c018c7db18173d07def7443a9b8709f1fcca19edd2808ef158f5313e703d3ccf",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-9/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-9/ledger.sqlite": "269baecc2a741d0b7905a9709080c459a6f645bbed26685d9949176d8b3ad5f1",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-9/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-6/summary.json": "938d6284d6f3893787fc3f6ae5db564286bc85024ccb1a66bbfdae838c42198e",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-6/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-6/ledger.sqlite": "0fafe8aff3687e83da38501a3f4ea83631d87b18eeabf3899b23b478a9d4aeb7",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-6/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/baseline/summary.json": "450ff3bfa5dd8365259ea4d9aba954ab426565221cf14629c8c3dfc3cc35df7f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/baseline/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/baseline/ledger.sqlite": "65fe5a84ef9ea30cf777e3dbafe52ab4f598fa42cfcd34228148b0d9eda5893f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/baseline/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-5/summary.json": "88557938284f8da4d789750a430909f6f9073caf699c6e86a0f2e12ce4806cc4",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-5/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-5/ledger.sqlite": "8a4bf0d2354783d21458c09ea43288edc13053086dd6055c2dde70f8a82146e5",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-5/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-7/summary.json": "2e4b7ae65538008ed3ca5accaed4a4a622a0c895023c2642a34699b214eb2b8e",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-7/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-7/ledger.sqlite": "01dbbc257436f13f7fc649874ea304ec32a4db8288402d840e60f5b4016fb5a2",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-7/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-0/summary.json": "8eba9be831c3db274d52af4103c2e86cdffea59001369911f21f79011a05a293",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-0/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-0/ledger.sqlite": "9d2e7d6c3289bb68ccb620a64aa994c437c9f92df430770a032e21d627e5aeab",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-0/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-8/summary.json": "6aa26b8c8555c180e51c312839aae9cbf7b99e2b53bbb1f1f59b1771cf6870f2",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-8/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-8/ledger.sqlite": "6078c02f3798dd05ca673b386f551c6f053eca6fac1d61473dd32d13b1a20320",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-8/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-4/summary.json": "e9b3f9d47857ab3f398ccd4ce0a57275a6985ff8b9e99cbcd59d81844dd0ae88",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-4/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-4/ledger.sqlite": "480bda137ef1e1867db8d5fb9ec396db6dc72b7f51223bfe89455e9d4276af3d",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-4/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-2/summary.json": "24c9d35489a0fe7fcd8b16bfd3c68bb2a10b754f94aab76b4d49c35afae7089d",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-2/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-2/ledger.sqlite": "c4321fb42c5ab1955390c5bef8e2478bbc6397e8b571c34ae1853b9140771df9",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-2/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-1/summary.json": "95a1b9f03ccdde52a0a2a9d2003acada68e583a1adddeca4c73af4c566b61828",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-1/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-1/ledger.sqlite": "7c2b7516509547a657dff3b98f5fb1bd61ced6293d1a276520165a904fd1bec2",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-1/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-3/summary.json": "34d2af58256f503d2689b6c18cfd78b229624e0b08409e88da60dfaa2ecd7ac5",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-3/backend_calls.jsonl": "ce6805f7648c6fffdcbcdbe014822e87eca4fab17fb76a0dacbcfe80cee8ee3f",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-3/ledger.sqlite": "cad03f1c9bf047da8773b6733dce889898a118075f7a775b20bcfd93d673822b",
+    "artifacts/m3/acceptance-1d43408df92c/processes/test_process_crashes_recover_without_duplicate_operations/case-3/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "LLM_calls": 0,
+  "remaining": [
+    "isolated SDK transport and full policy/prediction CPU reservations are not yet implemented",
+    "full lifecycle checkpoint identity/resource tampering and initialization interruption coverage remains incomplete"
+  ],
+  "note": "Passing subprocess regressions is not full Gate 1 certification; unit-test temporary fixture costs outside retained process cases are not included."
+}

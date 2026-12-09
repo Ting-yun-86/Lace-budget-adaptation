@@ -5,6 +5,7 @@ an independently accepted OS runner is connected. Long operations retain M1/M2
 transactions and receipts; this module never wraps them in an outer transaction.
 """
 import json
+from .m3_compute import Compute
 from .m1 import encode, fingerprint, Unresolved
 from .m3_contracts import command, json_memory
 from .m3_operations import Operations
@@ -16,6 +17,7 @@ class Runner:
     def __init__(self, executor, surrogates, identity, seed, aware=False):
         self.e, self.s, self.db = executor, surrogates, executor.db
         self.v, self.ops = Views(executor), Operations(executor, surrogates)
+        self.compute = Compute(self.db)
         self.aware = aware
         self.identity = json_memory(dict(identity=identity, seed=seed, aware=aware))
         self.db.executescript('''
@@ -32,13 +34,21 @@ class Runner:
 
     def get(self, key):
         row = self.db.execute('SELECT body FROM m3_run WHERE k=?', (key,)).fetchone()
-        return json.loads(row[0]) if row else None
+        if not row: return None
+        value=json.loads(row[0])
+        if key in ('checkpoint','identity','result'):
+            if set(value)!={'payload','sha256'} or fingerprint(value['payload'])!=value['sha256']:
+                raise ValueError('checkpoint_integrity')
+            return value['payload']
+        return value
 
     def put(self, key, value):
+        if key in ('checkpoint','identity','result'):
+            value=dict(payload=value,sha256=fingerprint(value))
         self.db.execute('INSERT OR REPLACE INTO m3_run VALUES (?,?)', (key,encode(value)))
 
     def resources(self):
-        return dict(accounting=self.e.accounting(),
+        return dict(compute=self.compute.snapshot(),accounting=self.e.accounting(),
             fits=[list(r) for r in self.db.execute('SELECT id,state,seconds,steps FROM m2_fits ORDER BY rowid')],
             active=list(self.db.execute('SELECT g,id FROM m2_active ORDER BY g')),
             observation_commit=self.db.execute("SELECT coalesce(max(id),0) FROM events WHERE kind='committed'").fetchone()[0],
@@ -59,7 +69,9 @@ class Runner:
         cp = self.get('checkpoint')
         if cp['state'] != 'POLICY_INITIALIZING': return
         v = self.view(); rng = restore_rng(cp['rng'])
+        ticket=self.compute.begin('policy','initialize')
         memory = json_memory(policy.initialize(v['spec_view'],v['observations'],v['budget_view'],rng))
+        self.compute.finish(ticket)
         cp.update(memory=memory,rng=list_state(rng.getstate()),state='READY',resources=self.resources())
         with self.db: self.put('checkpoint', cp)
 
@@ -92,7 +104,9 @@ class Runner:
         row = self.db.execute('SELECT body,receipt FROM m3_pending WHERE seq=?',(seq,)).fetchone()
         if row is None:
             v = self.view(); rng = restore_rng(cp['rng'])
+            ticket=self.compute.begin('policy',f'decision-{seq}')
             c, memory = policy.step(v['spec_view'],v['observations'],v['budget_view'],cp['memory'],SDK(self.s,self.v,seq),rng)
+            self.compute.finish(ticket)
             c = command(c,self.e.spec)
             # Resolve ownership before any side effect/staging.
             if c['type']=='FIT':
@@ -123,11 +137,13 @@ class Runner:
         if cp['state']=='SEALED_COMPLETED': return self.get('result')
         if cp['state']!='FINALIZING': raise Unresolved('not_finalizing')
         observations=self.v.project(self.aware)['observations']
+        ticket=self.compute.begin('policy','finalize')
         proposals=json_memory(policy.finalize(observations,cp['memory']))
+        self.compute.finish(ticket)
         if type(proposals)!=list: raise ValueError('proposal_ids')
         for p in proposals: self.v.resolve('point',p)
         from .m3_metrics import certified_hv
         result=dict(status='completed',raw_hv=certified_hv(self.e,[2.,2.]),Q=None,accounting=self.e.accounting())
         with self.db:
-            self.put('result',result); cp['state']='SEALED_COMPLETED'; self.put('checkpoint',cp)
+            self.put('result',result); cp['state']='SEALED_COMPLETED'; cp['resources']=self.resources(); self.put('checkpoint',cp)
         return result
