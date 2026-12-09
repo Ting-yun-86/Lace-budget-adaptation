@@ -62,3 +62,22 @@ class CheckpointTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'decision_integrity'): r.step(Controller())
                 self.assertEqual(s.audit()['fits'],0)
             finally: e.close()
+
+    def test_candidate_failure_and_integrity_failure_are_distinct(self):
+        from src.m3_fixture import Controller
+        class Invalid(Controller):
+            def step(self,*args): return {'type':'HACK'},{}
+        with tempfile.TemporaryDirectory() as tmp:
+            for mode in ('candidate','integrity'):
+                e=Executor(Path(tmp)/mode,Backend(),dict(F=100,M=100,E=100),require_initialization=False)
+                try:
+                    s=Surrogates(e); r=Runner(e,s,{'source':'test'},101)
+                    policy=Invalid() if mode=='candidate' else Controller()
+                    r.initialize(policy)
+                    if mode=='integrity': e.execute('outside','M',[[.1]])
+                    out=r.run(policy)
+                    self.assertEqual(out['status'],'algorithm_failed' if mode=='candidate' else 'implementation_error')
+                    self.assertEqual(out['U'],0 if mode=='candidate' else None)
+                    self.assertIsNone(out['raw_hv'])
+                    self.assertEqual(r.run(policy),out)
+                finally: e.close()

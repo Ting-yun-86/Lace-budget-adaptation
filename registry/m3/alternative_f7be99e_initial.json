@@ -1,0 +1,57 @@
+{
+  "source_sha": "f7be99e499d5a30127df3c0af0b3d8dc8dda60ef",
+  "image": "python@sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c",
+  "backend": "gVisor runsc systrap + hard RLIMIT_AS/CPU/NPROC, no host mounts",
+  "probes": [
+    {
+      "name": "memory",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import resource; resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912)); a=bytearray(600*1024*1024)\n                                                                                     ~~~~~~~~~^^^^^^^^^^^^^^^\nMemoryError\n",
+      "seconds": 2.8932226760007325
+    },
+    {
+      "name": "process",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import os; os.fork()\n               ~~~~~~~^^\nBlockingIOError: [Errno 11] Resource temporarily unavailable\n",
+      "seconds": 1.5349661229993217
+    },
+    {
+      "name": "cpu",
+      "passed": true,
+      "exit": 137,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 3.5189769139979035
+    },
+    {
+      "name": "host_file",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    open(\"/workspace/Lace-budget-adaptation-m3/src/m1.py\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/Lace-budget-adaptation-m3/src/m1.py'\n",
+      "seconds": 1.224586285999976
+    },
+    {
+      "name": "root_readonly",
+      "passed": false,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.2576663740001095
+    },
+    {
+      "name": "network",
+      "passed": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import socket; s=socket.socket(); s.settimeout(2); s.connect((\"1.1.1.1\",443))\n                                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^\nOSError: [Errno 101] Network is unreachable\n",
+      "seconds": 1.378761198000575
+    }
+  ],
+  "full_gate2": "pending",
+  "note": "OS probes alone do not certify lifecycle/SDK/feedback isolation"
+}

@@ -62,3 +62,5 @@
 - 原始交接提交另行独立复验 62/62 通过。Gate 2 实测资源限制仍未生效；未派发任何矩阵任务。
 - 继续补齐：gVisor 每入口新容器与 JSON SDK；初始化七中断窗口；完整 staged memory/资源一致性校验；恢复 attempt ID；独立预测 worker 硬 CPU/看门狗。
 - 不把 Docker cgroup 不可用等同于必须换环境；runsc + 硬 rlimit 替代后端进入实际验收，Gate 2 未通过。
+- 固定提交 f7be99e 完整回归通过，留存16个进程任务含隔离链路恢复；独立7个初始化窗口全部通过。
+- 终态审计补充：仅枚举的候选契约违规赋 U=0；完整性/可信后端违规为 implementation_error；未知/看门狗仍 unresolved，原始 HV 不填零。

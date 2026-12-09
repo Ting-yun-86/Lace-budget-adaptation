@@ -169,3 +169,33 @@ class Runner:
         with self.db:
             self.put('result',result); cp['state']='SEALED_COMPLETED'; cp['resources']=self.resources(); self.put('checkpoint',cp)
         return result
+
+    def run(self,policy,hook=lambda stage:None):
+        """Persist terminal classification without deriving failure from quality.
+
+        Only enumerated candidate contract violations receive U=0. Unknown
+        exceptions, worker exits and watchdogs remain unresolved. Integrity or
+        trusted-backend violations pause the implementation, never the candidate.
+        """
+        previous=self.get('fault')
+        if previous is not None: return previous
+        try:
+            self.initialize(policy)
+            while self.step(policy,hook): pass
+            return self.finalize(policy)
+        except (ValueError,Unresolved) as exc:
+            reason=str(exc)
+            candidate={'command_type','command_fields','memory_depth','integer_range',
+                'nonfinite','memory_type','memory_size','batch_size','coordinate_type',
+                'group','fit_mode','transfer_group','snapshot','source','model','stop_reason',
+                'proposal_ids','dimension','coordinate','unknown_handle'}
+            integrity=('integrity','mismatch','identity','backend contract violation')
+            status=('algorithm_failed' if isinstance(exc,ValueError) and reason in candidate
+                    else 'implementation_error' if isinstance(exc,ValueError) and any(x in reason for x in integrity)
+                    else 'unresolved')
+            result=dict(status=status,raw_hv=None,Q=None,U=0 if status=='algorithm_failed' else None,
+                        accounting=self.e.accounting())
+            with self.db:
+                self.put('fault',result)
+                self.e.event('m3_fault',dict(status=status,reason=reason,attempt=self.attempt_id))
+            return result

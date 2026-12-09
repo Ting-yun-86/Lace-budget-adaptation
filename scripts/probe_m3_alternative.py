@@ -9,7 +9,7 @@ probes={
 'process':('import os; os.fork()',1,'Resource temporarily unavailable'),
 'cpu':('while True: pass',137,''),
 'host_file':('open("/workspace/Lace-budget-adaptation-m3/src/m1.py")',1,'No such file'),
-'root_readonly':('open("/tmp/probe","w")',1,'Read-only file system'),
+'root_readonly':('open("/var/tmp/probe","w")',1,'Read-only file system'),
 'network':('import socket; s=socket.socket(); s.settimeout(2); s.connect(("1.1.1.1",443))',1,'Network is unreachable')}
 rows=[]
 for name,(source,expected,fragment) in probes.items():

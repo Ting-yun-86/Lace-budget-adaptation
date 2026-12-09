@@ -42,11 +42,7 @@ def main():
         def hook(stage):
             if args.fault==stage and r.get('checkpoint')['seq']+1==args.seq:
                 os._exit(73)
-        try:
-            while r.step(policy,hook): pass
-            result=r.finalize(policy)
-        except Unresolved:
-            result={'status':'unresolved','raw_hv':None,'Q':None,'accounting':e.accounting()}
+        result=r.run(policy,hook)
         output=dict(result=result,checkpoint=r.get('checkpoint'),audit=s.audit(),
             backend_calls=sum(1 for _ in (path/'backend_calls.jsonl').open()),
             commands=[json.loads(b)['command'] for (b,) in e.db.execute('SELECT body FROM m3_pending ORDER BY seq')])
