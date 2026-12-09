@@ -77,3 +77,17 @@ class RunnerProcessTests(unittest.TestCase):
                 import sqlite3
                 with sqlite3.connect(path/'ledger.sqlite') as db:
                     self.assertEqual(db.execute('SELECT seconds,steps FROM m2_fits').fetchone(),(120.,100))
+
+    @unittest.skipUnless(os.environ.get('M3_TEST_ISOLATED')=='1','isolated acceptance explicitly enabled')
+    def test_isolated_full_chain_and_receipt_recovery(self):
+        with self.temporary() as tmp:
+            path=Path(tmp)/'isolated'
+            first=self.worker(path,'--isolated','--fault','service_committed')
+            self.assertEqual(first.returncode,73,first.stderr)
+            second=self.worker(path,'--isolated')
+            self.assertEqual(second.returncode,0,second.stderr)
+            result=json.loads((path/'summary.json').read_text())
+            self.assertEqual(result['result']['status'],'completed')
+            self.assertEqual(result['backend_calls'],66)
+            self.assertEqual(result['audit']['fits'],3)
+            self.assertEqual(result['checkpoint']['state'],'SEALED_COMPLETED')

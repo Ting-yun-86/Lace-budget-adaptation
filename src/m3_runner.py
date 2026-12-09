@@ -5,6 +5,9 @@ an independently accepted OS runner is connected. Long operations retain M1/M2
 transactions and receipts; this module never wraps them in an outer transaction.
 """
 import json
+import hashlib
+import platform
+from pathlib import Path
 from .m3_compute import Compute
 from .m1 import encode, fingerprint, Unresolved
 from .m3_contracts import command, json_memory
@@ -19,13 +22,17 @@ class Runner:
         self.v, self.ops = Views(executor), Operations(executor, surrogates)
         self.compute = Compute(self.db)
         self.aware = aware
-        self.identity = json_memory(dict(identity=identity, seed=seed, aware=aware))
+        runtime=dict(python=platform.python_version(),source=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(Path(__file__).parent.glob('*.py')))).hexdigest(),m2=executor.get('m2_identity'))
+        self.identity = json_memory(dict(identity=identity, seed=seed, aware=aware,runtime=runtime))
         self.db.executescript('''
+        CREATE TABLE IF NOT EXISTS m3_attempts(id INTEGER PRIMARY KEY,identity TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS m3_decision_integrity(seq INTEGER PRIMARY KEY,sha TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS m3_run(k TEXT PRIMARY KEY,body TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS m3_pending(seq INTEGER PRIMARY KEY,body TEXT NOT NULL,receipt TEXT);
         ''')
         old = self.get('identity')
         if old is not None and old != self.identity: raise ValueError('runner_identity_changed')
+        with self.db: self.attempt_id=self.db.execute('INSERT INTO m3_attempts(identity) VALUES (?)',(encode(self.identity),)).lastrowid
         if old is None:
             with self.db:
                 self.put('identity', self.identity)
@@ -65,15 +72,21 @@ class Runner:
             models=models, previous=self.get('checkpoint')['receipt'])
         return result
 
-    def initialize(self, policy):
+    def initialize(self, policy, hook=lambda stage:None):
+        source=getattr(policy,'source',None)
+        binding=fingerprint(source) if source is not None else fingerprint(type(policy).__module__+'.'+type(policy).__qualname__)
+        if self.get('policy_binding') not in (None,binding): raise ValueError('policy_source_changed')
+        with self.db: self.put('policy_binding',binding)
         cp = self.get('checkpoint')
         if cp['state'] != 'POLICY_INITIALIZING': return
         v = self.view(); rng = restore_rng(cp['rng'])
         ticket=self.compute.begin('policy','initialize')
         memory = json_memory(policy.initialize(v['spec_view'],v['observations'],v['budget_view'],rng))
-        self.compute.finish(ticket)
+        self.compute.finish(ticket,getattr(policy,"last_cpu",None))
         cp.update(memory=memory,rng=list_state(rng.getstate()),state='READY',resources=self.resources())
+        hook('before_initialize_checkpoint')
         with self.db: self.put('checkpoint', cp)
+        hook('after_initialize_checkpoint')
 
     def dispatch(self, decision, hook):
         c, op = decision['command'], decision['operation_id']
@@ -103,10 +116,14 @@ class Runner:
         if seq > 20000: raise ValueError('operation_resource_limit')
         row = self.db.execute('SELECT body,receipt FROM m3_pending WHERE seq=?',(seq,)).fetchone()
         if row is None:
+            actual=self.resources()
+            for key in ('accounting','fits','active','observation_commit'):
+                if encode(actual[key])!=encode(cp['resources'][key]):
+                    raise ValueError('checkpoint_resource_mismatch')
             v = self.view(); rng = restore_rng(cp['rng'])
             ticket=self.compute.begin('policy',f'decision-{seq}')
             c, memory = policy.step(v['spec_view'],v['observations'],v['budget_view'],cp['memory'],SDK(self.s,self.v,seq),rng)
-            self.compute.finish(ticket)
+            self.compute.finish(ticket,getattr(policy,"last_cpu",None))
             c = command(c,self.e.spec)
             # Resolve ownership before any side effect/staging.
             if c['type']=='FIT':
@@ -116,9 +133,14 @@ class Runner:
             decision = dict(seq=seq,operation_id=f'op_{seq:06d}',command=c,payload_hash=fingerprint(c),
                 memory_next=json_memory(memory),rng_next=list_state(rng.getstate()))
             hook('before_decision_saved')
-            with self.db: self.db.execute('INSERT INTO m3_pending VALUES (?,?,NULL)',(seq,encode(decision)))
+            with self.db:
+                self.db.execute('INSERT INTO m3_pending VALUES (?,?,NULL)',(seq,encode(decision)))
+                self.db.execute('INSERT INTO m3_decision_integrity VALUES (?,?)',(seq,fingerprint(decision)))
             hook('decision_saved')
-        else: decision=json.loads(row[0])
+        else:
+            decision=json.loads(row[0])
+            digest=self.db.execute('SELECT sha FROM m3_decision_integrity WHERE seq=?',(seq,)).fetchone()
+            if not digest or digest[0]!=fingerprint(decision): raise ValueError('decision_integrity')
         if decision['seq']!=seq or decision['operation_id']!=f'op_{seq:06d}': raise ValueError('decision_binding')
         result = self.dispatch(decision,hook)
         hook('service_committed')
@@ -139,7 +161,7 @@ class Runner:
         observations=self.v.project(self.aware)['observations']
         ticket=self.compute.begin('policy','finalize')
         proposals=json_memory(policy.finalize(observations,cp['memory']))
-        self.compute.finish(ticket)
+        self.compute.finish(ticket,getattr(policy,"last_cpu",None))
         if type(proposals)!=list: raise ValueError('proposal_ids')
         for p in proposals: self.v.resolve('point',p)
         from .m3_metrics import certified_hv

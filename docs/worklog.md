@@ -60,3 +60,5 @@
 - 保持 Gate 1 pending、Gate 2 blocked，继续拒绝 M3a 派发。
 - 固定源码 afa8dec 完整回归 71/71 通过；保留 15 个进程故障任务、账本哈希及合成成本摘要。
 - 原始交接提交另行独立复验 62/62 通过。Gate 2 实测资源限制仍未生效；未派发任何矩阵任务。
+- 继续补齐：gVisor 每入口新容器与 JSON SDK；初始化七中断窗口；完整 staged memory/资源一致性校验；恢复 attempt ID；独立预测 worker 硬 CPU/看门狗。
+- 不把 Docker cgroup 不可用等同于必须换环境；runsc + 硬 rlimit 替代后端进入实际验收，Gate 2 未通过。

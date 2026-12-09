@@ -55,8 +55,10 @@ class SDK:
             self.db.execute('INSERT INTO m3_predictions VALUES (?,?,?,NULL,?)', (self.seq,self.calls,payload,'reserved'))
         compute=Compute(self.db)
         ticket=compute.begin('prediction',f'{self.seq}:{self.calls}')
-        result = self.s.predict(raw, points)
-        compute.finish(ticket)
+        from .m3_prediction import predict_bounded
+        receipt=predict_bounded(self.s.model(raw),points,ticket[2])
+        result=receipt['values']
+        compute.finish(ticket,receipt['cpu'])
         with self.db:
             self.db.execute("UPDATE m3_predictions SET result=?,state='committed' WHERE seq=? AND n=?", (encode(result),self.seq,self.calls))
         return result

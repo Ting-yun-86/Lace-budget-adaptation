@@ -64,3 +64,24 @@ Gate 1 成本合计只覆盖保留的合成进程任务；其余临时单元/预
 
 交接原始提交 69adbd9 另外以 git archive 独立重验，62/62 通过、6.866 秒，见 baseline_linux.json。
 本轮 Gate 2 实测仍为 blocked，证据 gate2_linux.json。Gate 1 仍 pending，Gate 3 blocked、0/24。
+
+## gVisor 替代方案与 Gate 1 补齐（2026-12-09）
+
+本轮新增 `m3_isolated.py`：每个 initialize/step/finalize 创建新的 runsc 容器，
+无网络、无宿主挂载、非 root、只读根、删除 capabilities/no-new-privileges；可信 bootstrap
+在顶层策略代码执行前设置不可提升的 AS=512MiB、CPU=2s、NPROC=1、FD=16、文件=1MiB。
+只通过有界 JSON RPC 访问预测；模型权重/账本留宿主。环境清空，禁止 import/反射/私有属性/格式串属性遍历；
+确定性 RNG facade 不暴露时间或对象地址；入口之间只传显式 memory/RNG。
+语言限制补充 OS 边界，不能独立构成沙箱证明。
+
+这提供了不依赖 Docker cgroup 参数的替代方案。初步内存/CPU/fork/网络测试说明当前机器可能可用，
+不能再把“没有可委派 cgroup”当作必须换机器的充分理由。Gate 2 仍须完整越权审计。
+
+Gate 1 新增初始化实际退出/重开七窗口；操作结果及 staged memory 校验；无 pending 时的
+账本/模型/观测提交位置与 checkpoint 一致性校验；恢复 attempt ID；自动源码/Python/M2 身份绑定，
+隔离策略源码另行绑定。预测在独立可信 worker 中执行，硬 CPU 限额与父进程看门狗，
+结果未知时保留计算/预测预占，禁止重新调用。隔离策略 CPU 由容器可信 bootstrap 回报。
+
+正式 Gate 1 判定以新提交后 check_m3_gate1.py 的完整回归和16个留存进程任务为准，
+包含完整隔离链路在服务已提交、checkpoint 未推进时退出后恢复。Gate 1 通过不授权矩阵，
+Gate 2 全生命周期权限和资源审计通过前仍不得派发。

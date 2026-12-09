@@ -19,9 +19,11 @@ class Compute:
                 (kind,operation,allowance,'reserved')).lastrowid
         return ident,time.process_time(),allowance
 
-    def finish(self,ticket):
+    def finish(self,ticket,actual=None):
         ident,started,allowance=ticket
-        elapsed=time.process_time()-started
+        elapsed=time.process_time()-started if actual is None else actual
+        import math
+        if type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed<0: raise ValueError("compute_receipt")
         with self.db:
             self.db.execute("UPDATE m3_compute SET actual=?,state='completed' WHERE id=? AND state='reserved'",(elapsed,ident))
         if elapsed>allowance: raise Unresolved('compute_limit_requires_classification')

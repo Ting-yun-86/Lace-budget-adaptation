@@ -238,13 +238,13 @@ class Executor:
                 self.cache[k]=json.loads(value)
         return result
 
-    def initialize(self,points):
+    def initialize(self,points,*,hook=lambda stage:None):
         points=self.spec.normalize(points)
         if len(points)!=20 or len(set(points))!=20 or min(self.budgets.values())<20: raise ValueError('20 distinct initialization points and budgets required')
         identity=fingerprint(points)
         if self.get('initial_points') not in (None,identity): raise ValueError('initialization changed')
         with self.db: self.set('initial_points',identity)
-        for g in 'FME': self.execute('init-'+g,g,points,_initial=True)
+        for g in 'FME': self.execute('init-'+g,g,points,_initial=True,hook=hook)
         with self.db: self.set('initialized','1')
 
     def stop(self):

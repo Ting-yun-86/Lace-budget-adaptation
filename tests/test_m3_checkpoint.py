@@ -34,3 +34,31 @@ class CheckpointTests(unittest.TestCase):
                 c=Compute(db); c.begin('prediction','1:1')
                 with self.assertRaises(Unresolved): c.begin('prediction','1:2')
             finally: db.close()
+
+    def test_resource_mutation_without_pending_rejected(self):
+        from src.m3_fixture import Controller
+        with tempfile.TemporaryDirectory() as tmp:
+            e=Executor(Path(tmp)/'run',Backend(),dict(F=100,M=100,E=100),require_initialization=False)
+            try:
+                s=Surrogates(e); r=Runner(e,s,{'source':'test'},101)
+                r.initialize(Controller())
+                e.execute('unauthorized-side-effect','M',[[.1]])
+                with self.assertRaisesRegex(ValueError,'resource_mismatch'): r.step(Controller())
+            finally: e.close()
+
+    def test_staged_memory_mutation_rejected(self):
+        from src.m3_fixture import Controller
+        class Crash(BaseException): pass
+        with tempfile.TemporaryDirectory() as tmp:
+            e=Executor(Path(tmp)/'run',Backend(),dict(F=100,M=100,E=100),require_initialization=False)
+            try:
+                s=Surrogates(e); r=Runner(e,s,{'source':'test'},101); r.initialize(Controller())
+                def hook(stage):
+                    if stage=='decision_saved': raise Crash()
+                with self.assertRaises(Crash): r.step(Controller(),hook)
+                row=e.db.execute('SELECT body FROM m3_pending WHERE seq=1').fetchone()[0]
+                body=json.loads(row); body['memory_next']={'forged':True}
+                with e.db: e.db.execute('UPDATE m3_pending SET body=? WHERE seq=1',(json.dumps(body),))
+                with self.assertRaisesRegex(ValueError,'decision_integrity'): r.step(Controller())
+                self.assertEqual(s.audit()['fits'],0)
+            finally: e.close()
