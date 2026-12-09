@@ -1,0 +1,611 @@
+{
+  "source_sha": "afa8decc6ed9839dfe72c4fb1159912ee5620cf0",
+  "gate1": "pending",
+  "gate2": "blocked",
+  "gate3": "blocked",
+  "completed": 0,
+  "planned": 24,
+  "LLM_calls": 0,
+  "tasks": [
+    {
+      "problem": "MW7",
+      "seed": 101,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 101,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 101,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 101,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 101,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 101,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 202,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 202,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 202,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 202,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 202,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "MW7",
+      "seed": 202,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 101,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 101,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 101,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 101,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 101,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 101,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 202,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 202,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 750,
+      "BE": 150,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 202,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 202,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 1500,
+      "BE": 300,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 202,
+      "access": "A0",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 202,
+      "access": "A1",
+      "BF": 3600,
+      "BM": 3000,
+      "BE": 600,
+      "status": "blocked",
+      "attempts": 0,
+      "logical_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "actual_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      },
+      "unknown_cost": {
+        "F": 0,
+        "M": 0,
+        "E": 0
+      }
+    }
+  ]
+}

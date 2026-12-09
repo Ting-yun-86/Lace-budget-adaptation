@@ -1,0 +1,11 @@
+{
+  "source_sha": "69adbd983f5adf00698c4bcadd57ce6382178e63",
+  "tests": 62,
+  "status": "passed",
+  "seconds": 6.866,
+  "python": "3.14.10",
+  "torch": "2.10.0+cpu",
+  "private_log": "artifacts/m3/baseline-69adbd9.log",
+  "sha256": "3f3a143658f6e9e2702073690b8d73ae2dac03811c4018e50d5b7146fcaae170",
+  "method": "git archive of exact handoff commit; fresh extraction; independent unittest discovery"
+}
