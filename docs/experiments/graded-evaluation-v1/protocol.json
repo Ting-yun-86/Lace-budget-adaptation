@@ -1,0 +1,250 @@
+{
+  "plan": "graded-evaluation-v1",
+  "date": "2026-12-13",
+  "architecture_markdown_sha256": "4d321a19a35de502c436764df29e23c7c9b4426798b655a1d09377c74ee84102",
+  "stage": "proposed",
+  "dispatch_enabled": false,
+  "paid_generation_authorized": false,
+  "formal_test_released": false,
+  "dimension": 10,
+  "objectives": 2,
+  "constraints": {
+    "groups": [
+      "M",
+      "E"
+    ],
+    "feasible": "g_M <= 0 and g_E <= 0",
+    "cost_ticks": "N_M + 5*N_E",
+    "C": "cost_ticks/5",
+    "nontransferable_caps": true
+  },
+  "ENG": {
+    "role": "engineering_only",
+    "tasks": 24,
+    "seeds": [
+      101,
+      202
+    ],
+    "access": [
+      "A0",
+      "A1"
+    ],
+    "limits_F_M_E": [
+      [
+        3600,
+        750,
+        150
+      ],
+      [
+        3600,
+        1500,
+        300
+      ],
+      [
+        3600,
+        3000,
+        600
+      ]
+    ],
+    "source": "manual_controller",
+    "requires": [
+      "same_revision_gate1",
+      "same_revision_gate2",
+      "matrix_runner"
+    ],
+    "raw_reference": [
+      2,
+      2
+    ],
+    "Q": null,
+    "C_max_total": 16800
+  },
+  "PIL": {
+    "role": "mechanism_only",
+    "requires": [
+      "ENG_24_pass",
+      "controller_identity_verified",
+      "ledger_replay_verified"
+    ],
+    "tasks": 32,
+    "problems": [
+      "MW7",
+      "LIRCMOP1"
+    ],
+    "seeds": [
+      3101,
+      3102,
+      3103,
+      3104
+    ],
+    "schedule": {
+      "initial_full": 20,
+      "rounds": 20,
+      "F_by_source": [
+        45,
+        67,
+        67
+      ],
+      "M": 74,
+      "E_release": 14,
+      "batch_max": 64,
+      "refit_both_on_rounds": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19
+      ],
+      "E_eligible": "purchased F, true M <= 0, E unpurchased",
+      "carry_over": true,
+      "limits_F_M_E": [
+        3600,
+        1500,
+        300
+      ]
+    },
+    "arms": {
+      "G00": [
+        "fixed",
+        "fixed"
+      ],
+      "G10": [
+        "adaptive",
+        "fixed"
+      ],
+      "G01": [
+        "fixed",
+        "adaptive"
+      ],
+      "G11": [
+        "adaptive",
+        "adaptive"
+      ]
+    },
+    "weights_order": [
+      "P_M",
+      "P_E",
+      "boundary",
+      "distance",
+      "coverage",
+      "replacement"
+    ],
+    "M": {
+      "fixed": {
+        "pressure": false,
+        "leaf": [
+          3,
+          1,
+          1,
+          1,
+          2,
+          0
+        ]
+      },
+      "adaptive": {
+        "pressure": true,
+        "leaf": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "E": {
+      "fixed": [
+        0,
+        4,
+        1,
+        1,
+        2,
+        0
+      ],
+      "adaptive": {
+        "field": "feasible",
+        "quarter": 2,
+        "lo": [
+          0,
+          5,
+          1,
+          2,
+          0,
+          0
+        ],
+        "hi": [
+          0,
+          3,
+          0,
+          1,
+          4,
+          0
+        ]
+      }
+    },
+    "C_max_total": 19200,
+    "gate": {
+      "all_records_resolved": true,
+      "arm": "G00",
+      "min_qualifying_problems": 1,
+      "min_qualifying_seeds_within_same_problem": 2,
+      "min_strict_rounds_per_seed": 4,
+      "strict_if": "cumulative_postinit_M_pass > 14*t",
+      "min_shadow_switch_rounds_per_qualifying_seed": 1,
+      "shadow_E": "adaptive",
+      "positive_raw_HV_any_normal_run": true,
+      "raw_reference": [
+        2,
+        2
+      ]
+    }
+  },
+  "rehearsal": {
+    "conditional": true,
+    "formal_sample": false,
+    "problems": [
+      "MW7",
+      "LIRCMOP1"
+    ],
+    "dev_seeds": [
+      4101,
+      4102
+    ],
+    "mock_validation_seeds": [
+      4201,
+      4202
+    ],
+    "mock_test_seeds": [
+      4301,
+      4302
+    ],
+    "slots_per_arm": 8,
+    "common_starts": 2,
+    "generations": 3,
+    "proposals_per_generation": 2,
+    "edits_per_slot": 1,
+    "enable_pressure_both_arms": true,
+    "finalists_per_arm": 2,
+    "deliveries_per_arm": 1,
+    "max_solves": 88,
+    "max_generation_requests": 6,
+    "C_max_total": 52800
+  },
+  "formal": {
+    "independent_unit": "paired full design block",
+    "contrast": "LLM minus non-LLM single-edit search",
+    "endpoint": "terminal normalized feasible HV delivery utility",
+    "alpha_two_sided": 0.05,
+    "power_target": 0.8,
+    "minimum_useful_difference": null,
+    "blocks": null,
+    "model": null,
+    "monetary_cap": null
+  }
+}
