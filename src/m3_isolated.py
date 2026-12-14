@@ -27,11 +27,14 @@ def isolated_command(name, bootstrap):
     backend on failure. The published profile supplements Docker's seccomp
     filter with per-entry hard limits in the trusted bootstrap.
     """
+    # The cgroup PID ceiling is in force from launch. Set RLIMIT_NPROC in
+    # LIMITS before reading any request. Applying it during the runtime's UID
+    # transition can deny execve itself on hosts that share the numeric UID.
     return DOCKER + ['run', '--rm', '--pull=never', '--name', name,
         '--runtime', 'runc', '--network', 'none', '--ipc=none', '--cgroupns=private',
         '--read-only', '--user', '65534:65534', '--cap-drop', 'ALL',
         '--security-opt', 'no-new-privileges', '--memory=512m', '--memory-swap=512m',
-        '--pids-limit=1', '--cpus=1', '--ulimit', 'nproc=1:1', '--ulimit', 'cpu=2:2',
+        '--pids-limit=1', '--cpus=1', '--ulimit', 'cpu=2:2',
         '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=16777216', '-i', IMAGE,
         'python', '-I', '-S', '-B', '-u', '-c', bootstrap]
 
