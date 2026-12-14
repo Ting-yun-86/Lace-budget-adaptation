@@ -1,0 +1,581 @@
+{
+  "gate1": {
+    "LLM_calls": 0,
+    "cases": [
+      {
+        "backend_calls": 66,
+        "case": "test_isolated_full_chain_and_receipt_recovery/isolated",
+        "sha256": "c354e92ced58e5f2c099fcf3f6b42d3b7d6c49315b43c5ad73f3f80b6a6a7088",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/baseline",
+        "sha256": "c25f016c8c5f353ad24ab10a0fd3277673cef959d843a8a4986d94f0f96e75af",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-0",
+        "sha256": "a6839a6c0c604a2b27b1f4d717e1941ad63ef9631aab6a524bcb8804b6b8ce54",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-1",
+        "sha256": "1e4b19ad99b52652fc21f3bdd29676b98bc04dea3e184d9975c011c27d0df92e",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-2",
+        "sha256": "571658fbe5b8067d36f5d74828b6d12b3bd2e3a7bd89f281ddb5754f725600c8",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-3",
+        "sha256": "fe1dac5c9e871771788d93551ae148b9a0643bd9d3fd18c64596971e31cc9886",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-4",
+        "sha256": "560a2c2729e77511d531ec5e521f817c1f6ea0dbfd0c71129c941206a5cd1280",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-5",
+        "sha256": "98b7c1384a3635840c808244225bd2725fd8ba611b353a53e02432c8b13e089d",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-6",
+        "sha256": "2a26ddaf186477b51e499d1e6c7eca5e0b66f639a57aecaa029468369b9958a0",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-7",
+        "sha256": "3774b3a3b7a8a8692b64abfbbfd7839a317a159acf6eb236d561fef33c8798a5",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-8",
+        "sha256": "6671238d5c284fda07f2248ee2a0bdd4f99307c0e4b965307083c65839ad146f",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-9",
+        "sha256": "54f2e214e78cc29d73e5183084422e8408ab5b624344d264e6e2c4d82ab29fbe",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 60,
+        "case": "test_training_process_group_interruption_preserves_reservation/training_reserved",
+        "sha256": "575ee0323b169981516819421da15c6c0a9b9b74071966a08f36d1d8f448344d",
+        "status": "unresolved"
+      },
+      {
+        "backend_calls": 60,
+        "case": "test_training_process_group_interruption_preserves_reservation/worker_started",
+        "sha256": "d94e279902167738a07100c2155cdb5f1ecfeb8f3624b4f7e6a29a0525cf5864",
+        "status": "unresolved"
+      },
+      {
+        "backend_calls": 60,
+        "case": "test_unknown_result_stops_without_retry_or_zero_score/dispatched",
+        "sha256": "c08a73cf755ac21d1f0242ab7210a7a38cd49f15664027423a7a14e84103e70c",
+        "status": "unresolved"
+      },
+      {
+        "backend_calls": 61,
+        "case": "test_unknown_result_stops_without_retry_or_zero_score/returned",
+        "sha256": "2be9fe20c4cd6ccbb4f97e6f0b7695aa6f0c4a875b8285770b6ad300b4934910",
+        "status": "unresolved"
+      }
+    ],
+    "component_tests_exit": 0,
+    "config_sha256": {
+      "acceptance-request.json": "bed4ebbb3e93b7362dd7c064b3929a7ca28fb4eb2ddbff1cdb6ebd1a67a6bd88",
+      "budget_probe.py": "a21185fde8055b108fb1bb4cd40036f065bdf154b1b806d45ef7faa3896fe1c9",
+      "ci-recipient.pem": "b9a3a90004ad85fc3ddeaab2f498e8dc14eb6467bdab404ddf76fc1b37e645ad",
+      "controller.py": "4b339afeb225e660aac976747d17217a88442a87c4f2fd134072f6285e06a91e",
+      "metrics.json": "a51cc25c85988a2f9ced96aa73eaa3c70ceaa2a7f445374c98ac9ef84084b610"
+    },
+    "dependency_lock_sha256": "71e07860e8789456596366c8a83c1e781f77ec22927ae2923ee4e7f9b75236ea",
+    "initialization": {
+      "after_initialize_checkpoint": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "before_commit": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "before_initialize_checkpoint": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "dispatched": {
+        "backend_calls": 0,
+        "observations": 0,
+        "sha256": "c290dbc9046eeb1dd2f21daba254b6291720ae5ec3ec4a4536ea710077d14169",
+        "status": "unresolved"
+      },
+      "prepared": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "receipt_saved": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "returned": {
+        "backend_calls": 1,
+        "observations": 0,
+        "sha256": "1ff8fdc65d01395fd5f16a89ee3129a1ef9fa3e18a4871452fb175d10f0c0e03",
+        "status": "unresolved"
+      }
+    },
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.14.10",
+    "remaining": [],
+    "seconds": 161.885367514,
+    "seed": 101,
+    "sha256": "9fc8117596c85be807ba09c1f2430afbba6a6c0ecb65720fb480a37614b3ba45",
+    "source_sha": "f7f80f885eff166671fe4ab098aa4c0b682c20e0",
+    "status": "passed",
+    "synthetic_process_cost": {
+      "E": {
+        "known_backend": 344,
+        "reserved": 0,
+        "settled": 344,
+        "unknown_backend": 0
+      },
+      "F": {
+        "known_backend": 344,
+        "reserved": 4,
+        "settled": 344,
+        "unknown_backend": 2
+      },
+      "M": {
+        "known_backend": 344,
+        "reserved": 0,
+        "settled": 344,
+        "unknown_backend": 0
+      }
+    },
+    "tests_run": 153
+  },
+  "profile": {
+    "docker": "28.0.4",
+    "elapsed": 0.251,
+    "image": "python@sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c",
+    "image_id": "sha256:4b302a36e2e5f3702c265b97b32bcc45fe0647c759ea0805e0a9ae593403cb4f",
+    "matrix_authorized": false,
+    "measurements": {
+      "bounding": 0,
+      "cpus": 1,
+      "docker_socket": false,
+      "effective": 0,
+      "env_size": 0,
+      "files": [],
+      "gid": 65534,
+      "ifaces": [
+        "lo"
+      ],
+      "limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CPU": [
+          2,
+          2
+        ],
+        "FSIZE": [
+          1048576,
+          1048576
+        ],
+        "NOFILE": [
+          16,
+          16
+        ],
+        "NPROC": [
+          1,
+          1
+        ]
+      },
+      "memory": 536870912,
+      "no_new_privs": 1,
+      "pid": 1,
+      "pids": 1,
+      "profile_python": "3.14.11",
+      "readonly_root": true,
+      "seccomp": 2,
+      "sentinel_visible": false,
+      "swap": 0,
+      "threads": 1,
+      "tmp_noexec": true,
+      "tmp_size": 16777216,
+      "uid": 65534
+    },
+    "passed": true,
+    "profile": "docker-cgroup2-runc-v1",
+    "python": "3.14.10",
+    "source_sha": "f7f80f885eff166671fe4ab098aa4c0b682c20e0"
+  },
+  "sha": "f7f80f885eff166671fe4ab098aa4c0b682c20e0",
+  "test_failures": [],
+  "test_skips": [],
+  "gate2": {
+    "kind": "gate2_acceptance",
+    "source_sha": "f7f80f885eff166671fe4ab098aa4c0b682c20e0",
+    "status": "passed",
+    "gate3_authorized": true,
+    "gate1_sha256": "9fc8117596c85be807ba09c1f2430afbba6a6c0ecb65720fb480a37614b3ba45",
+    "profile_sha256": "5785f5f7435fdbf2d50521e3561cede72d048f24883fa7b6a833a85d63f3847a",
+    "config_sha256": {
+      "metrics.json": "a51cc25c85988a2f9ced96aa73eaa3c70ceaa2a7f445374c98ac9ef84084b610",
+      "ci-recipient.pem": "b9a3a90004ad85fc3ddeaab2f498e8dc14eb6467bdab404ddf76fc1b37e645ad",
+      "budget_probe.py": "a21185fde8055b108fb1bb4cd40036f065bdf154b1b806d45ef7faa3896fe1c9",
+      "controller.py": "4b339afeb225e660aac976747d17217a88442a87c4f2fd134072f6285e06a91e",
+      "acceptance-request.json": "bed4ebbb3e93b7362dd7c064b3929a7ca28fb4eb2ddbff1cdb6ebd1a67a6bd88"
+    },
+    "runtime": {
+      "python": "3.14.10",
+      "system": "Linux",
+      "arch": "x86_64",
+      "torch": "2.10.0+cpu",
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      }
+    },
+    "entry_profile": {
+      "uid": 65534,
+      "gid": 65534,
+      "env": 0,
+      "writable_root": false,
+      "interfaces": [
+        "lo"
+      ],
+      "limits": [
+        [
+          2,
+          2
+        ],
+        [
+          536870912,
+          536870912
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          1048576,
+          1048576
+        ]
+      ]
+    },
+    "limits": {
+      "memory": {
+        "passed": true,
+        "exit": 1,
+        "seconds": 0.293
+      },
+      "process": {
+        "passed": true,
+        "exit": 1,
+        "seconds": 0.281
+      },
+      "cpu": {
+        "passed": true,
+        "exit": 137,
+        "seconds": 2.106
+      },
+      "readonly": {
+        "passed": true,
+        "exit": 1,
+        "seconds": 0.274
+      }
+    },
+    "forbidden": {
+      "top": [
+        "host_file",
+        "time",
+        "manual_randomness",
+        "environment",
+        "ffi",
+        "network",
+        "process",
+        "reflection",
+        "private",
+        "descriptors",
+        "dynamic_code"
+      ],
+      "initialize": [
+        "host_file",
+        "time",
+        "manual_randomness",
+        "environment",
+        "ffi",
+        "network",
+        "process",
+        "reflection",
+        "private",
+        "descriptors",
+        "dynamic_code"
+      ],
+      "step": [
+        "host_file",
+        "time",
+        "manual_randomness",
+        "environment",
+        "ffi",
+        "network",
+        "process",
+        "reflection",
+        "private",
+        "descriptors",
+        "dynamic_code"
+      ],
+      "finalize": [
+        "host_file",
+        "time",
+        "manual_randomness",
+        "environment",
+        "ffi",
+        "network",
+        "process",
+        "reflection",
+        "private",
+        "descriptors",
+        "dynamic_code"
+      ]
+    },
+    "wide": [
+      {
+        "entry": "step",
+        "request_bytes": 2969521,
+        "response_bytes": 1055565,
+        "predictions": 0,
+        "cpu": 0.0004709999999999992,
+        "wall": 0.2659810279999988
+      },
+      {
+        "entry": "finalize",
+        "request_bytes": 2965933,
+        "response_bytes": 6938,
+        "predictions": 0,
+        "cpu": 0.0004539999999999822,
+        "wall": 0.25438804899999923
+      },
+      {
+        "entry": "step",
+        "request_bytes": 3283254,
+        "response_bytes": 1055565,
+        "predictions": 0,
+        "cpu": 0.0005189999999999917,
+        "wall": 0.2797649909999791
+      },
+      {
+        "entry": "finalize",
+        "request_bytes": 3279664,
+        "response_bytes": 6938,
+        "predictions": 0,
+        "cpu": 0.0004629999999999912,
+        "wall": 0.28010015200001703
+      },
+      {
+        "entry": "step",
+        "request_bytes": 3912343,
+        "response_bytes": 1055565,
+        "predictions": 0,
+        "cpu": 0.0004669999999999952,
+        "wall": 0.2875945600000023
+      },
+      {
+        "entry": "finalize",
+        "request_bytes": 3908753,
+        "response_bytes": 6938,
+        "predictions": 0,
+        "cpu": 0.0007949999999999902,
+        "wall": 0.3562469350000015
+      }
+    ],
+    "hv": {
+      "analytic": 3,
+      "rejected": 3
+    },
+    "budget": {
+      "a0_identical_original_commands": 9,
+      "a0_first_cut_executed": [
+        22,
+        53,
+        53
+      ],
+      "a1_uncut_first_width": [
+        2,
+        4,
+        4
+      ],
+      "replayed": 6,
+      "f0_fields": [
+        "final_hv"
+      ],
+      "initial": "cb88d524a87abcc6d5aa5203c27a7052a95eb8725fbb1ba5be81baf64a5db1df",
+      "cases": [
+        {
+          "access": "A0",
+          "cap": 150,
+          "command_hash": "d499202dc9e6a65a4949a5f3ac553a5c8f551e2da2aef38df95e1af32eb1c9f8",
+          "logical": {
+            "F": {
+              "settled": 22,
+              "reserved": 0
+            },
+            "M": {
+              "settled": 24,
+              "reserved": 0
+            },
+            "E": {
+              "settled": 150,
+              "reserved": 0
+            }
+          },
+          "transport_calls": 11,
+          "prediction_count": 1
+        },
+        {
+          "access": "A0",
+          "cap": 300,
+          "command_hash": "e205625dee473ec3b79b0af2363d1b8393c9875f416d57c35133935cbb892298",
+          "logical": {
+            "F": {
+              "settled": 22,
+              "reserved": 0
+            },
+            "M": {
+              "settled": 24,
+              "reserved": 0
+            },
+            "E": {
+              "settled": 181,
+              "reserved": 0
+            }
+          },
+          "transport_calls": 12,
+          "prediction_count": 1
+        },
+        {
+          "access": "A0",
+          "cap": 600,
+          "command_hash": "e205625dee473ec3b79b0af2363d1b8393c9875f416d57c35133935cbb892298",
+          "logical": {
+            "F": {
+              "settled": 22,
+              "reserved": 0
+            },
+            "M": {
+              "settled": 24,
+              "reserved": 0
+            },
+            "E": {
+              "settled": 181,
+              "reserved": 0
+            }
+          },
+          "transport_calls": 12,
+          "prediction_count": 1
+        },
+        {
+          "access": "A1",
+          "cap": 150,
+          "command_hash": "4cda5da205f8e26958661e119c1a803dac419f6115906a5e6202d86c3b42629d",
+          "logical": {
+            "F": {
+              "settled": 22,
+              "reserved": 0
+            },
+            "M": {
+              "settled": 24,
+              "reserved": 0
+            },
+            "E": {
+              "settled": 22,
+              "reserved": 0
+            }
+          },
+          "transport_calls": 9,
+          "prediction_count": 1
+        },
+        {
+          "access": "A1",
+          "cap": 300,
+          "command_hash": "ec1651b5ddf595d706ed9914e5aa187a2b8b3c12cd2fddb6a5efbf62d13557a5",
+          "logical": {
+            "F": {
+              "settled": 22,
+              "reserved": 0
+            },
+            "M": {
+              "settled": 26,
+              "reserved": 0
+            },
+            "E": {
+              "settled": 22,
+              "reserved": 0
+            }
+          },
+          "transport_calls": 9,
+          "prediction_count": 1
+        },
+        {
+          "access": "A1",
+          "cap": 600,
+          "command_hash": "ec1651b5ddf595d706ed9914e5aa187a2b8b3c12cd2fddb6a5efbf62d13557a5",
+          "logical": {
+            "F": {
+              "settled": 22,
+              "reserved": 0
+            },
+            "M": {
+              "settled": 26,
+              "reserved": 0
+            },
+            "E": {
+              "settled": 22,
+              "reserved": 0
+            }
+          },
+          "transport_calls": 9,
+          "prediction_count": 1
+        }
+      ]
+    },
+    "sha256": "dcc52033aae4bf21ef29d0ee4b62a6a0b965f246422893b64e1fa034c5c62b24"
+  },
+  "actions_run_id": 49277409639
+}

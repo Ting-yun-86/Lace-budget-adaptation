@@ -1,9 +1,15 @@
 {
-  "id": "ENG-CI-261214-003",
-  "mode": "synthetic-recovery-and-isolation",
+  "id": "ENG-CI-261214-004",
+  "mode": "engineering-integration",
+  "parent_sha": "f7f80f885eff166671fe4ab098aa4c0b682c20e0",
+  "controller_sha256": "3f436240db9ff7aeee1d870916bff172d933059f59774653098421d8ee2fd186",
+  "run_matrix_sha256": "500412507253dd9fc61790f05cc0a67f83baf10ef4817c47045933ddab266817",
+  "protocol_sha256": "540a5f0111d8550d615f7772f0c06b234a149b985f435e001ae683460d0d8d5a",
+  "phase": "ENG",
+  "count": 24,
   "platform": "ubuntu-24.04",
   "backend": "docker-cgroup2-runc-v1",
-  "matrix": false,
+  "matrix": true,
   "pilot": false,
   "generation": false
 }

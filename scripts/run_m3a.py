@@ -1,4 +1,5 @@
-"""Diagnose missing gate records. No matrix dispatch is implemented here."""
+"""Read-only by default. Explicit one-shot integration commands require both gates."""
+import argparse
 import sys
 from pathlib import Path
 
@@ -23,13 +24,28 @@ def missing_gates(repo, sha):
     return []
 
 
-def main():
+def main(argv=()):
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--phase', choices=['smoke','start','eng01','eng02','eng03','eng04','finish'])
+    args = parser.parse_args(argv)
     sha = clean_revision(ROOT)
     missing = missing_gates(ROOT, sha)
     if missing:
         raise SystemExit(f'Gate {missing} not verified for {sha[:12]}: zero matrix tasks dispatched')
-    raise SystemExit('No accepted isolated matrix runner: zero tasks dispatched')
+    if args.phase is None:
+        print('Both Linux gates verified. Read-only check, zero tasks dispatched.')
+        return 0
+    from scripts import eng_release as release
+    if args.phase in release.BATCHES:
+        release.run_group(args.phase)
+    elif args.phase=='smoke':
+        release.smoke()
+    elif args.phase=='start':
+        release.start()
+    else:
+        release.finish()
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main(sys.argv[1:]))

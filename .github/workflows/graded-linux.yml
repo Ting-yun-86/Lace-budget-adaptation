@@ -10,16 +10,18 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 210
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONHASHSEED: '0'
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
+      LACE_PREDECESSOR: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14.10'
@@ -32,6 +34,8 @@ jobs:
         run: python -m scripts.check_m3_gate1
       - name: Certify isolation, resource enforcement, budget projections and replay
         run: python -m scripts.certify_m3
+      - name: Full-width synthetic load on the same SHA
+        run: python -m scripts.run_m3a --phase smoke
       - name: Report aggregate status only
         if: always()
         run: python -m scripts.m3_profile --summary
@@ -39,16 +43,78 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          tar -C artifacts/m3/acceptance -czf "$RUNNER_TEMP/verification.tgz" "$GITHUB_SHA"
-          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/verification.tgz" \
-            -outform DER -out "$RUNNER_TEMP/verification.cms" -recip configs/m3/ci-recipient.pem \
-            -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
-          sha256sum "$RUNNER_TEMP/verification.cms"
+          bash scripts/seal_ci.sh verification
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: encrypted-verification
           path: ${{ runner.temp }}/verification.cms
           compression-level: 0
-          retention-days: 1
+          retention-days: 3
           if-no-files-found: error
+      - name: Verify one-shot engineering release
+        id: open
+        run: |
+          if python -c "import json,sys; sys.exit(json.load(open('configs/m3/acceptance-request.json'))['matrix'] is not True)"; then
+            python -m scripts.run_m3a --phase start
+            echo 'ready=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Engineering acceptance group 1 of 4
+        if: steps.open.outputs.ready == 'yes'
+        run: python -m scripts.run_m3a --phase eng01
+      - name: Encrypt engineering group 1 ledgers
+        if: always() && steps.open.outputs.ready == 'yes'
+        run: bash scripts/seal_ci.sh eng01
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.open.outputs.ready == 'yes'
+        with:
+          name: encrypted-eng01
+          path: ${{ runner.temp }}/eng01.cms
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - name: Engineering acceptance group 2 of 4
+        if: steps.open.outputs.ready == 'yes'
+        run: python -m scripts.run_m3a --phase eng02
+      - name: Encrypt engineering group 2 ledgers
+        if: always() && steps.open.outputs.ready == 'yes'
+        run: bash scripts/seal_ci.sh eng02
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.open.outputs.ready == 'yes'
+        with:
+          name: encrypted-eng02
+          path: ${{ runner.temp }}/eng02.cms
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - name: Engineering acceptance group 3 of 4
+        if: steps.open.outputs.ready == 'yes'
+        run: python -m scripts.run_m3a --phase eng03
+      - name: Encrypt engineering group 3 ledgers
+        if: always() && steps.open.outputs.ready == 'yes'
+        run: bash scripts/seal_ci.sh eng03
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.open.outputs.ready == 'yes'
+        with:
+          name: encrypted-eng03
+          path: ${{ runner.temp }}/eng03.cms
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - name: Engineering acceptance group 4 of 4
+        if: steps.open.outputs.ready == 'yes'
+        run: python -m scripts.run_m3a --phase eng04
+      - name: Encrypt engineering group 4 ledgers
+        if: always() && steps.open.outputs.ready == 'yes'
+        run: bash scripts/seal_ci.sh eng04
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.open.outputs.ready == 'yes'
+        with:
+          name: encrypted-eng04
+          path: ${{ runner.temp }}/eng04.cms
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - name: Verify all 24 ledgers, budgets and A0 prefixes
+        if: steps.open.outputs.ready == 'yes'
+        run: python -m scripts.run_m3a --phase finish

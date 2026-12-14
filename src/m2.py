@@ -274,11 +274,15 @@ class Surrogates:
 
     def audit(self):
         for (key,) in self.db.execute('SELECT id FROM m2_snapshots'): self.observation_snapshot(key)
-        for (key,) in self.db.execute('SELECT id FROM m2_models'): self.model(key)
+        models = {}
+        for (key,) in self.db.execute('SELECT id FROM m2_models'):
+            # Each immutable model is hashed and decoded once per audit.
+            models[key] = self.model(key)['group']
         for k,request,g,x,body in self.db.execute('SELECT * FROM m2_predictions'):
             if self.db.execute('SELECT request,g,x FROM purchases WHERE k=?',(k,)).fetchone()!=(request,g,x):
                 raise ValueError('forecast purchase provenance')
             pred=json.loads(body)
-            if pred['model_id']: self.model(pred['model_id'])
+            if pred['model_id'] is not None and models.get(pred['model_id']) != g:
+                raise ValueError('forecast model provenance')
         return dict(evaluation=self.e.audit(),training_pending=bool(self.db.execute("SELECT 1 FROM m2_fits WHERE state='training'").fetchone()),
                     fits=self.db.execute('SELECT count(*) FROM m2_fits').fetchone()[0])

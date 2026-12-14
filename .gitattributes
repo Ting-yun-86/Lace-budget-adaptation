@@ -2,3 +2,6 @@ docs/experiments/graded-evaluation-v1/*.md text eol=lf
 docs/experiments/graded-evaluation-v1/*.json text eol=lf
 docs/experiments/graded-evaluation-v1/*.csv text eol=lf
 docs/experiments/graded-evaluation-v1/*.pdf binary
+configs/m3/engineering_controller.py text eol=lf
+scripts/seal_ci.sh text eol=lf
+configs/m3/ci-recipient.pem text eol=lf

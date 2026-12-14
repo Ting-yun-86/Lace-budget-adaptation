@@ -126,5 +126,6 @@ class AcceptancePathTests(unittest.TestCase):
         self.assertEqual(run_m3a.missing_gates(self.repo, self.sha), [2])
         with patch.object(run_m3a, 'verified_gate2', return_value='3'*64):
             self.assertEqual(run_m3a.missing_gates(self.repo, self.sha), [])
-            with self.assertRaisesRegex(SystemExit, 'No accepted isolated matrix runner'):
-                run_m3a.main()
+            with patch('scripts.eng_release.start') as start:
+                self.assertEqual(run_m3a.main(),0)
+                start.assert_not_called()
