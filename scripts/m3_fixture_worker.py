@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import multiprocessing
 import os
 from pathlib import Path
 import signal
@@ -11,6 +12,25 @@ from src.m1 import Executor, ProblemSpec, Unresolved, encode
 from src.m2 import Surrogates
 from src.m3_runner import Runner
 from src.m3_fixture import Controller
+
+
+def interrupt_fixture(stage):
+    """Terminate only the test subprocess and its own single fitting child."""
+    if os.name=='nt':
+        children=multiprocessing.active_children()
+        expected=int(stage=='worker_started')
+        if len(children)!=expected or any(not p.daemon for p in children):
+            raise RuntimeError('unexpected_fixture_children')
+        for child in children:
+            child.kill()
+            child.join(timeout=5)
+            if child.exitcode is None or child.exitcode==0:
+                raise RuntimeError('training_worker_not_interrupted')
+        os._exit(73)
+    if os.getpgrp()!=os.getpid():
+        raise RuntimeError('fixture_requires_own_process_group')
+    os.killpg(os.getpgrp(),signal.SIGKILL)
+
 
 class Backend:
     spec=ProblemSpec('m3-synthetic','v1',dimension=1)
@@ -28,9 +48,7 @@ def main():
         s=Surrogates(e,seed=101)
         def training_hook(stage):
             if args.fault == stage:
-                # Test supervisor launches a separate session; kill the entire
-                # fixture process group, including the training child.
-                os.killpg(os.getpgrp(),signal.SIGKILL)
+                interrupt_fixture(stage)
         s.fault_hook=training_hook
         e.initialize([[i/20] for i in range(20)])
         identity={'source':hashlib.sha256(b''.join(p.read_bytes() for p in sorted((Path(__file__).resolve().parents[1]/'src').glob('*.py')))).hexdigest(), 'contract':'m3-v1','environment':sys.version}

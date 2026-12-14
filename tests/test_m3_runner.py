@@ -66,7 +66,7 @@ class RunnerProcessTests(unittest.TestCase):
             for fault in ('training_reserved','worker_started'):
                 path=Path(tmp)/fault
                 first=self.worker(path,'--fault',fault)
-                self.assertEqual(first.returncode,-9,first.stderr)
+                self.assertEqual(first.returncode,73 if os.name=='nt' else -9,first.stderr)
                 second=self.worker(path)
                 self.assertEqual(second.returncode,0,second.stderr)
                 result=json.loads((path/'summary.json').read_text())
@@ -75,7 +75,7 @@ class RunnerProcessTests(unittest.TestCase):
                 self.assertEqual(result['audit']['fits'],1)
                 self.assertEqual(result['checkpoint']['seq'],0)
                 import sqlite3
-                with sqlite3.connect(path/'ledger.sqlite') as db:
+                with contextlib.closing(sqlite3.connect(path/'ledger.sqlite')) as db:
                     self.assertEqual(db.execute('SELECT seconds,steps FROM m2_fits').fetchone(),(120.,100))
 
     @unittest.skipUnless(os.environ.get('M3_TEST_ISOLATED')=='1','isolated acceptance explicitly enabled')
