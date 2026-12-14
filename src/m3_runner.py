@@ -16,8 +16,37 @@ from .m3_views import Views
 from .m3_sdk import SDK, initial_rng, restore_rng, list_state
 
 
+def read_record(db, key):
+    """Read a durable record without opening a new runner attempt during replay."""
+    row = db.execute('SELECT body FROM m3_run WHERE k=?', (key,)).fetchone()
+    if not row:
+        return None
+    value = json.loads(row[0])
+    if key in ('checkpoint', 'identity', 'result'):
+        if (not isinstance(value, dict) or set(value) != {'payload', 'sha256'}
+                or not isinstance(value['payload'], dict)
+                or fingerprint(value['payload']) != value['sha256']):
+            raise ValueError('checkpoint_integrity')
+        return value['payload']
+    return value
+
+
+def terminal_binding(executor, identity, result):
+    """Bind the sealed result to the actual ledger, initial design and policy."""
+    return fingerprint([identity, executor.get('identity'), executor.get('initial_points'),
+                        executor.get('m2_identity'), read_record(executor.db, 'policy_binding'),
+                        executor.get('status'), result])
+
+
+def policy_binding(policy):
+    source = getattr(policy, 'source', None)
+    return fingerprint(source if source is not None else type(policy).__module__ + '.' + type(policy).__qualname__)
+
+
 class Runner:
     def __init__(self, executor, surrogates, identity, seed, aware=False):
+        if surrogates.e is not executor or surrogates.db is not executor.db:
+            raise ValueError('runner_service_mismatch')
         self.e, self.s, self.db = executor, surrogates, executor.db
         self.v, self.ops = Views(executor), Operations(executor, surrogates)
         self.compute = Compute(self.db)
@@ -40,14 +69,7 @@ class Runner:
                     state='POLICY_INITIALIZING', identity=self.identity, resources=self.resources()))
 
     def get(self, key):
-        row = self.db.execute('SELECT body FROM m3_run WHERE k=?', (key,)).fetchone()
-        if not row: return None
-        value=json.loads(row[0])
-        if key in ('checkpoint','identity','result'):
-            if set(value)!={'payload','sha256'} or fingerprint(value['payload'])!=value['sha256']:
-                raise ValueError('checkpoint_integrity')
-            return value['payload']
-        return value
+        return read_record(self.db, key)
 
     def put(self, key, value):
         if key in ('checkpoint','identity','result'):
@@ -73,8 +95,7 @@ class Runner:
         return result
 
     def initialize(self, policy, hook=lambda stage:None):
-        source=getattr(policy,'source',None)
-        binding=fingerprint(source) if source is not None else fingerprint(type(policy).__module__+'.'+type(policy).__qualname__)
+        binding=policy_binding(policy)
         if self.get('policy_binding') not in (None,binding): raise ValueError('policy_source_changed')
         with self.db: self.put('policy_binding',binding)
         cp = self.get('checkpoint')
@@ -107,9 +128,15 @@ class Runner:
             return dict(status=r['status'],model=self.v.alias('model',r['model_id']) if r['model_id'] else None)
         return self.ops.short(op,kind,self.v.resolve('model',c['model']) if kind=='ACTIVATE' else c['reason'],hook)
 
-    def step(self, policy, hook=lambda stage: None):
+    def _policy_checkpoint(self, policy):
+        if self.get('fault') is not None: raise Unresolved('terminal_fault')
+        if self.get('policy_binding') != policy_binding(policy): raise ValueError('policy_source_changed')
         cp = self.get('checkpoint')
         if cp['identity'] != self.identity: raise ValueError('checkpoint_identity')
+        return cp
+
+    def step(self, policy, hook=lambda stage: None):
+        cp = self._policy_checkpoint(policy)
         if cp['state'] in ('FINALIZING','SEALED_COMPLETED'): return False
         if cp['state'] != 'READY': raise Unresolved('not_ready')
         seq = cp['seq']+1
@@ -122,8 +149,11 @@ class Runner:
                     raise ValueError('checkpoint_resource_mismatch')
             v = self.view(); rng = restore_rng(cp['rng'])
             ticket=self.compute.begin('policy',f'decision-{seq}')
-            c, memory = policy.step(v['spec_view'],v['observations'],v['budget_view'],cp['memory'],SDK(self.s,self.v,seq),rng)
+            response = policy.step(v['spec_view'],v['observations'],v['budget_view'],cp['memory'],SDK(self.s,self.v,seq),rng)
             self.compute.finish(ticket,getattr(policy,"last_cpu",None))
+            if type(response) not in (list, tuple) or len(response) != 2:
+                raise ValueError('step_result')
+            c, memory = response
             c = command(c,self.e.spec)
             # Resolve ownership before any side effect/staging.
             if c['type']=='FIT':
@@ -155,18 +185,22 @@ class Runner:
         return cp['state']=='READY'
 
     def finalize(self, policy):
-        cp=self.get('checkpoint')
-        if cp['state']=='SEALED_COMPLETED': return self.get('result')
+        cp = self._policy_checkpoint(policy)
+        if cp['state']=='SEALED_COMPLETED':
+            from .m3_metrics import replay
+            if not replay(self.e)['completed']: raise Unresolved('incomplete_seal')
+            return self.get('result')
         if cp['state']!='FINALIZING': raise Unresolved('not_finalizing')
         observations=self.v.project(self.aware)['observations']
         ticket=self.compute.begin('policy','finalize')
         proposals=json_memory(policy.finalize(observations,cp['memory']))
         self.compute.finish(ticket,getattr(policy,"last_cpu",None))
-        if type(proposals)!=list: raise ValueError('proposal_ids')
+        if type(proposals)!=list or any(type(p) is not str for p in proposals): raise ValueError('proposal_ids')
         for p in proposals: self.v.resolve('point',p)
         from .m3_metrics import certified_hv
         result=dict(status='completed',raw_hv=certified_hv(self.e,[2.,2.]),Q=None,accounting=self.e.accounting())
         with self.db:
+            cp['terminal_binding'] = terminal_binding(self.e, self.identity, result)
             self.put('result',result); cp['state']='SEALED_COMPLETED'; cp['resources']=self.resources(); self.put('checkpoint',cp)
         return result
 
@@ -183,9 +217,9 @@ class Runner:
             self.initialize(policy)
             while self.step(policy,hook): pass
             return self.finalize(policy)
-        except (ValueError,Unresolved) as exc:
+        except (ValueError, TypeError, Unresolved) as exc:
             reason=str(exc)
-            candidate={'command_type','command_fields','memory_depth','integer_range',
+            candidate={'step_result','command_type','command_fields','memory_depth','integer_range',
                 'nonfinite','memory_type','memory_size','batch_size','coordinate_type',
                 'group','fit_mode','transfer_group','snapshot','source','model','stop_reason',
                 'proposal_ids','dimension','coordinate','unknown_handle'}

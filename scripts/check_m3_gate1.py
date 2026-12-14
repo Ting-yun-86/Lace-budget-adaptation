@@ -4,38 +4,156 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import time
-ROOT=Path(__file__).resolve().parents[1]
-os.chdir(ROOT)
-if subprocess.check_output(['git','status','--porcelain']).strip():
-    raise SystemExit('Commit source/configuration before acceptance')
-sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-root=ROOT/'artifacts/m3'/('acceptance-'+sha[:12])
-root.mkdir(parents=True,exist_ok=False)
-env=dict(os.environ,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONHASHSEED='0',M3_ACCEPTANCE_ARTIFACTS_ROOT=str(root/'processes'),M3_TEST_ISOLATED='1')
-start=time.monotonic()
-with (root/'tests.log').open('w') as f:
-    run=subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-v'],env=env,stdout=f,stderr=subprocess.STDOUT)
-counts={g:dict(settled=0,reserved=0,known_backend=0,unknown_backend=0) for g in 'FME'}
-cases=[]
-for path in sorted(root.rglob('summary.json')):
-    b=json.loads(path.read_text()); a=b['result']['accounting']
-    for g in 'FME':
-        for key in ('settled','reserved'): counts[g][key]+=a['logical'][g][key]
-        for key in ('known_backend','unknown_backend'): counts[g][key]+=a['physical'][g][key]
-    cases.append(dict(path=str(path.relative_to(ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-        status=b['result']['status'],backend_calls=b['backend_calls'],cost=a['logical'],physical=a['physical']))
-files={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
-report=dict(source_sha=sha,status='passed' if run.returncode==0 and len(cases)==16 else 'failed',component_tests_exit=run.returncode,seconds=time.monotonic()-start,
-    python=platform.python_version(),platform=platform.platform(),seed=101,
-    dependency_lock_sha256=hashlib.sha256(Path('requirements-m2.txt').read_bytes()).hexdigest(),
-    cases=cases,synthetic_process_cost=counts,private_artifacts=files,LLM_calls=0,
-    remaining=[],
-    gate2_required=['full adversarial lifecycle and environment/descriptor/clock access audit; OS probes alone are insufficient'],
-    note='Gate 1 covers trusted dispatch/recovery and the isolated handwritten chain. Gate 2 is separate. Unit-test temporary fixture costs outside retained process cases are not included.')
-Path('registry/m3').mkdir(exist_ok=True)
-Path('registry/m3/gate1_linux.json').write_text(json.dumps(report,indent=2)+'\n')
-print(json.dumps(dict(exit_code=run.returncode,cases=len(cases),cost=counts,status=report['status'])))
-raise SystemExit(run.returncode)
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = {
+    'test_process_crashes_recover_without_duplicate_operations': (
+        'completed', ['baseline'] + [f'case-{i}' for i in range(10)]),
+    'test_isolated_full_chain_and_receipt_recovery': ('completed', ['isolated']),
+    'test_training_process_group_interruption_preserves_reservation': (
+        'unresolved', ['training_reserved', 'worker_started']),
+    'test_unknown_result_stops_without_retry_or_zero_score': (
+        'unresolved', ['dispatched', 'returned']),
+}
+EXPECTED = {f'{test}/{name}/summary.json': status
+            for test, (status, names) in CASES.items() for name in names}
+
+
+def verdict(test_exit, observed):
+    issues = []
+    if test_exit:
+        issues.append('component_tests_failed')
+    for key in sorted(EXPECTED.keys() | observed.keys()):
+        if key not in EXPECTED or observed.get(key) != EXPECTED[key]:
+            issues.append(key)
+    return ('failed', 1, issues) if issues else ('passed', 0, [])
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def acceptance_dir(repo, sha):
+    """Only a full commit ID identifies an acceptance run."""
+    if not re.fullmatch(r'[0-9a-f]{40}(?:[0-9a-f]{24})?', sha):
+        raise ValueError('full_git_revision_required')
+    path = repo / 'artifacts/m3/acceptance' / sha
+    if path.resolve() != repo.resolve() / path.relative_to(repo):
+        raise ValueError('redirected_evidence_directory')
+    return path
+
+
+def clean_revision(repo):
+    if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo).strip():
+        raise SystemExit('Commit source/configuration before acceptance')
+    sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+    probe = acceptance_dir(repo, sha) / 'gate1.json'
+    if subprocess.run(['git', 'check-ignore', '--quiet', '--', probe.relative_to(repo).as_posix()],
+                      cwd=repo).returncode:
+        raise SystemExit('Acceptance evidence must be ignored by Git')
+    return sha
+
+
+def write_once(target, report):
+    with target.open('x', encoding='utf-8') as f:
+        f.write(json.dumps(report, indent=2) + '\n')
+
+
+def config_hashes(repo):
+    return {p.name: digest(p) for p in (repo / 'configs/m3').iterdir() if p.is_file()}
+
+
+def verified_gate1(repo, sha):
+    """Return the exact report digest only for intact evidence from this revision."""
+    try:
+        folder = acceptance_dir(repo, sha)
+        target = folder / 'gate1.json'
+        if target.is_symlink():
+            return None
+        body = target.read_bytes()
+        report = json.loads(body)
+        if (type(report['cases']) is not list or type(report['private_artifacts']) is not dict
+                or report['source_sha'] != sha or report['kind'] != 'gate1_acceptance'
+                or report['status'] != 'passed' or report['remaining'] != []
+                or type(report['component_tests_exit']) is not int
+                or report['dependency_lock_sha256'] != digest(repo / 'requirements-m2.txt')
+                or report['config_sha256'] != config_hashes(repo)):
+            return None
+        run = folder / 'gate1-run'
+        observed = {}
+        artifacts = report['private_artifacts']
+        for case in report['cases']:
+            path = (repo / case['path']).relative_to(run / 'processes').as_posix()
+            if path in observed or artifacts[case['path']] != case['sha256']:
+                return None
+            observed[path] = case['status']
+        log = (run / 'tests.log').relative_to(repo).as_posix()
+        if verdict(report['component_tests_exit'], observed)[1] or log not in artifacts:
+            return None
+        for name, expected in artifacts.items():
+            path = repo / name
+            if not path.resolve().is_relative_to(run.absolute()) or digest(path) != expected:
+                return None
+        for name, status in observed.items():
+            saved = json.loads((run / 'processes' / name).read_bytes())
+            if saved['result']['status'] != status:
+                return None
+        return hashlib.sha256(body).hexdigest()
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
+
+
+def main():
+    if sys.platform != 'linux':
+        raise SystemExit('Gate 1 requires the Linux acceptance environment')
+    sha = clean_revision(ROOT)
+    folder = acceptance_dir(ROOT, sha)
+    root = folder / 'gate1-run'
+    target = folder / 'gate1.json'
+    if target.exists():
+        raise SystemExit('Gate 1 record already exists for this revision')
+    root.mkdir(parents=True, exist_ok=False)
+    processes = root / 'processes'
+    env = dict(os.environ, OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', PYTHONHASHSEED='0',
+               M3_ACCEPTANCE_ARTIFACTS_ROOT=str(processes), M3_TEST_ISOLATED='1')
+    start = time.monotonic()
+    args = ['-m', 'unittest', 'discover', '-s', 'tests', '-v']
+    with (root / 'tests.log').open('x') as f:
+        run = subprocess.run([sys.executable, *args], cwd=ROOT, env=env, stdout=f, stderr=subprocess.STDOUT)
+    counts = {g: dict(settled=0, reserved=0, known_backend=0, unknown_backend=0) for g in 'FME'}
+    cases, observed = [], {}
+    for path in sorted(processes.rglob('summary.json')):
+        b = json.loads(path.read_bytes())
+        a = b['result']['accounting']
+        observed[path.relative_to(processes).as_posix()] = b['result']['status']
+        for g in 'FME':
+            for key in ('settled', 'reserved'):
+                counts[g][key] += a['logical'][g][key]
+            for key in ('known_backend', 'unknown_backend'):
+                counts[g][key] += a['physical'][g][key]
+        cases.append(dict(path=path.relative_to(ROOT).as_posix(), sha256=digest(path),
+                          status=b['result']['status'], backend_calls=b['backend_calls'],
+                          cost=a['logical'], physical=a['physical']))
+    status, exit_code, issues = verdict(run.returncode, observed)
+    if clean_revision(ROOT) != sha:
+        raise SystemExit('Source changed during acceptance. No certificate written.')
+    files = {p.relative_to(ROOT).as_posix(): digest(p) for p in root.rglob('*') if p.is_file()}
+    report = dict(kind='gate1_acceptance', source_sha=sha, status=status, component_tests_exit=run.returncode,
+                  seconds=time.monotonic()-start, python=platform.python_version(),
+                  platform=platform.platform(), seed=101, test_args=args,
+                  dependency_lock_sha256=digest(ROOT / 'requirements-m2.txt'),
+                  config_sha256=config_hashes(ROOT),
+                  cases=cases, synthetic_process_cost=counts, private_artifacts=files, LLM_calls=0,
+                  remaining=issues, gate2_required=['Full lifecycle and resource audit'],
+                  note='Gate 1 covers dispatch/recovery only. Costs cover retained synthetic cases only.')
+    write_once(target, report)
+    print(json.dumps(dict(exit_code=exit_code, cases=len(cases), cost=counts, status=status)))
+    return exit_code
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

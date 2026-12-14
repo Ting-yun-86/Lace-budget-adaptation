@@ -253,6 +253,12 @@ class Surrogates:
                     scope='verified selected purchases; not population accuracy or causal policy attribution')
 
     def feedback(self,arm,final_hv):
+        """Only standalone M2 fixtures can supply an external engineering HV."""
+        if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='m3_run'").fetchone():
+            raise Unresolved('managed_feedback_requires_replay')
+        return self._record_feedback(arm, final_hv)
+
+    def _record_feedback(self,arm,final_hv):
         if arm not in ('F0','F1') or not math.isfinite(final_hv) or final_hv<0: raise ValueError('feedback')
         result=dict(final_hv=final_hv)
         if arm=='F1':

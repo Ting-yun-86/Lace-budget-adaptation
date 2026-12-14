@@ -1,0 +1,136 @@
+"""Synthetic wire checks. The opt-in Linux case requires the real runsc backend."""
+from io import BytesIO
+import json
+import os
+import random
+import time
+import unittest
+from unittest.mock import Mock, patch
+
+from src import m3_isolated as wire
+from src.m1 import Unresolved
+from src.m3_contracts import json_memory
+from src.m3_sdk import list_state
+
+
+SOURCE = '''
+def initialize(spec, observations, budget, rng):
+    return {}
+def step(spec, observations, budget, memory, tools, rng):
+    expected = sum(budget[k]["total"] for k in "FME") - 40
+    if len(observations["points"]) != expected:
+        return {}, None
+    return {"type":"STOP","reason":"strategy_stop"}, memory
+def finalize(observations, memory):
+    return [observations[-1]["point_id"]]
+#'''.ljust(128 * 1024, '"')
+MEMORY = 'm' * (1024 * 1024 - 2)  # the JSON quotes count toward the quota
+STOP = {"type": "STOP", "reason": "strategy_stop"}
+
+
+def step_args(e):
+    totals = dict(F=3600, M=5*e, E=e)
+    budget = {g: dict(total=n, settled=n, reserved=0, remaining=0) for g, n in totals.items()}
+    # Twenty shared points and all remaining purchases at distinct coordinates.
+    groups = ['FME'] * 20
+    for g, n in totals.items():
+        groups.extend([g] * (n - 20))
+    points = []
+    for i, present in enumerate(groups, 1):
+        points.append(dict(point_id=f'point_{i:06d}',
+                           x=[i / len(groups)] + [2.2250738585072014e-308] * 9,
+                           mask={g: g in present for g in totals},
+                           values={g: [-1.7976931348623157e308] * (2 if g == 'F' else 1)
+                                   for g in present}))
+    spec = dict(dimension=10, bounds=[[0., 1.]] * 10, objectives=2, directions=['min', 'min'],
+                constraints_per_group=1, cost_ratio=5, feasibility='g<=0', api_version='m3-v1')
+    models = [dict(model=f'model_{i:06d}', group='E', mode='independent', kind='network')
+              for i in range(1, 41)]
+    obs = dict(points=points, snapshot='snapshot_020000', models=models,
+               previous=dict(status='evaluated', group='E', executed_count=1, terminal=False))
+    return [spec, obs, budget, MEMORY]
+
+
+class TransportTests(unittest.TestCase):
+    def setUp(self):
+        # Only the actual bootstrap's trusted framing code, without any policy.
+        self.reader = {"json": json}
+        exec(wire._WIRE_READER, self.reader)
+
+    def test_all_tiers_complete_history_source_and_memory(self):
+        compile(wire.BOOTSTRAP, "bootstrap", "exec")
+        source = wire.validate_source(SOURCE)
+        self.assertEqual(len(source.encode()), 128 * 1024)
+        rng = random.Random(101)
+        for e, count in [(150, 4460), (300, 5360), (600, 7160)]:
+            with self.subTest(E=e):
+                args = step_args(e)
+                self.assertEqual(len(args[1]["points"]), count)
+                packet = wire._entry_frame(source, "step", args, rng)
+                self.assertGreater(len(packet), 2 * 1024 * 1024)
+                self.assertLessEqual(len(packet), self.reader["ENTRY_BYTES"])
+                response = wire._encode_frame({"values": [0.5]}, wire.RPC_BYTES)
+                stream = BytesIO(packet + response)
+                request = self.reader["read_frame"](stream, self.reader["ENTRY_BYTES"])
+                self.assertEqual(request["source"], source)
+                self.assertEqual(request["args"], args)
+                self.assertEqual(request["rng"], list_state(rng.getstate()))
+                self.assertEqual(self.reader["read_frame"](stream, self.reader["RPC_BYTES"]),
+                                 {"values": [0.5]})
+                self.assertEqual(stream.read(), b"")
+
+    def test_step_result_memory_quota_excludes_command(self):
+        self.assertEqual(wire._entry_result("step", [STOP, MEMORY]), [STOP, MEMORY])
+        with self.assertRaisesRegex(ValueError, "memory_size"):
+            wire._entry_result("step", [STOP, MEMORY + "x"])
+        nested = {}
+        for _ in range(32):
+            nested = [nested]
+        self.assertEqual(wire._entry_result("step", [STOP, nested])[1], json_memory(nested))
+        with self.assertRaisesRegex(ValueError, "step_result"):
+            wire._entry_result("step", [STOP])
+
+    def test_boundary_and_missing_terminator(self):
+        read = self.reader["read_frame"]
+        line = wire._encode_frame("abcd", 7)
+        self.assertEqual(read(BytesIO(line), 7), "abcd")
+        for bad in (line[:-1], b'""', line + b'\n', b''):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "rpc_frame"):
+                read(BytesIO(bad), 6)
+        with self.assertRaisesRegex(Unresolved, "frame_limit"):
+            wire._encode_frame("abcd", 6)
+
+    def test_invalid_or_oversize_host_input_does_not_launch(self):
+        policy = wire.IsolatedPolicy(SOURCE)
+        with patch.object(wire.subprocess, "Popen") as launch:
+            for bad in (float('nan'), 'a' * wire.ENTRY_BYTES):
+                with self.assertRaises(Unresolved):
+                    policy.initialize({}, [bad], None, random.Random(101))
+            launch.assert_not_called()
+
+    def test_partial_writes_and_backpressure(self):
+        frame = b'{"abc":42}\n'
+        sent = bytearray()
+        def short_write(fd, pending):
+            sent.extend(pending[:3])
+            return min(3, len(pending))
+        with patch.object(wire.selectors, 'DefaultSelector') as selector, \
+                patch.object(wire.os, 'set_blocking'), patch.object(wire.os, 'write', short_write):
+            available = selector.return_value.__enter__.return_value.select
+            available.return_value = [True]
+            wire._write_frame(Mock(), frame, time.monotonic() + 5)
+            self.assertEqual(sent, frame)
+            available.return_value = []
+            with self.assertRaisesRegex(Unresolved, "watchdog"):
+                wire._write_frame(Mock(), frame, time.monotonic() + 5)
+
+    @unittest.skipUnless(os.environ.get("M3_TEST_ISOLATED") == "1", "requires Linux runsc")
+    def test_isolated_step_and_finalize_at_tier_limits(self):
+        policy = wire.IsolatedPolicy(SOURCE)
+        for e in (150, 300, 600):
+            with self.subTest(E=e):
+                spec, obs, budget, memory = step_args(e)
+                command, returned = policy.step(spec, obs, budget, memory, None, random.Random(101))
+                self.assertEqual((command, returned), (STOP, memory))
+                self.assertEqual(policy.finalize(obs["points"], memory),
+                                 [obs["points"][-1]["point_id"]])

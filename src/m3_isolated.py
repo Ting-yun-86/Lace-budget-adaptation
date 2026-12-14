@@ -6,7 +6,7 @@ separate: merely constructing this adapter does not certify a sandbox.
 """
 import ast
 import json
-from pathlib import Path
+import os
 import selectors
 import subprocess
 import time
@@ -19,6 +19,60 @@ IMAGE='python@sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a21144
 DOCKER=['docker','--host=unix:///var/run/docker.sock']
 ALLOWED_NAMES={'abs','all','any','bool','dict','enumerate','float','int','len','list','max','min','range','round','sorted','str','sum','tuple','zip'}
 FORBIDDEN={'open','eval','exec','compile','getattr','setattr','delattr','vars','dir','globals','locals','type','object','super','input','print','help','breakpoint','__import__'}
+
+# Bounds include the LF terminator. At D=10 with two objectives and scalar M/E,
+# the widest tier has 3600+3000+600-40=7160 distinct points. Compact JSON needs
+# under 512 bytes per point even with 24-byte floats. Allow 1 MiB for memory,
+# up to 6*128 KiB for escaped source, plus the RNG, handles and envelope.
+ENTRY_BYTES = 8 * 1024 * 1024
+RPC_BYTES = 2 * 1024 * 1024
+
+
+def _encode_frame(value, limit):
+    try:
+        payload = json.dumps(value, ensure_ascii=True, allow_nan=False, separators=(',', ':'))
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise Unresolved('isolated_host_serialization') from exc
+    line = payload.encode('ascii') + b'\n'
+    if len(line) > limit:
+        raise Unresolved('isolated_host_frame_limit')
+    return line
+
+
+def _entry_frame(source, entry, args, rng):
+    request = dict(source=source, entry=entry, args=args, rng=list_state(rng.getstate()),
+                   builtins=sorted(ALLOWED_NAMES))
+    return _encode_frame(request, ENTRY_BYTES)
+
+
+def _write_frame(stream, frame, deadline):
+    # A full history exceeds the OS pipe capacity. Include backpressure in the
+    # existing entry watchdog, even when the worker stops consuming its input.
+    fd = stream.fileno()
+    os.set_blocking(fd, False)
+    pending = memoryview(frame)
+    with selectors.DefaultSelector() as ready:
+        ready.register(fd, selectors.EVENT_WRITE)
+        while pending:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not ready.select(remaining):
+                raise Unresolved('isolated_entry_watchdog')
+            try:
+                sent = os.write(fd, pending)
+            except BlockingIOError:
+                continue
+            if sent == 0:
+                raise Unresolved('isolated_write_incomplete')
+            pending = pending[sent:]
+
+
+def _entry_result(entry, result):
+    if entry != 'step':
+        return json_memory(result)
+    if type(result) is not list or len(result) != 2:
+        raise ValueError('step_result')
+    # The command envelope must not consume the policy's 1 MiB memory quota.
+    return [json_memory(result[0]), json_memory(result[1])]
 
 
 def validate_source(source):
@@ -34,7 +88,15 @@ def validate_source(source):
     return source
 
 
-BOOTSTRAP=r'''
+_WIRE_READER = f'ENTRY_BYTES={ENTRY_BYTES}\nRPC_BYTES={RPC_BYTES}\n' + r'''
+def read_frame(stream, limit):
+    line=stream.readline(limit+1)
+    if len(line)>limit or not line.endswith(b'\n'):
+        raise ValueError('rpc_frame')
+    return json.loads(line)
+'''
+
+BOOTSTRAP = _WIRE_READER + r'''
 import builtins,json,os,random,resource,sys,time,math
 resource.setrlimit(resource.RLIMIT_AS,(512*1024*1024,512*1024*1024))
 resource.setrlimit(resource.RLIMIT_NPROC,(1,1))
@@ -42,14 +104,14 @@ resource.setrlimit(resource.RLIMIT_CPU,(2,2))
 resource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))
 resource.setrlimit(resource.RLIMIT_NOFILE,(16,16))
 os.environ.clear()
-request=json.loads(sys.stdin.readline(2097153))
+request=read_frame(sys.stdin.buffer,ENTRY_BYTES)
 def tuples(x): return tuple(tuples(v) for v in x) if isinstance(x,list) else x
 class Tools:
     def __repr__(self): return '<SDK tools>'
     __str__=__repr__
     def predict(self,model,points):
         print(json.dumps(dict(kind='predict',model=model,points=points),allow_nan=False),flush=True)
-        response=json.loads(sys.stdin.readline(2097153))
+        response=read_frame(sys.stdin.buffer,RPC_BYTES)
         if set(response)!={'values'}: raise ValueError('prediction_rpc')
         return response['values']
 class RNG:
@@ -73,7 +135,7 @@ if request['entry']=='step': args=args+[Tools(),rng]
 elif request['entry']=='initialize': args=args+[rng]
 result=namespace[request['entry']](*args)
 end=resource.getrusage(resource.RUSAGE_SELF)
-print(json.dumps(dict(kind='result',result=result,rng=rng._rng.getstate(),cpu=(end.ru_utime+end.ru_stime)-(start.ru_utime+start.ru_stime)),allow_nan=False),flush=True)
+print(json.dumps(dict(kind='result',result=result,rng=rng._rng.getstate(),cpu=(end.ru_utime+end.ru_stime)-(start.ru_utime+start.ru_stime)),allow_nan=False,separators=(',',':')),flush=True)
 '''
 
 
@@ -83,47 +145,64 @@ class IsolatedPolicy:
         self.last_cpu=None
 
     def call(self,entry,args,rng,tools=None):
+        request = _entry_frame(self.source,entry,args,rng)
         name='lace-policy-'+uuid.uuid4().hex
         cmd=DOCKER+['run','--rm','--name',name,'--runtime','runsc','--network','none','--read-only',
             '--user','65534:65534','--cap-drop','ALL','--security-opt','no-new-privileges',
             '--ulimit','nproc=1:1','--ulimit','cpu=2:2','--tmpfs','/tmp:rw,noexec,nosuid,size=16777216',
             '-i',IMAGE,'python','-I','-S','-u','-c',BOOTSTRAP]
-        p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
-        selector=selectors.DefaultSelector(); selector.register(p.stdout,selectors.EVENT_READ)
-        request=dict(source=self.source,entry=entry,args=args,rng=list_state(rng.getstate()),builtins=sorted(ALLOWED_NAMES))
+        try:
+            p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+        except OSError as exc:
+            raise Unresolved('isolated_start_failed') from exc
+        selector=selectors.DefaultSelector()
         received=b''; deadline=time.monotonic()+30; calls=0
         try:
-            p.stdin.write((json.dumps(request,allow_nan=False)+'\n').encode()); p.stdin.flush()
+            selector.register(p.stdout,selectors.EVENT_READ)
+            _write_frame(p.stdin,request,deadline)
             while True:
-                if not selector.select(max(0,deadline-time.monotonic())): raise Unresolved('isolated_entry_watchdog')
-                import os
+                remaining=deadline-time.monotonic()
+                if remaining<=0 or not selector.select(remaining): raise Unresolved('isolated_entry_watchdog')
                 chunk=os.read(p.stdout.fileno(),65536)
                 if not chunk: raise Unresolved('isolated_entry_aborted_requires_classification')
                 received+=chunk
-                if len(received)>2097152: raise ValueError('rpc_size')
+                if len(received)>RPC_BYTES: raise Unresolved('rpc_size')
                 while b'\n' in received:
-                    line,received=received.split(b'\n',1); message=json.loads(line)
+                    line,received=received.split(b'\n',1)
+                    try:
+                        message=json.loads(line)
+                    except (ValueError, RecursionError) as exc:
+                        raise Unresolved('isolated_response_incomplete') from exc
+                    if type(message) is not dict: raise Unresolved('rpc_kind')
                     if message.get('kind')=='predict':
                         calls+=1
                         if entry!='step' or tools is None or calls>32 or set(message)!={'kind','model','points'}:
                             raise ValueError('rpc_permission')
                         result=tools.predict(message['model'],message['points'])
-                        p.stdin.write((json.dumps({'values':result},allow_nan=False)+'\n').encode()); p.stdin.flush()
+                        _write_frame(p.stdin,_encode_frame({'values':result},RPC_BYTES),deadline)
                     elif message.get('kind')=='result':
                         if set(message)!={'kind','result','rng','cpu'}: raise ValueError('rpc_result')
-                        result=json_memory(message['result']); restored=restore_rng(message['rng'])
                         p.stdin.close()
                         if p.wait(timeout=5)!=0: raise Unresolved('isolated_exit')
+                        result=_entry_result(entry,message['result']); restored=restore_rng(message['rng'])
                         rng.setstate(restored.getstate()); self.last_cpu=message['cpu']
                         return result
                     else: raise ValueError('rpc_kind')
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise Unresolved('isolated_transport_interrupted') from exc
         finally:
             selector.close()
-            if p.poll() is None:
-                subprocess.run(DOCKER+['rm','-f',name],capture_output=True,timeout=10)
-                p.kill(); p.wait()
-            p.stdout.close()
-            if not p.stdin.closed: p.stdin.close()
+            try:
+                if p.poll() is None:
+                    try:
+                        subprocess.run(DOCKER+['rm','-f',name],capture_output=True,timeout=10,check=True)
+                    finally:
+                        p.kill(); p.wait()
+            except (OSError,subprocess.SubprocessError) as exc:
+                raise Unresolved('isolated_cleanup_unconfirmed') from exc
+            finally:
+                p.stdout.close()
+                if not p.stdin.closed: p.stdin.close()
 
     def initialize(self,spec,obs,budget,rng): return self.call('initialize',[spec,obs,budget],rng)
     def step(self,spec,obs,budget,memory,tools,rng): return self.call('step',[spec,obs,budget,memory],rng,tools)

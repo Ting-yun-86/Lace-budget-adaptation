@@ -31,6 +31,7 @@ def json_memory(value):
 def command(value,spec):
     if type(value)!=dict: raise ValueError('command_type')
     kind=value.get('type')
+    if type(kind) is not str: raise ValueError('command_type')
     fields={'EVALUATE':{'type','group','points'},'FIT':{'type','group','snapshot','mode','source'},
             'ACTIVATE':{'type','model'},'STOP':{'type','reason'}}
     if kind not in fields or set(value)!=fields[kind]: raise ValueError('command_fields')

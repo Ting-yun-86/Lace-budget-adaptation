@@ -2,9 +2,23 @@
   "plan": "graded-evaluation-v1",
   "date": "2026-12-13",
   "architecture_markdown_sha256": "4d321a19a35de502c436764df29e23c7c9b4426798b655a1d09377c74ee84102",
-  "stage": "proposed",
+  "revision": "1.1",
+  "stage": "synthetic_api_verified",
   "dispatch_enabled": false,
-  "paid_generation_authorized": false,
+  "batch_generation_enabled": false,
+  "gpt_probe": {
+    "scope": "synthetic_only",
+    "status": "verified_synthetic",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "endpoint": "/v1/responses",
+    "request_limit": 1,
+    "max_output_tokens": 384,
+    "automatic_retries": 0,
+    "store": false,
+    "formal_sample": false,
+    "counts_towards_rehearsal": false,
+    "weekly_credit_attribution": "unverified"
+  },
   "formal_test_released": false,
   "dimension": 10,
   "objectives": 2,
@@ -198,7 +212,8 @@
       "strict_if": "cumulative_postinit_M_pass > 14*t",
       "min_shadow_switch_rounds_per_qualifying_seed": 1,
       "shadow_E": "adaptive",
-      "positive_raw_HV_any_normal_run": true,
+      "min_qualifying_seeds_with_HV_gain": 1,
+      "gain_if": "terminal_raw_HV > initial_raw_HV",
       "raw_reference": [
         2,
         2
@@ -234,6 +249,16 @@
     "deliveries_per_arm": 1,
     "max_solves": 88,
     "max_generation_requests": 6,
+    "requires": [
+      "PIL_gate_pass",
+      "sealed_development_feedback_only",
+      "frozen_model_prompt_schema_and_scoring",
+      "verified_project_budget_and_spending_limit"
+    ],
+    "min_new_rules_changing_selection_per_arm": 1,
+    "comparison": "child_vs_parent_on_identical_development_snapshot",
+    "automatic_retries": 0,
+    "monetary_cap": null,
     "C_max_total": 52800
   },
   "formal": {
