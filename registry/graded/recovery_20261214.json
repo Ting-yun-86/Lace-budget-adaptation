@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "role": "synthetic-only",
+  "seed": 73,
+  "common": {
+    "logical": {
+      "F": 3600,
+      "M": 1500,
+      "E": 300
+    },
+    "ticks": 3000,
+    "decisions": 161,
+    "forecast_calls": 42,
+    "forecast_points": 16582,
+    "fits": 20,
+    "rounds": 20,
+    "policy": "ced623d9ef269710dcb9b222ed43687ed90e9c8e1e0d1ae3c14688ccde001b55",
+    "forecasts_sha256": "1b6efbd7c5826e851cb524574c4e2ecc3c2ddb3f556fd5d0f2b1b4ae8b23881c",
+    "parameters_sha256": "f20d2f99713cfe854599317e10fb8928791e913e6d0c31a9c6ba1a1f46d906ab",
+    "rounds_sha256": "01a5871b9fd2def82bd382038cec57a6e65e1e2359fc1db380d672f1689cfbfd",
+    "decision_sha256": "10f1f17a56fd82452e9b12c8fbc75113237584c94b25249864387cb0afd9f68a",
+    "archive_sha256": "676fc416fcca795878a5dfeb8978efbd142462da3adb456fda34cba942ab7324",
+    "curve_sha256": "02acb45ff41e076b03747f103a5f8c5ebada8dcdadca0fa3d16c9c79fe27e16a"
+  },
+  "runs": [
+    {
+      "attempts": 4,
+      "ledger_sha256": "bbf5a6b35a51c2e6e8786600412455954c48fb16d37d46cc4a3ee8c28de6f93d",
+      "cpu_s": {
+        "policy": 3.078125,
+        "prediction": 45.109375
+      },
+      "training_s": 48.286334499993245,
+      "injected": [
+        "M64@8",
+        "E@26",
+        "stop@161"
+      ],
+      "independent": {
+        "initial_feasible_count": 6,
+        "initial_in_box": 6,
+        "batches": 123,
+        "feasible_count": 243,
+        "in_box": 243,
+        "max_hv_abs_error": 3.1086244689504383e-15
+      }
+    },
+    {
+      "attempts": 1,
+      "ledger_sha256": "6cae30997a3e873897cdf66e5d269876f98ddea7b8b3a4a0496e939caf26d628",
+      "cpu_s": {
+        "policy": 3.15625,
+        "prediction": 44.5
+      },
+      "training_s": 48.15781720000086,
+      "injected": [],
+      "independent": {
+        "initial_feasible_count": 6,
+        "initial_in_box": 6,
+        "batches": 123,
+        "feasible_count": 243,
+        "in_box": 243,
+        "max_hv_abs_error": 3.1086244689504383e-15
+      }
+    },
+    {
+      "attempts": 6,
+      "ledger_sha256": "4af5a0dabe254eecfba6adac370e7bcf6a7d20e030949c5f9660ef110468a7b4",
+      "cpu_s": {
+        "policy": 3.046875,
+        "prediction": 43.34375
+      },
+      "training_s": 46.7715514999727,
+      "injected": [
+        "activate@2",
+        "M64@8",
+        "E@26",
+        "stop@161",
+        "sealed@161"
+      ],
+      "independent": {
+        "initial_feasible_count": 6,
+        "initial_in_box": 6,
+        "batches": 123,
+        "feasible_count": 243,
+        "in_box": 243,
+        "max_hv_abs_error": 3.1086244689504383e-15
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.7",
+    "system": "Windows",
+    "arch": "AMD64",
+    "torch": "2.12.1",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "controller": {
+    "decision_core.py": "cfc25de035044171f8aa76e3a7e2fa46bf3bec28bec6be41ddddfa7dd8719e10",
+    "graded_bridge.py": "9373765a6483b8ebef1cc42c0a7f8262166cb709ee35ad1690a2668dda700be1",
+    "graded_sampling.py": "3230b94061993d394709d5c9b8bc7e759317f928ba62bedc76c3b7dd400b164a",
+    "graded_selector.py": "b316b5998b1ace64601fe0926a6678123d817b901c735b55fe4bbce3c771f2e6",
+    "proposal_space.py": "b1ca98e95d7be03fc570acc84d67d5d6894f4a33cd28535d1a6ef0a149d72ab6",
+    "graded_controller.py": "1e191e4bd096c98921663e2a732df043f727dd7c98719739834066a1ccfeb656"
+  },
+  "formal_sample": false,
+  "benchmark_solves": 0,
+  "generation_requests": 0,
+  "run_order": [
+    "recovery",
+    "continuous",
+    "recovery"
+  ]
+}
