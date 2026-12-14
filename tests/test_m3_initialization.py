@@ -1,9 +1,12 @@
-import json,os,subprocess,sys,tempfile,unittest
+import contextlib,json,os,subprocess,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class InitializationProcessTests(unittest.TestCase):
     def test_initialization_windows(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        root=os.environ.get('M3_ACCEPTANCE_ARTIFACTS_ROOT')
+        manager=(contextlib.nullcontext(Path(root)/'initialization') if root
+                 else tempfile.TemporaryDirectory())
+        with manager as tmp:
             for fault in ('prepared','dispatched','returned','receipt_saved','before_commit','before_initialize_checkpoint','after_initialize_checkpoint'):
                 with self.subTest(fault=fault):
                     path=Path(tmp)/fault

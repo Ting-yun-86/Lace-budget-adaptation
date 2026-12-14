@@ -21,6 +21,30 @@ CASES = {
 }
 EXPECTED = {f'{test}/{name}/summary.json': status
             for test, (status, names) in CASES.items() for name in names}
+INIT = ('prepared', 'dispatched', 'returned', 'receipt_saved', 'before_commit',
+        'before_initialize_checkpoint', 'after_initialize_checkpoint')
+
+
+def init_records(processes):
+    out = {}
+    for name in INIT:
+        path = processes / 'initialization' / name / 'initialization.json'
+        rec = json.loads(path.read_bytes())
+        expected = ('unresolved', int(name == 'returned'), 0) if name in ('dispatched', 'returned') else ('ready', 60, 60)
+        actual = (rec['status'], rec['backend_calls'], len(rec['observations']['observations']))
+        if actual != expected:
+            raise ValueError('initialization_outcome')
+        out[name] = dict(status=actual[0], backend_calls=actual[1], observations=actual[2],
+                         sha256=digest(path))
+    return out
+
+
+def test_count(log):
+    content = log.read_text(encoding='utf-8', errors='replace')
+    match = re.search(r'(?m)^Ran (\d+) tests? in [^\n]+\n\s*OK\s*\Z', content)
+    if not match or '... skipped ' in content:
+        raise ValueError('incomplete_test_log')
+    return int(match[1])
 
 
 def verdict(test_exit, observed):
@@ -94,13 +118,19 @@ def verified_gate1(repo, sha):
         log = (run / 'tests.log').relative_to(repo).as_posix()
         if verdict(report['component_tests_exit'], observed)[1] or log not in artifacts:
             return None
+        if (report['initialization'] != init_records(run / 'processes') or
+                report['tests_run'] != test_count(run / 'tests.log') or
+                set(artifacts) != {p.relative_to(repo).as_posix() for p in run.rglob('*') if p.is_file()}):
+            return None
         for name, expected in artifacts.items():
             path = repo / name
             if not path.resolve().is_relative_to(run.absolute()) or digest(path) != expected:
                 return None
         for name, status in observed.items():
             saved = json.loads((run / 'processes' / name).read_bytes())
-            if saved['result']['status'] != status:
+            case = Path(name).parent.name
+            expected_calls = 66 if status == 'completed' else 60 + int(case == 'returned')
+            if saved['result']['status'] != status or saved['backend_calls'] != expected_calls:
                 return None
         return hashlib.sha256(body).hexdigest()
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
@@ -139,6 +169,13 @@ def main():
                           status=b['result']['status'], backend_calls=b['backend_calls'],
                           cost=a['logical'], physical=a['physical']))
     status, exit_code, issues = verdict(run.returncode, observed)
+    initial, tests_run = {}, 0
+    try:
+        initial = init_records(processes)
+        tests_run = test_count(root / 'tests.log')
+    except (OSError, ValueError, KeyError, TypeError):
+        status, exit_code = 'failed', 1
+        issues.append('initialization_or_test_evidence')
     if clean_revision(ROOT) != sha:
         raise SystemExit('Source changed during acceptance. No certificate written.')
     files = {p.relative_to(ROOT).as_posix(): digest(p) for p in root.rglob('*') if p.is_file()}
@@ -147,11 +184,16 @@ def main():
                   platform=platform.platform(), seed=101, test_args=args,
                   dependency_lock_sha256=digest(ROOT / 'requirements-m2.txt'),
                   config_sha256=config_hashes(ROOT),
-                  cases=cases, synthetic_process_cost=counts, private_artifacts=files, LLM_calls=0,
+                  cases=cases, initialization=initial, tests_run=tests_run,
+                  synthetic_process_cost=counts, private_artifacts=files, LLM_calls=0,
                   remaining=issues, gate2_required=['Full lifecycle and resource audit'],
                   note='Gate 1 covers dispatch/recovery only. Costs cover retained synthetic cases only.')
     write_once(target, report)
-    print(json.dumps(dict(exit_code=exit_code, cases=len(cases), cost=counts, status=status)))
+    if not exit_code and verified_gate1(ROOT, sha) is None:
+        raise SystemExit('Gate 1 readback failed')
+    print(json.dumps(dict(exit_code=exit_code, cases=len(cases), cost=counts, status=status,
+                          tests=tests_run, initialization=len(initial), source_sha=sha,
+                          evidence_sha256=digest(target))))
     return exit_code
 
 

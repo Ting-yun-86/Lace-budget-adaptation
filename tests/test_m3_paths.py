@@ -37,14 +37,22 @@ class AcceptancePathTests(unittest.TestCase):
         self.assertEqual(cwd, self.repo)
         directory = Path(env['M3_ACCEPTANCE_ARTIFACTS_ROOT'])
         self.assertEqual(directory, self.folder / 'gate1-run/processes')
-        stdout.write('simulated regression')
+        stdout.write('simulated regression\nRan 151 tests in 2.00s\n\nOK\n')
+        for name in one.INIT:
+            path = directory / 'initialization' / name / 'initialization.json'
+            path.parent.mkdir(parents=True, exist_ok=False)
+            unknown = name in ('dispatched', 'returned')
+            one.write_once(path, dict(status='unresolved' if unknown else 'ready',
+                                       backend_calls=int(name == 'returned') if unknown else 60,
+                                       observations=dict(observations=[] if unknown else [0]*60)))
         cost = {g: dict(settled=0, reserved=0) for g in 'FME'}
         physical = {g: dict(known_backend=0, unknown_backend=0) for g in 'FME'}
         for name, status in one.EXPECTED.items():
             path = directory / name
             path.parent.mkdir(parents=True)
             one.write_once(path, dict(result=dict(status=status, accounting=dict(
-                logical=cost, physical=physical)), backend_calls=0))
+                logical=cost, physical=physical)), backend_calls=66 if status == 'completed'
+                            else 60 + int('/returned/' in name)))
         return SimpleNamespace(returncode=0)
 
     def test_full_revision_and_no_skip(self):
@@ -80,6 +88,16 @@ class AcceptancePathTests(unittest.TestCase):
         # Even a renamed preflight with its status flipped must be rejected.
         one.write_once(self.gate2, data | dict(status='passed', gate3_authorized=True))
         self.assertEqual(run_m3a.missing_gates(self.repo, self.sha), [2])
+
+    def test_missing_initialization_and_skips_block_acceptance(self):
+        self.assertEqual(one.main(), 0)
+        path = self.folder / 'gate1-run/processes/initialization/returned/initialization.json'
+        path.write_text('{}')
+        self.assertIsNone(one.verified_gate1(self.repo, self.sha))
+        log = self.folder / 'gate1-run/tests.log'
+        log.write_text('Ran 100 tests in 2.0s\n\nOK (skipped=1)\n')
+        with self.assertRaises(ValueError):
+            one.test_count(log)
 
     def test_tampering_and_source_drift(self):
         self.assertEqual(one.main(), 0)

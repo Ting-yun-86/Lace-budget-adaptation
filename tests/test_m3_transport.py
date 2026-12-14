@@ -124,7 +124,7 @@ class TransportTests(unittest.TestCase):
             with self.assertRaisesRegex(Unresolved, "watchdog"):
                 wire._write_frame(Mock(), frame, time.monotonic() + 5)
 
-    @unittest.skipUnless(os.environ.get("M3_TEST_ISOLATED") == "1", "requires Linux runsc")
+    @unittest.skipUnless(os.environ.get("M3_TEST_ISOLATED") == "1", "requires Linux Docker profile")
     def test_isolated_step_and_finalize_at_tier_limits(self):
         policy = wire.IsolatedPolicy(SOURCE)
         for e in (150, 300, 600):

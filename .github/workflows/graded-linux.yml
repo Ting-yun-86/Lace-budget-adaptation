@@ -1,0 +1,35 @@
+name: graded Linux acceptance
+on:
+  push:
+    branches: ['docs/graded-evaluation-plan-v1-20261213']
+    paths:
+      - '.github/workflows/graded-linux.yml'
+      - 'configs/m3/acceptance-request.json'
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONHASHSEED: '0'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Verify isolated profile
+        run: |
+          docker pull "$(python -c 'from src.m3_isolated import IMAGE; print(IMAGE)')"
+          python -m scripts.m3_profile
+      - run: python -m pip install -r requirements-m2.txt
+      - name: Check retained synthetic recovery cases
+        run: python -m scripts.check_m3_gate1
+      - name: Report aggregate status only
+        if: always()
+        run: python -m scripts.m3_profile --summary

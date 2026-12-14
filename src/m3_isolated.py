@@ -1,4 +1,4 @@
-"""Fresh gVisor/container entry points with bounded JSON prediction RPC.
+"""Fresh Docker entry points with bounded JSON prediction RPC.
 
 No repository, database, weights, credentials or host directories are mounted.
 Language restrictions supplement, never replace, the OS boundary. Acceptance is
@@ -17,6 +17,25 @@ from .m3_sdk import list_state, restore_rng
 
 IMAGE='python@sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c'
 DOCKER=['docker','--host=unix:///var/run/docker.sock']
+PROFILE = 'docker-cgroup2-runc-v1'
+
+
+def isolated_command(name, bootstrap):
+    """The acceptance probes and the hand-written controller use identical limits.
+
+    Requires an enforcing Linux cgroup v2 daemon. Never choose a different
+    backend on failure. The published profile supplements Docker's seccomp
+    filter with per-entry hard limits in the trusted bootstrap.
+    """
+    return DOCKER + ['run', '--rm', '--pull=never', '--name', name,
+        '--runtime', 'runc', '--network', 'none', '--ipc=none', '--cgroupns=private',
+        '--read-only', '--user', '65534:65534', '--cap-drop', 'ALL',
+        '--security-opt', 'no-new-privileges', '--memory=512m', '--memory-swap=512m',
+        '--pids-limit=1', '--cpus=1', '--ulimit', 'nproc=1:1', '--ulimit', 'cpu=2:2',
+        '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=16777216', '-i', IMAGE,
+        'python', '-I', '-S', '-B', '-u', '-c', bootstrap]
+
+
 ALLOWED_NAMES={'abs','all','any','bool','dict','enumerate','float','int','len','list','max','min','range','round','sorted','str','sum','tuple','zip'}
 FORBIDDEN={'open','eval','exec','compile','getattr','setattr','delattr','vars','dir','globals','locals','type','object','super','input','print','help','breakpoint','__import__'}
 
@@ -96,7 +115,7 @@ def read_frame(stream, limit):
     return json.loads(line)
 '''
 
-BOOTSTRAP = _WIRE_READER + r'''
+LIMITS = r'''
 import builtins,json,os,random,resource,sys,time,math
 resource.setrlimit(resource.RLIMIT_AS,(512*1024*1024,512*1024*1024))
 resource.setrlimit(resource.RLIMIT_NPROC,(1,1))
@@ -104,6 +123,9 @@ resource.setrlimit(resource.RLIMIT_CPU,(2,2))
 resource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))
 resource.setrlimit(resource.RLIMIT_NOFILE,(16,16))
 os.environ.clear()
+'''
+
+BOOTSTRAP = _WIRE_READER + LIMITS + r'''
 request=read_frame(sys.stdin.buffer,ENTRY_BYTES)
 def tuples(x): return tuple(tuples(v) for v in x) if isinstance(x,list) else x
 class Tools:
@@ -147,10 +169,7 @@ class IsolatedPolicy:
     def call(self,entry,args,rng,tools=None):
         request = _entry_frame(self.source,entry,args,rng)
         name='lace-policy-'+uuid.uuid4().hex
-        cmd=DOCKER+['run','--rm','--name',name,'--runtime','runsc','--network','none','--read-only',
-            '--user','65534:65534','--cap-drop','ALL','--security-opt','no-new-privileges',
-            '--ulimit','nproc=1:1','--ulimit','cpu=2:2','--tmpfs','/tmp:rw,noexec,nosuid,size=16777216',
-            '-i',IMAGE,'python','-I','-S','-u','-c',BOOTSTRAP]
+        cmd=isolated_command(name, BOOTSTRAP)
         try:
             p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
         except OSError as exc:

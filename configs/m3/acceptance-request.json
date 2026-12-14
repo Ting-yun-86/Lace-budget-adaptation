@@ -1,0 +1,9 @@
+{
+  "id": "ENG-CI-261214-001",
+  "mode": "synthetic-recovery-only",
+  "platform": "ubuntu-24.04",
+  "backend": "docker-cgroup2-runc-v1",
+  "matrix": false,
+  "pilot": false,
+  "generation": false
+}
