@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.14.10'
       - name: Verify isolated profile
         run: |
           docker pull "$(python -c 'from src.m3_isolated import IMAGE; print(IMAGE)')"
@@ -30,6 +30,25 @@ jobs:
       - run: python -m pip install -r requirements-m2.txt
       - name: Check retained synthetic recovery cases
         run: python -m scripts.check_m3_gate1
+      - name: Certify isolation, resource enforcement, budget projections and replay
+        run: python -m scripts.certify_m3
       - name: Report aggregate status only
         if: always()
         run: python -m scripts.m3_profile --summary
+      - name: Seal the private verification files for the local investigator
+        if: always()
+        run: |
+          set -euo pipefail
+          tar -C artifacts/m3/acceptance -czf "$RUNNER_TEMP/verification.tgz" "$GITHUB_SHA"
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/verification.tgz" \
+            -outform DER -out "$RUNNER_TEMP/verification.cms" -recip configs/m3/ci-recipient.pem \
+            -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+          sha256sum "$RUNNER_TEMP/verification.cms"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: encrypted-verification
+          path: ${{ runner.temp }}/verification.cms
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error

@@ -6,6 +6,7 @@ separate: merely constructing this adapter does not certify a sandbox.
 """
 import ast
 import json
+import math
 import os
 import selectors
 import subprocess
@@ -129,6 +130,14 @@ os.environ.clear()
 '''
 
 BOOTSTRAP = _WIRE_READER + LIMITS + r'''
+def attestation():
+    return dict(uid=os.getuid(),gid=os.getgid(),env=len(os.environ),
+                limits=[resource.getrlimit(k) for k in (
+                    resource.RLIMIT_CPU,resource.RLIMIT_AS,resource.RLIMIT_NPROC,
+                    resource.RLIMIT_NOFILE,resource.RLIMIT_FSIZE)],
+                writable_root=not bool(os.statvfs('/').f_flag & os.ST_RDONLY),
+                interfaces=sorted(os.listdir('/sys/class/net')))
+initial_attestation=attestation()
 request=read_frame(sys.stdin.buffer,ENTRY_BYTES)
 def tuples(x): return tuple(tuples(v) for v in x) if isinstance(x,list) else x
 class Tools:
@@ -160,14 +169,21 @@ if request['entry']=='step': args=args+[Tools(),rng]
 elif request['entry']=='initialize': args=args+[rng]
 result=namespace[request['entry']](*args)
 end=resource.getrusage(resource.RUSAGE_SELF)
-print(json.dumps(dict(kind='result',result=result,rng=rng._rng.getstate(),cpu=(end.ru_utime+end.ru_stime)-(start.ru_utime+start.ru_stime)),allow_nan=False,separators=(',',':')),flush=True)
+assert initial_attestation==attestation()
+print(json.dumps(dict(kind='result',result=result,rng=rng._rng.getstate(),cpu=(end.ru_utime+end.ru_stime)-(start.ru_utime+start.ru_stime),profile=initial_attestation),allow_nan=False,separators=(',',':')),flush=True)
 '''
+
+
+def expected_profile():
+    return dict(uid=65534, gid=65534, env=0, writable_root=False, interfaces=['lo'],
+                limits=[[v, v] for v in (2, 536870912, 1, 16, 1048576)])
 
 
 class IsolatedPolicy:
     def __init__(self,source):
         self.source=validate_source(source)
         self.last_cpu=None
+        self.transport=[]
 
     def call(self,entry,args,rng,tools=None):
         request = _entry_frame(self.source,entry,args,rng)
@@ -178,7 +194,8 @@ class IsolatedPolicy:
         except OSError as exc:
             raise Unresolved('isolated_start_failed') from exc
         selector=selectors.DefaultSelector()
-        received=b''; deadline=time.monotonic()+30; calls=0
+        received=b''; started=time.monotonic(); deadline=started+30; calls=0
+        response_bytes=0
         try:
             selector.register(p.stdout,selectors.EVENT_READ)
             _write_frame(p.stdin,request,deadline)
@@ -187,6 +204,7 @@ class IsolatedPolicy:
                 if remaining<=0 or not selector.select(remaining): raise Unresolved('isolated_entry_watchdog')
                 chunk=os.read(p.stdout.fileno(),65536)
                 if not chunk: raise Unresolved('isolated_entry_aborted_requires_classification')
+                response_bytes+=len(chunk)
                 received+=chunk
                 if len(received)>RPC_BYTES: raise Unresolved('rpc_size')
                 while b'\n' in received:
@@ -203,11 +221,17 @@ class IsolatedPolicy:
                         result=tools.predict(message['model'],message['points'])
                         _write_frame(p.stdin,_encode_frame({'values':result},RPC_BYTES),deadline)
                     elif message.get('kind')=='result':
-                        if set(message)!={'kind','result','rng','cpu'}: raise ValueError('rpc_result')
+                        if set(message)!={'kind','result','rng','cpu','profile'}: raise ValueError('rpc_result')
+                        if message['profile']!=expected_profile(): raise Unresolved('isolation_profile_changed')
+                        if (type(message['cpu']) not in (float,int) or not math.isfinite(message['cpu'])
+                                or not 0 <= message['cpu'] <= 2):
+                            raise Unresolved('isolation_cpu_receipt')
                         p.stdin.close()
                         if p.wait(timeout=5)!=0: raise Unresolved('isolated_exit')
                         result=_entry_result(entry,message['result']); restored=restore_rng(message['rng'])
                         rng.setstate(restored.getstate()); self.last_cpu=message['cpu']
+                        self.transport.append(dict(entry=entry,request_bytes=len(request),response_bytes=response_bytes,
+                                                   predictions=calls,cpu=self.last_cpu,wall=time.monotonic()-started))
                         return result
                     else: raise ValueError('rpc_kind')
         except (OSError, subprocess.TimeoutExpired) as exc:

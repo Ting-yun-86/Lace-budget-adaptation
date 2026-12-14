@@ -1,4 +1,4 @@
-"""Synthetic wire checks. The opt-in Linux case requires the real runsc backend."""
+"""Synthetic wire checks. The opt-in Linux case requires an enforcing Docker VM."""
 from io import BytesIO
 import json
 import os
@@ -134,3 +134,10 @@ class TransportTests(unittest.TestCase):
                 self.assertEqual((command, returned), (STOP, memory))
                 self.assertEqual(policy.finalize(obs["points"], memory),
                                  [obs["points"][-1]["point_id"]])
+        folder = os.environ.get("M3_ACCEPTANCE_ARTIFACTS_ROOT")
+        if folder:
+            from pathlib import Path
+            path = Path(folder) / "transport-probes.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("x", encoding="utf8") as out:
+                json.dump(policy.transport, out)

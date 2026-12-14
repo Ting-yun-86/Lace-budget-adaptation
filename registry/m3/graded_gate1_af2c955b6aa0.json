@@ -1,0 +1,252 @@
+{
+  "gate1": {
+    "LLM_calls": 0,
+    "cases": [
+      {
+        "backend_calls": 66,
+        "case": "test_isolated_full_chain_and_receipt_recovery/isolated",
+        "sha256": "e7dcca55f24806b7584154caf9951c4c99348afd0a75ccde3882efaa2fed6cde",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/baseline",
+        "sha256": "90b7d957b4756d744821fab3d93d543ad6f65b8548c9ec34acb4f87b3510a55f",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-0",
+        "sha256": "112ab2d3185e9a9d68311104770addabf98d0a13766c4dabc51ba97751d89845",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-1",
+        "sha256": "f003ed30b0da4ce36b59d4931ce1f8c678aa12181b4e44ba2217dbe20a111eb6",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-2",
+        "sha256": "aeedae61f0976522e3e3465c793daa9815c7d783cf918d6aa4568956e81a2514",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-3",
+        "sha256": "2c03315be94d89f7c069ad4a7ce593e04a17ea149b2d995badc0dea2f52861a9",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-4",
+        "sha256": "39b955f0606e1244e820e1fb20ba78931c5033cd4de718c93baab7ded5638050",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-5",
+        "sha256": "a4da731416a55d29322c7bc81e78dde9ba07387376ea96b34c3308c939f1bd5e",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-6",
+        "sha256": "532225c127c54dd16d58dc327b0382ad347563ad0d2866376130245ce3e2fab8",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-7",
+        "sha256": "124796c3c4b44056683d6275ee3ba7377f157b32a9fed2bec0471a9640768165",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-8",
+        "sha256": "6d76a09a921cb55b8b432261a851eeb59a3104466bc684de523a42bb3ed75bed",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 66,
+        "case": "test_process_crashes_recover_without_duplicate_operations/case-9",
+        "sha256": "9399d2ad3439356fa81b514004c2bcb0ab4fa9a18b9073ade100cf42990fd86c",
+        "status": "completed"
+      },
+      {
+        "backend_calls": 60,
+        "case": "test_training_process_group_interruption_preserves_reservation/training_reserved",
+        "sha256": "7dddc4686eddda93a2ed7cb43e3dab7e4a77c8fbf4f4435b5602cbb8714e7c7a",
+        "status": "unresolved"
+      },
+      {
+        "backend_calls": 60,
+        "case": "test_training_process_group_interruption_preserves_reservation/worker_started",
+        "sha256": "d93cad504ef3e552d9b099182338fc012791e738ed0dc45dfe9d9cfd8533009b",
+        "status": "unresolved"
+      },
+      {
+        "backend_calls": 60,
+        "case": "test_unknown_result_stops_without_retry_or_zero_score/dispatched",
+        "sha256": "97fb57441fd12d4fe91ae998f38b8e8946809de6a1ff666f72922ed84097629a",
+        "status": "unresolved"
+      },
+      {
+        "backend_calls": 61,
+        "case": "test_unknown_result_stops_without_retry_or_zero_score/returned",
+        "sha256": "c5775ec6d2ddd39f1436408e46692d2b414ce09a908cfe99bf363ff67ac2aad7",
+        "status": "unresolved"
+      }
+    ],
+    "component_tests_exit": 0,
+    "config_sha256": {
+      "acceptance-request.json": "e39f9b57e557fc9f46327a0a3999859e0b4327d7a5c62e07fc89b19e18050595",
+      "controller.py": "4b339afeb225e660aac976747d17217a88442a87c4f2fd134072f6285e06a91e",
+      "metrics.json": "a51cc25c85988a2f9ced96aa73eaa3c70ceaa2a7f445374c98ac9ef84084b610"
+    },
+    "dependency_lock_sha256": "71e07860e8789456596366c8a83c1e781f77ec22927ae2923ee4e7f9b75236ea",
+    "initialization": {
+      "after_initialize_checkpoint": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "before_commit": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "before_initialize_checkpoint": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "dispatched": {
+        "backend_calls": 0,
+        "observations": 0,
+        "sha256": "c290dbc9046eeb1dd2f21daba254b6291720ae5ec3ec4a4536ea710077d14169",
+        "status": "unresolved"
+      },
+      "prepared": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "receipt_saved": {
+        "backend_calls": 60,
+        "observations": 60,
+        "sha256": "19da17b9dff35ca03fcb2793c6a3390d872962b69442a4df9aca33b4fbbccd9d",
+        "status": "ready"
+      },
+      "returned": {
+        "backend_calls": 1,
+        "observations": 0,
+        "sha256": "1ff8fdc65d01395fd5f16a89ee3129a1ef9fa3e18a4871452fb175d10f0c0e03",
+        "status": "unresolved"
+      }
+    },
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.14.10",
+    "remaining": [],
+    "seconds": 179.220991889,
+    "seed": 101,
+    "sha256": "90cd64c4c2fdd0c5003c0fd06900227de2656112d1c61324939ee5fe991c731a",
+    "source_sha": "af2c955b6aa0e455f41e0ef2a1d6a531c0adfcd7",
+    "status": "passed",
+    "synthetic_process_cost": {
+      "E": {
+        "known_backend": 344,
+        "reserved": 0,
+        "settled": 344,
+        "unknown_backend": 0
+      },
+      "F": {
+        "known_backend": 344,
+        "reserved": 4,
+        "settled": 344,
+        "unknown_backend": 2
+      },
+      "M": {
+        "known_backend": 344,
+        "reserved": 0,
+        "settled": 344,
+        "unknown_backend": 0
+      }
+    },
+    "tests_run": 146
+  },
+  "profile": {
+    "docker": "28.0.4",
+    "elapsed": 0.252,
+    "image": "python@sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c",
+    "image_id": "sha256:4b302a36e2e5f3702c265b97b32bcc45fe0647c759ea0805e0a9ae593403cb4f",
+    "matrix_authorized": false,
+    "measurements": {
+      "bounding": 0,
+      "cpus": 1,
+      "docker_socket": false,
+      "effective": 0,
+      "env_size": 0,
+      "files": [],
+      "gid": 65534,
+      "ifaces": [
+        "lo"
+      ],
+      "limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CPU": [
+          2,
+          2
+        ],
+        "FSIZE": [
+          1048576,
+          1048576
+        ],
+        "NOFILE": [
+          16,
+          16
+        ],
+        "NPROC": [
+          1,
+          1
+        ]
+      },
+      "memory": 536870912,
+      "no_new_privs": 1,
+      "pid": 1,
+      "pids": 1,
+      "profile_python": "3.14.11",
+      "readonly_root": true,
+      "seccomp": 2,
+      "sentinel_visible": false,
+      "swap": 0,
+      "threads": 1,
+      "tmp_noexec": true,
+      "tmp_size": 16777216,
+      "uid": 65534
+    },
+    "passed": true,
+    "profile": "docker-cgroup2-runc-v1",
+    "python": "3.14.10",
+    "source_sha": "af2c955b6aa0e455f41e0ef2a1d6a531c0adfcd7"
+  },
+  "sha": "af2c955b6aa0e455f41e0ef2a1d6a531c0adfcd7",
+  "test_failures": [],
+  "test_skips": [],
+  "actions_run_id": 49272460321,
+  "role": "synthetic_gate1_only",
+  "supersedes_failed_launch": {
+    "actions_run_id": 49272226161,
+    "source_sha": "e91d84fd32edf1c7df75d325631414d56cd75274",
+    "reason": "container entry not started (process limit at uid transition)",
+    "matrix_dispatches": 0
+  }
+}
