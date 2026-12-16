@@ -88,9 +88,19 @@ def compute_charges(db):
 
 def model_digest(models):
     """Models are compared apart from measured worker CPU time."""
-    fitted = [models.model(k) for k, in models.db.execute('SELECT id FROM m2_models ORDER BY rowid')]
-    for row in fitted:
-        require(0<=row.pop('worker_seconds')<=120,'worker_duration')
+    fitted = []
+    charges = models.db.execute('SELECT result,seconds,steps FROM m2_fits ORDER BY rowid')
+    registry = models.db.execute('SELECT id FROM m2_models ORDER BY rowid')
+    for (key,),(result,seconds,steps) in zip(registry,charges,strict=True):
+        row=models.model(key)
+        require(json.loads(result)==dict(model_id=key,status='registered'),'fit_id')
+        if row['kind']=='constant':
+            require(steps==seconds==0 and 'worker_seconds' not in row and
+                    'weights' not in row and math.isfinite(row['constant']),'constant_fit')
+        else:
+            require(row['kind']=='neural' and steps==row.get('steps')==100 and
+                    0<=row.pop('worker_seconds',-1)<=120,'worker_duration')
+        fitted.append(row)
     return fingerprint(fitted)
 
 

@@ -70,12 +70,14 @@ def verify_hashes(folder, sha, gates):
 def restore(args):
     require(bool(re.fullmatch('[0-9a-f]{40}', args.sha)), 'commit')
     kind = args.name
+    partial = getattr(args,'quarantine',False)
+    require(not partial or kind!='verification','full_gates_only')
     prefix = PurePosixPath(args.sha)
     dest = ROOT / 'artifacts/m3/acceptance' / args.sha
     if kind!='verification':
         require(re.fullmatch('eng0[1-4]', kind), 'batch')
         prefix = prefix / 'matrix' / kind
-        dest = dest / 'matrix' / kind
+        dest = dest / ('quarantine' if partial else 'matrix') / kind
     require(not dest.exists() and dest.resolve()==dest, 'evidence_exists_or_redirected')
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT/'artifacts') as tmp:
@@ -101,9 +103,16 @@ def restore(args):
                         file_digest(public.parent/'commands.json')==rec['actions_sha256'],
                         'engine_hashes')
                 verified[rec['task_id']] = file_digest(public)
-            require(len(verified)==6,'incomplete_batch')
+            if partial:
+                require(len(verified)<6 and not (staging/'verified.json').exists(),
+                        'quarantine_incomplete_only')
+                require(all(p.name in {'run_catalog.sqlite'} or
+                        (p.is_dir() and re.fullmatch(r'ENG-[0-9]{2}',p.name))
+                        for p in staging.iterdir()),'unexpected_partial_batch')
+            else:
+                require(len(verified)==6,'incomplete_batch')
         staging.rename(dest)
-    return dict(name=kind, files=count, sha=args.sha, checked=verified)
+    return dict(name=kind, files=count, sha=args.sha, checked=verified,quarantined=partial)
 
 
 if __name__=='__main__':
@@ -115,4 +124,6 @@ if __name__=='__main__':
     parser.add_argument('--key',type=Path,required=True)
     parser.add_argument('--name',default='verification')
     parser.add_argument('--openssl',default='openssl')
+    parser.add_argument('--quarantine',action='store_true',
+                        help='Store an incomplete ENG group outside the certifiable matrix.')
     print(json.dumps(restore(parser.parse_args())))

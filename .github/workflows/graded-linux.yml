@@ -60,13 +60,15 @@ jobs:
             echo 'ready=yes' >> "$GITHUB_OUTPUT"
           fi
       - name: Engineering acceptance group 1 of 4
+        id: run1
         if: steps.open.outputs.ready == 'yes'
         run: python -m scripts.run_m3a --phase eng01
       - name: Encrypt engineering group 1 ledgers
-        if: always() && steps.open.outputs.ready == 'yes'
+        id: seal1
+        if: always() && steps.open.outputs.ready == 'yes' && steps.run1.outcome != 'skipped'
         run: bash scripts/seal_ci.sh eng01
       - uses: actions/upload-artifact@v7
-        if: always() && steps.open.outputs.ready == 'yes'
+        if: always() && steps.seal1.outcome == 'success'
         with:
           name: encrypted-eng01
           path: ${{ runner.temp }}/eng01.cms
@@ -74,13 +76,15 @@ jobs:
           retention-days: 3
           if-no-files-found: error
       - name: Engineering acceptance group 2 of 4
+        id: run2
         if: steps.open.outputs.ready == 'yes'
         run: python -m scripts.run_m3a --phase eng02
       - name: Encrypt engineering group 2 ledgers
-        if: always() && steps.open.outputs.ready == 'yes'
+        id: seal2
+        if: always() && steps.open.outputs.ready == 'yes' && steps.run2.outcome != 'skipped'
         run: bash scripts/seal_ci.sh eng02
       - uses: actions/upload-artifact@v7
-        if: always() && steps.open.outputs.ready == 'yes'
+        if: always() && steps.seal2.outcome == 'success'
         with:
           name: encrypted-eng02
           path: ${{ runner.temp }}/eng02.cms
@@ -88,13 +92,15 @@ jobs:
           retention-days: 3
           if-no-files-found: error
       - name: Engineering acceptance group 3 of 4
+        id: run3
         if: steps.open.outputs.ready == 'yes'
         run: python -m scripts.run_m3a --phase eng03
       - name: Encrypt engineering group 3 ledgers
-        if: always() && steps.open.outputs.ready == 'yes'
+        id: seal3
+        if: always() && steps.open.outputs.ready == 'yes' && steps.run3.outcome != 'skipped'
         run: bash scripts/seal_ci.sh eng03
       - uses: actions/upload-artifact@v7
-        if: always() && steps.open.outputs.ready == 'yes'
+        if: always() && steps.seal3.outcome == 'success'
         with:
           name: encrypted-eng03
           path: ${{ runner.temp }}/eng03.cms
@@ -102,13 +108,15 @@ jobs:
           retention-days: 3
           if-no-files-found: error
       - name: Engineering acceptance group 4 of 4
+        id: run4
         if: steps.open.outputs.ready == 'yes'
         run: python -m scripts.run_m3a --phase eng04
       - name: Encrypt engineering group 4 ledgers
-        if: always() && steps.open.outputs.ready == 'yes'
+        id: seal4
+        if: always() && steps.open.outputs.ready == 'yes' && steps.run4.outcome != 'skipped'
         run: bash scripts/seal_ci.sh eng04
       - uses: actions/upload-artifact@v7
-        if: always() && steps.open.outputs.ready == 'yes'
+        if: always() && steps.seal4.outcome == 'success'
         with:
           name: encrypted-eng04
           path: ${{ runner.temp }}/eng04.cms

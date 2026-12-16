@@ -1,0 +1,55 @@
+{
+  "role": "engineering_only",
+  "actions_run": "49283480130",
+  "source_sha": "0258293e1c0e257cb20d2b944c508014b8133891",
+  "status": "failed",
+  "completed": 17,
+  "blocked": 6,
+  "unresolved": "ENG-18",
+  "failure": {
+    "status": "unresolved",
+    "ledger_sha256": "07e3cc326a9e53a78ceb3af6d6ee0c11a2cdedc42ff08de1d70e7106a46f2c5d",
+    "committed": 59,
+    "counts": {
+      "F": 1644,
+      "M": 1212,
+      "E": 252
+    },
+    "ticks": 2472,
+    "fits": 4,
+    "reason": "isolated_entry_watchdog"
+  },
+  "counts": {
+    "F": 49956,
+    "M": 29712,
+    "E": 5766
+  },
+  "C": 11708.4,
+  "fits": 88,
+  "unknown_backend": 0,
+  "reserved_evaluations": 0,
+  "generation_requests": 0,
+  "formal_sample": false,
+  "ledger_sha256": [
+    "a470e60679b2b07478f6fdc0b22a2c7ec388ea859e59de6e826198e9dab94bc0",
+    "7b86e806f405cdd26eacc003c30944661091298fa900f813a3541cc4fe45d71e",
+    "cf6ea85f8f2322e87d7fc7e415a6a86a7b65d01f631f25641ca36c3e706e6f06",
+    "13aee39cfd352741a983620c26e2343aa837ebd07f292056be1aef15f9b5c9d2",
+    "1abed3f6ad065a20dafcb865310cb6da13caa7ed0cd19c8e4f9d27948bb5d39a",
+    "6e7ad7a3ae55a6dee44bc858bce9c723c1f67e225658abbfda0c9357ddd7ee86",
+    "d0094632779dc177a0f99f4459ba8747ad77a008de5f1c3bc9194fe7be46822d",
+    "0e60b0386025c59cd992d2fea6abcae8df02b3913c56d159245060e79f5af544",
+    "63c0e68a4cefca252b92bda0234918c65c90e65b7f822983e3e43edb0b4c6c33",
+    "4f8f6fb9bf1890049fb3ffb138bc88c2741a0db6c62aa90f6ac2ccdefd276ff5",
+    "6b9fb9cb54d219d834c59431e27f7c09689710da3ad0a46e4b652f3d43df76f8",
+    "e4498f95919ceab861531398690da2d08d904fe554a0ecbb16cf74ebea6403d9",
+    "cf9e624e2e7302975f5bc423482a7cd747b1450e36463a2eebebd80249627f5c",
+    "709b8b627f5fdcef67585f9135f585fd111c9efe610fb9fb0e8978cb90bb5bb3",
+    "878008ddca0a8e90e321e4625b821e319debd88d6ca2b9f417790106aaf2eb45",
+    "cddde26de4150a80623862d31b1afac1d5012f9a184b01afc30ccbdadbae3c56",
+    "baaaa4d28eb9b80922c34c50731bd0372daf2638fcb6b15b31639add77d6aacc"
+  ],
+  "max_hv_abs_error": 0.0,
+  "gate1": "16de4e77ca5f156f415b6aabb32b20245fa67ec68b02366717557c31cc9fecf9",
+  "gate2": "90c296b402fbace27a73afb18707e2d8fd01147828c85001bcad1c9f0cdc034a"
+}

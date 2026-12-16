@@ -10,7 +10,7 @@ from design import graded_controller as ctl
 from design import proposal_space as space
 from design.graded_sampling import initial_points
 from scripts.eng_panel import PLAN
-from scripts.graded_audit import slice_area
+from scripts.graded_audit import model_digest, slice_area
 from scripts.graded_recovery import fault_at
 from scripts.graded_replay import ForecastTape, pilot_record
 from scripts.read_sealed import open_sealed
@@ -91,6 +91,25 @@ class Simulation:
 
 
 class TestController(unittest.TestCase):
+    def test_constant_fit_has_no_worker_and_neural_must_have_one(self):
+        from types import SimpleNamespace
+        db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.executescript('CREATE TABLE m2_models(id); CREATE TABLE m2_fits(result,seconds,steps);'
+                         "INSERT INTO m2_models VALUES('a');")
+        db.execute('INSERT INTO m2_fits VALUES(?,0,0)',(encode(dict(model_id='a',status='registered')),))
+        value=dict(kind='constant',constant=1.)
+        model=SimpleNamespace(db=db,model=lambda key:value.copy())
+        self.assertEqual(len(model_digest(model)),64)
+        db.execute('UPDATE m2_fits SET steps=100,seconds=1.0')
+        with self.assertRaisesRegex(ValueError,'constant_fit'):
+            model_digest(model)
+        value=dict(kind='neural',steps=100)
+        with self.assertRaisesRegex(ValueError,'worker_duration'):
+            model_digest(model)
+        self.assertEqual(len(model_digest(SimpleNamespace(db=db,model=lambda k:value|dict(
+            worker_seconds=.5)))),64)
+
     def test_independent_area(self):
         data=[(.5,1.5),(1.,1.),(1.,1.),(1.,1.5),(1.5,.5),(2.,0.),(0.,3.)]
         self.assertEqual(slice_area(data),1.5)

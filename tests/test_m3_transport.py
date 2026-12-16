@@ -108,6 +108,35 @@ class TransportTests(unittest.TestCase):
                     policy.initialize({}, [bad], None, random.Random(101))
             launch.assert_not_called()
 
+    def test_ready_before_request_with_split_header(self):
+        header=wire._encode_frame(dict(kind='ready',profile=wire.expected_profile()),2048)
+        ready=Mock()
+        ready.select.return_value=[True]
+        with patch.object(wire.os,'read',side_effect=[header[:7],header[7:]]):
+            self.assertEqual(wire._wait_ready(Mock(),ready,time.monotonic()+2),len(header))
+        self.assertEqual(ready.select.call_count,2)
+        for bad,reason in [(b'','closed'),(b'0'*2049,'size'),(b'{}\n','attestation'),
+                           (header+header,'framing'),(header+b'x','framing'),
+                           (header.replace(b'"uid":65534',b'"uid":0'),'attestation')]:
+            with self.subTest(reason=reason),patch.object(wire.os,'read',return_value=bad), \
+                    self.assertRaisesRegex(Unresolved, 'startup_'+reason):
+                wire._wait_ready(Mock(),ready,time.monotonic()+2)
+        with self.assertRaisesRegex(Unresolved,'startup_watchdog'):
+            wire._wait_ready(Mock(),ready,time.monotonic()-1)
+
+    def test_no_payload_sent_before_attestation(self):
+        process=Mock()
+        process.poll.return_value=1
+        selector=Mock()
+        selector.select.return_value=[]
+        with patch.object(wire.subprocess,'Popen',return_value=process), \
+                patch.object(wire.selectors,'DefaultSelector',return_value=selector), \
+                patch.object(wire,'_write_frame') as send:
+            with self.assertRaisesRegex(Unresolved,'startup_watchdog'):
+                wire.IsolatedPolicy(SOURCE).finalize([], {})
+            send.assert_not_called()
+            process.stdin.write.assert_not_called()
+
     def test_partial_writes_and_backpressure(self):
         frame = b'{"abc":42}\n'
         sent = bytearray()
@@ -134,6 +163,8 @@ class TransportTests(unittest.TestCase):
                 self.assertEqual((command, returned), (STOP, memory))
                 self.assertEqual(policy.finalize(obs["points"], memory),
                                  [obs["points"][-1]["point_id"]])
+        self.assertTrue(all(0 < row['startup_s'] <= row['request_sent_s'] <= row['wall']
+                            and 0 < row['ready_bytes'] <= 2048 for row in policy.transport))
         folder = os.environ.get("M3_ACCEPTANCE_ARTIFACTS_ROOT")
         if folder:
             from pathlib import Path

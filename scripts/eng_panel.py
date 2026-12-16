@@ -111,6 +111,16 @@ def run_cell(folder, release, task):
         runner = Runner(e,models,dict(role='engineering',release=release,task=task),
                         seed,aware=task['access']=='A1')
         outcome = runner.run(policy)
+        if outcome['status']!='completed':
+            event=e.db.execute("SELECT body FROM events WHERE kind='m3_fault' ORDER BY id DESC LIMIT 1").fetchone()
+            reason=json.loads(event[0]).get('reason') if event else None
+            safe={'isolated_startup_watchdog','isolated_request_watchdog',
+                  'isolated_prediction_reply_watchdog','isolated_response_watchdog',
+                  'isolated_startup_attestation','isolated_startup_closed'}
+            diagnostic=dict(task_id=task['task_id'],committed=runner.get('checkpoint')['seq'],
+                            reason=reason if reason in safe else 'review_private_ledger',
+                            ticks=e.accounting()['ticks'])
+            print('LACE_ENG_PAUSE '+json.dumps(diagnostic),flush=True)
         require(outcome['status']=='completed', 'nonterminal_engineering_cell')
         report.update(certified_summary(e,models,outcome,expectation(task)['fits']))
         actions = audit_actions(runner,policy,task,report)

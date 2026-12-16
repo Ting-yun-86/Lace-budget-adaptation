@@ -68,7 +68,29 @@ def _entry_frame(source, entry, args, rng):
     return _encode_frame(request, ENTRY_BYTES)
 
 
-def _write_frame(stream, frame, deadline):
+def _wait_ready(stream, ready, deadline):
+    """The trusted bootstrap attests before it receives any task bytes."""
+    header = bytearray()
+    while b'\n' not in header:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0 or not ready.select(remaining):
+            raise Unresolved('isolated_startup_watchdog')
+        part = os.read(stream.fileno(), 2049-len(header))
+        if not part:
+            raise Unresolved('isolated_startup_closed')
+        header.extend(part)
+        if len(header)>2048:
+            raise Unresolved('isolated_startup_size')
+    if header.count(b'\n')!=1 or not header.endswith(b'\n'):
+        raise Unresolved('isolated_startup_framing')
+    # Require canonical bytes. Duplicate fields cannot shadow attestation data.
+    expected = _encode_frame(dict(kind='ready',profile=expected_profile()),2048)
+    if header!=expected:
+        raise Unresolved('isolated_startup_attestation')
+    return len(header)
+
+
+def _write_frame(stream, frame, deadline, phase='request'):
     # A full history exceeds the OS pipe capacity. Include backpressure in the
     # existing entry watchdog, even when the worker stops consuming its input.
     fd = stream.fileno()
@@ -79,7 +101,7 @@ def _write_frame(stream, frame, deadline):
         while pending:
             remaining = deadline - time.monotonic()
             if remaining <= 0 or not ready.select(remaining):
-                raise Unresolved('isolated_entry_watchdog')
+                raise Unresolved('isolated_'+phase+'_watchdog')
             try:
                 sent = os.write(fd, pending)
             except BlockingIOError:
@@ -138,6 +160,7 @@ def attestation():
                 writable_root=not bool(os.statvfs('/').f_flag & os.ST_RDONLY),
                 interfaces=sorted(os.listdir('/sys/class/net')))
 initial_attestation=attestation()
+print(json.dumps(dict(kind='ready',profile=initial_attestation),separators=(',',':')),flush=True)
 request=read_frame(sys.stdin.buffer,ENTRY_BYTES)
 def tuples(x): return tuple(tuples(v) for v in x) if isinstance(x,list) else x
 class Tools:
@@ -198,10 +221,13 @@ class IsolatedPolicy:
         response_bytes=0
         try:
             selector.register(p.stdout,selectors.EVENT_READ)
+            ready_bytes=_wait_ready(p.stdout,selector,deadline)
+            startup=time.monotonic()-started
             _write_frame(p.stdin,request,deadline)
+            sent=time.monotonic()-started
             while True:
                 remaining=deadline-time.monotonic()
-                if remaining<=0 or not selector.select(remaining): raise Unresolved('isolated_entry_watchdog')
+                if remaining<=0 or not selector.select(remaining): raise Unresolved('isolated_response_watchdog')
                 chunk=os.read(p.stdout.fileno(),65536)
                 if not chunk: raise Unresolved('isolated_entry_aborted_requires_classification')
                 response_bytes+=len(chunk)
@@ -219,7 +245,7 @@ class IsolatedPolicy:
                         if entry!='step' or tools is None or calls>32 or set(message)!={'kind','model','points'}:
                             raise ValueError('rpc_permission')
                         result=tools.predict(message['model'],message['points'])
-                        _write_frame(p.stdin,_encode_frame({'values':result},RPC_BYTES),deadline)
+                        _write_frame(p.stdin,_encode_frame({'values':result},RPC_BYTES),deadline,'prediction_reply')
                     elif message.get('kind')=='result':
                         if set(message)!={'kind','result','rng','cpu','profile'}: raise ValueError('rpc_result')
                         if message['profile']!=expected_profile(): raise Unresolved('isolation_profile_changed')
@@ -230,7 +256,8 @@ class IsolatedPolicy:
                         if p.wait(timeout=5)!=0: raise Unresolved('isolated_exit')
                         result=_entry_result(entry,message['result']); restored=restore_rng(message['rng'])
                         rng.setstate(restored.getstate()); self.last_cpu=message['cpu']
-                        self.transport.append(dict(entry=entry,request_bytes=len(request),response_bytes=response_bytes,
+                        self.transport.append(dict(entry=entry,ready_bytes=ready_bytes,startup_s=startup,
+                                                   request_sent_s=sent,request_bytes=len(request),response_bytes=response_bytes,
                                                    predictions=calls,cpu=self.last_cpu,wall=time.monotonic()-started))
                         return result
                     else: raise ValueError('rpc_kind')
