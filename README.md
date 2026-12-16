@@ -2,7 +2,7 @@
 
 异构昂贵约束多目标优化的 LLM 自动算法设计工作区。
 
-当前按[分级评估实验计划 v1.1](docs/experiments/graded-evaluation-v1/README.md)推进。用一次合成请求验证了 GPT 结构化输出，已把返回规则接入本地 M/E 代理训练后的单轮选点和回执核验。24 项工程任务和 32 项先导尚未派发，批量生成和正式测试关闭。历史进度见 [M2 报告](docs/m2_report.md) 与 [M2 契约](docs/m2_protocol.md)。
+当前按[分级评估实验计划 v1.1](docs/experiments/graded-evaluation-v1/README.md)推进。[Linux 工程验收](docs/m3a_report.md)已通过 24 项。[机制先导](docs/experiments/graded-evaluation-v1/pilot-execution.md)固定 32 项，须在本地逐账复核后派发。GPT 仅参与先导通过后的离线规则提议。正式测试仍关闭。
 
 运行 `python -m scripts.graded_gpt --offline` 可复核合成规则，无需密钥或联网。仅在保存原始私有回执的本地目录中使用 `--verify`。请勿提交密钥、回执、封闭题库或验证与测试反馈。
 

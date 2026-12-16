@@ -12,7 +12,7 @@ role: mechanism_only
 
 ## 准入条件
 
-1. 工程复验固定在 [77f7486](https://github.com/Ting-yun-86/Lace-budget-adaptation/commit/77f748638e3354274d685428405eccd60eb46c9f) 和[工作流 49707940317](https://github.com/Ting-yun-86/Lace-budget-adaptation/actions/runs/49707940317)。在相同提交复验两道关卡、宽负载及 24 项工程行为。独立复核解密后的原始回执、动作前缀、模型和成本。任何哈希不符或未决项都阻断签发。旧失败批次独立记账。
+1. [启动确认修复](eng-recovery.md)后，工程复验绑定 [e43acf3](https://github.com/Ting-yun-86/Lace-budget-adaptation/commit/e43acf3d70e91c051a85301d1f19888a050c8ac2) 和[工作流 49708886583](https://github.com/Ting-yun-86/Lace-budget-adaptation/actions/runs/49708886583)。在相同提交复验两道关卡、宽负载及 24 项工程行为。独立复核解密后的原始回执、动作前缀、模型和成本。任何哈希不符或未决项都阻断签发。旧失败批次独立记账。
 2. [中断复核](recovery.md)验证连续执行与恢复一致。[合成边界测试](../../../registry/graded/smoke_20261214.json)验证空池、非空池、常量模型、冻结数据规则、重复派发和错误身份。首轮检查中，常量模型无子进程耗时字段导致读取失败。保留当时的故障记录，修正后只读回放原账本，并用新目录复测。两轮合计模拟成本 C 为 1,840，独立于开发题。
 3. 在已经同步的干净源码上签发一次，记录源码、配置、控制器、训练实现、环境和工程证明的摘要。之后只运行该登记版本。一个任务一份初始登记，禁止覆盖。出现未决或缺失回执时不再派发后续组，已经启动的同组任务保留原终态。不更换种子，不重复购买。
 
@@ -32,7 +32,7 @@ role: mechanism_only
 
 ```powershell
 python -m scripts.graded_panel --plan
-python -m scripts.verify_engineering 77f748638e3354274d685428405eccd60eb46c9f
+python -m scripts.verify_engineering e43acf3d70e91c051a85301d1f19888a050c8ac2
 python -m scripts.graded_panel --issue
 python -m scripts.graded_panel --run --workers 3
 python -m scripts.graded_panel --audit
