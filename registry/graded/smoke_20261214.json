@@ -1,0 +1,108 @@
+{
+  "prior": [
+    {
+      "task_id": "SYN-empty",
+      "ledger_sha256": "3f374839fcbf1b0e3039a260a1bcaed9c0c16d87061efde6d1481f23490072fc",
+      "logical": {
+        "F": 3600,
+        "M": 1500,
+        "E": 20
+      },
+      "ticks": 1600,
+      "fits": 20,
+      "initial_status": "readback_error",
+      "new_readback": "passed",
+      "independent": {
+        "initial_feasible_count": 0,
+        "initial_in_box": 0,
+        "batches": 103,
+        "feasible_count": 0,
+        "in_box": 0,
+        "max_hv_abs_error": 0
+      },
+      "first_swap": null
+    },
+    {
+      "task_id": "SYN-mixed",
+      "ledger_sha256": "de3d033e1d44fad6f22c93a79c7a90b120bd247f9c9c77bb53fb290a7441dc43",
+      "logical": {
+        "F": 3600,
+        "M": 1500,
+        "E": 300
+      },
+      "ticks": 3000,
+      "fits": 20,
+      "initial_status": "sealed",
+      "new_readback": "passed",
+      "independent": {
+        "initial_feasible_count": 6,
+        "initial_in_box": 6,
+        "batches": 123,
+        "feasible_count": 263,
+        "in_box": 263,
+        "max_hv_abs_error": 4.440892098500626e-15
+      },
+      "first_swap": 1
+    }
+  ],
+  "after_correction": {
+    "role": "synthetic",
+    "formal_sample": false,
+    "results": [
+      {
+        "task_id": "SYN-empty",
+        "status": "sealed",
+        "ticks": 1600,
+        "fits": 20,
+        "elapsed_s": 103.77,
+        "replay": true,
+        "logical": {
+          "F": 3600,
+          "M": 1500,
+          "E": 20
+        },
+        "duplicate_blocked": true,
+        "controller": "c9a59d9360eb26b5dfe65b02f9c1e2ee8fec3855da6b80727ba7ab4e01a23aba",
+        "first_swap": null,
+        "ledger_sha256": "a039ef7b027ce31b06cba53be51b1e2c57a36fae97778c6944b86fe7a6931cba",
+        "wrong_identity_blocked": true,
+        "independent": {
+          "initial_feasible_count": 0,
+          "initial_in_box": 0,
+          "batches": 103,
+          "feasible_count": 0,
+          "in_box": 0,
+          "max_hv_abs_error": 0
+        }
+      },
+      {
+        "task_id": "SYN-mixed",
+        "status": "sealed",
+        "ticks": 3000,
+        "fits": 20,
+        "elapsed_s": 169.84,
+        "replay": true,
+        "logical": {
+          "F": 3600,
+          "M": 1500,
+          "E": 300
+        },
+        "duplicate_blocked": true,
+        "controller": "e25764da8fe9afcb5cdef79ce9e94f1ecb9dac48444080fa120a61063bf50a7e",
+        "first_swap": 1,
+        "ledger_sha256": "9fba7ac9a716def5b33b974773c1d3c3a058088f604e9a64848667de569dbe45",
+        "wrong_identity_blocked": true,
+        "independent": {
+          "initial_feasible_count": 6,
+          "initial_in_box": 6,
+          "batches": 123,
+          "feasible_count": 263,
+          "in_box": 263,
+          "max_hv_abs_error": 4.440892098500626e-15
+        }
+      }
+    ],
+    "generation_requests": 0,
+    "benchmark_solves": 0
+  }
+}

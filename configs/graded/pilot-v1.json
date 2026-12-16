@@ -1,0 +1,49 @@
+{
+  "id": "PIL-v1.1-20261214",
+  "role": "mechanism_only",
+  "requires_verified_ENG": {
+    "source_sha": "77f748638e3354274d685428405eccd60eb46c9f",
+    "actions_run": "49707940317",
+    "count": 24
+  },
+  "protocol_sha256": "540a5f0111d8550d615f7772f0c06b234a149b985f435e001ae683460d0d8d5a",
+  "schedule_sha256": "500412507253dd9fc61790f05cc0a67f83baf10ef4817c47045933ddab266817",
+  "recovery": {
+    "file": "registry/graded/recovery_20261214.json",
+    "source_sha": "86873bad660148da43f1717fad40c2217b1c5a36",
+    "decision_sha256": "10f1f17a56fd82452e9b12c8fbc75113237584c94b25249864387cb0afd9f68a",
+    "parameter_sha256": "f20d2f99713cfe854599317e10fb8928791e913e6d0c31a9c6ba1a1f46d906ab"
+  },
+  "runtime": {
+    "python": "3.14.7",
+    "system": "Windows",
+    "arch": "AMD64",
+    "torch": "2.12.1",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "local_cpu_only": true,
+  "max_parallel": 3,
+  "arms": [
+    "G00",
+    "G10",
+    "G01",
+    "G11"
+  ],
+  "budgets": {
+    "F": 3600,
+    "M": 1500,
+    "E": 300
+  },
+  "tasks": 32,
+  "rounds": 20,
+  "training_fits": 640,
+  "max_C": 19200,
+  "max_generation_requests": 0,
+  "formal_sample": false,
+  "allow_replacement": false,
+  "allow_rehearsal": false
+}
