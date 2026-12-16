@@ -109,7 +109,7 @@ class TransportTests(unittest.TestCase):
             launch.assert_not_called()
 
     def test_ready_before_request_with_split_header(self):
-        header=wire._encode_frame(dict(kind='ready',profile=wire.expected_profile()),2048)
+        header=wire._ready_frame(wire.expected_profile())
         ready=Mock()
         ready.select.return_value=[True]
         with patch.object(wire.os,'read',side_effect=[header[:7],header[7:]]):
@@ -123,6 +123,31 @@ class TransportTests(unittest.TestCase):
                 wire._wait_ready(Mock(),ready,time.monotonic()+2)
         with self.assertRaisesRegex(Unresolved,'startup_watchdog'):
             wire._wait_ready(Mock(),ready,time.monotonic()-1)
+
+    def test_actual_bootstrap_attestation_round_trip(self):
+        import contextlib
+        from io import StringIO
+        from types import SimpleNamespace
+        os_stub=SimpleNamespace(getuid=lambda:65534,getgid=lambda:65534,environ={},
+                                statvfs=lambda path:SimpleNamespace(f_flag=1),ST_RDONLY=1,
+                                listdir=lambda path:['lo'])
+        resource=SimpleNamespace(RLIMIT_CPU=2,RLIMIT_AS=536870912,RLIMIT_NPROC=1,
+                                 RLIMIT_NOFILE=16,RLIMIT_FSIZE=1048576,getrlimit=lambda x:(x,x))
+        a=wire.BOOTSTRAP.index('def attestation():')
+        b=wire.BOOTSTRAP.index('request=read_frame',a)
+        capture=StringIO()
+        with contextlib.redirect_stdout(capture):
+            exec(wire.BOOTSTRAP[a:b],dict(os=os_stub,resource=resource,json=json))
+        packet=capture.getvalue().encode('ascii')
+        self.assertEqual(packet,wire._ready_frame(wire.expected_profile()))
+        self.assertEqual(packet,wire._ready_frame(dict(reversed(wire.expected_profile().items()))))
+        ready=Mock()
+        ready.select.return_value=[True]
+        with patch.object(wire.os,'read',return_value=packet):
+            self.assertEqual(wire._wait_ready(Mock(),ready,time.monotonic()+1),len(packet))
+        with patch.object(wire.os,'read',return_value=packet.replace(b'"uid":',b'"uid":0,"uid":')), \
+                self.assertRaisesRegex(Unresolved,'startup_attestation'):
+            wire._wait_ready(Mock(),ready,time.monotonic()+1)
 
     def test_no_payload_sent_before_attestation(self):
         process=Mock()

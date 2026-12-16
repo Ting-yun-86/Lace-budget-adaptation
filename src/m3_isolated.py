@@ -68,6 +68,11 @@ def _entry_frame(source, entry, args, rng):
     return _encode_frame(request, ENTRY_BYTES)
 
 
+def _ready_frame(profile):
+    text=json.dumps(dict(kind='ready',profile=profile),sort_keys=True,separators=(',',':'))
+    return text.encode('ascii')+b'\n'
+
+
 def _wait_ready(stream, ready, deadline):
     """The trusted bootstrap attests before it receives any task bytes."""
     header = bytearray()
@@ -84,7 +89,7 @@ def _wait_ready(stream, ready, deadline):
     if header.count(b'\n')!=1 or not header.endswith(b'\n'):
         raise Unresolved('isolated_startup_framing')
     # Require canonical bytes. Duplicate fields cannot shadow attestation data.
-    expected = _encode_frame(dict(kind='ready',profile=expected_profile()),2048)
+    expected = _ready_frame(expected_profile())
     if header!=expected:
         raise Unresolved('isolated_startup_attestation')
     return len(header)
@@ -160,7 +165,7 @@ def attestation():
                 writable_root=not bool(os.statvfs('/').f_flag & os.ST_RDONLY),
                 interfaces=sorted(os.listdir('/sys/class/net')))
 initial_attestation=attestation()
-print(json.dumps(dict(kind='ready',profile=initial_attestation),separators=(',',':')),flush=True)
+print(json.dumps(dict(kind='ready',profile=initial_attestation),sort_keys=True,separators=(',',':')),flush=True)
 request=read_frame(sys.stdin.buffer,ENTRY_BYTES)
 def tuples(x): return tuple(tuples(v) for v in x) if isinstance(x,list) else x
 class Tools:
