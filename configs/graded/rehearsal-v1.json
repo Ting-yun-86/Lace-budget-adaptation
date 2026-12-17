@@ -1,0 +1,58 @@
+{
+  "id": "RHS-v1.1-20261216",
+  "role": "technical_rehearsal",
+  "protocol_sha256": "540a5f0111d8550d615f7772f0c06b234a149b985f435e001ae683460d0d8d5a",
+  "require_pilot": "PIL-v1.1-20261214",
+  "require_pilot_sha": "242e044054bc34f48121190f83c51f0a4dcd7ec3",
+  "roles": [
+    "development",
+    "mock_validation",
+    "mock_test"
+  ],
+  "arms": [
+    "gpt",
+    "mutation"
+  ],
+  "model": "gpt-5.4-mini-2026-03-17",
+  "endpoint": "/v1/responses",
+  "store": false,
+  "service_tier": "default",
+  "reasoning_effort": "none",
+  "max_generation_requests": 6,
+  "automatic_retries": 0,
+  "max_body_bytes": 8500,
+  "max_output_tokens": 1024,
+  "reserved_input_tokens": 12000,
+  "usd_nano_per_token": {
+    "input": 750,
+    "cached": 75,
+    "output": 4500
+  },
+  "max_total_usd_micros": 100000,
+  "reserve_per_request_usd_micros": 16000,
+  "score": {
+    "transform": "identity",
+    "reference": [
+      2,
+      2
+    ],
+    "scale": 4,
+    "empty": 0,
+    "Q": null,
+    "aggregation": "mean_of_four",
+    "tie_break": [
+      "branches_asc",
+      "sha256_asc"
+    ]
+  },
+  "mutation_rng": "random.Random.PerSlot",
+  "mutation_master_seed": 16122026,
+  "max_parallel": 3,
+  "max_solves": 88,
+  "max_C": 52800,
+  "enable_reuse": false,
+  "local_cpu_only": true,
+  "enable_replacement": false,
+  "formal_sample": false,
+  "formal_test_released": false
+}

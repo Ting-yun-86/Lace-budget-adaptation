@@ -1,5 +1,12 @@
 # 工作日志
 
+## 2026-12-17 — 先导放行与离线规则演练登记
+
+- [Linux 工程验收](m3a_report.md)在 e43acf3 完成 24 项。本机逐份校验加密归档的摘要并解密，真实回执重算的超体积最大绝对误差为 0。旧版中止任务单独记账。
+- 12 月 16 日在 242e044 签发[机制先导](experiments/graded-evaluation-v1/pilot-results.md)，32 项全部封存，独立重算 640 轮，模拟成本 18,080。两道开发题均达标，保留全部 12 个空档案。先导阶段未调用 GPT。
+- [双臂设计登记](experiments/graded-evaluation-v1/rehearsal-execution.md)于 12 月 16 日起草，12 月 17 日在本轮生成前入库。固定示例、分支和剪枝共用受限结构，两个起点合计 1,967 个合法单步结果通过 JSON 结构校验。加入模拟求解和 API 故障测试、回执复核以及公开计费和配对验证。
+- [研究定位](experiments/graded-evaluation-v1/related-work.md)补充 Sider Scholar 检索与原文核对。
+
 ## 2026-12-13 — 分级评估计划 v1.1
 
 - [计划与清单](experiments/graded-evaluation-v1/README.md)分开记录接口检查、工程验收、机制先导与正式样本。试运行仅用合成数据，未开展真实优化。

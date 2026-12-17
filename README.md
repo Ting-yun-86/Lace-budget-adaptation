@@ -2,7 +2,9 @@
 
 异构昂贵约束多目标优化的 LLM 自动算法设计工作区。
 
-当前按[分级评估实验计划 v1.1](docs/experiments/graded-evaluation-v1/README.md)推进。[Linux 工程验收](docs/m3a_report.md)已通过 24 项。[机制先导](docs/experiments/graded-evaluation-v1/pilot-execution.md)固定 32 项，须在本地逐账复核后派发。GPT 仅参与先导通过后的离线规则提议。正式测试仍关闭。
+当前按[分级评估实验计划 v1.1](docs/experiments/graded-evaluation-v1/README.md)推进。[Linux 工程验收](docs/m3a_report.md)通过 24 项，[机制先导](docs/experiments/graded-evaluation-v1/pilot-results.md)通过 32 项。[双臂离线演练](docs/experiments/graded-evaluation-v1/rehearsal-execution.md)比较 GPT 提议与单步结构变异。正式测试仍关闭。
+
+运行 `python -m scripts.graded_public` 可从[公开表](registry/graded/pilot-v1.1)复核 640 轮决策的汇总、费用与先导放行条件。参见[研究定位与文献核查](docs/experiments/graded-evaluation-v1/related-work.md)。
 
 运行 `python -m scripts.graded_gpt --offline` 可复核合成规则，无需密钥或联网。仅在保存原始私有回执的本地目录中使用 `--verify`。请勿提交密钥、回执、封闭题库或验证与测试反馈。
 
