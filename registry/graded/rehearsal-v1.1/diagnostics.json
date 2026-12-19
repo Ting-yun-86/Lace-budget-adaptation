@@ -1,0 +1,115 @@
+{
+  "role": "post_hoc_descriptive",
+  "formal_blocks": 0,
+  "by_arm": {
+    "gpt": {
+      "comparisons": 24,
+      "switched": 23,
+      "M": 20,
+      "E": 3,
+      "higher": 9,
+      "tied": 4,
+      "lower": 11,
+      "empty_to_feasible": 2,
+      "feasible_to_empty": 1
+    },
+    "mutation": {
+      "comparisons": 24,
+      "switched": 16,
+      "M": 10,
+      "E": 6,
+      "higher": 4,
+      "tied": 11,
+      "lower": 9,
+      "empty_to_feasible": 0,
+      "feasible_to_empty": 0
+    }
+  },
+  "mock_test_by_cost": [
+    {
+      "C": 60,
+      "gpt_U": 0.0,
+      "mutation_U": 0.0,
+      "delta_U": 0.0,
+      "higher": 0,
+      "tied": 4,
+      "lower": 0
+    },
+    {
+      "C": 150,
+      "gpt_U": 0.13487125444421877,
+      "mutation_U": 0.08904281733882961,
+      "delta_U": 0.045828437105389155,
+      "higher": 1,
+      "tied": 3,
+      "lower": 0
+    },
+    {
+      "C": 300,
+      "gpt_U": 0.16186492096321856,
+      "mutation_U": 0.2025063041260013,
+      "delta_U": -0.040641383162782735,
+      "higher": 2,
+      "tied": 1,
+      "lower": 1
+    },
+    {
+      "C": 450,
+      "gpt_U": 0.21770628989928947,
+      "mutation_U": 0.2109799216555829,
+      "delta_U": 0.006726368243706565,
+      "higher": 2,
+      "tied": 1,
+      "lower": 1
+    },
+    {
+      "C": 600,
+      "gpt_U": 0.2660728350914185,
+      "mutation_U": 0.21515220541612434,
+      "delta_U": 0.05092062967529415,
+      "higher": 3,
+      "tied": 0,
+      "lower": 1
+    }
+  ],
+  "mock_influence": [
+    {
+      "problem": "MW7",
+      "seed": 4301,
+      "mean_contribution": 0.0010813803175396403,
+      "family_weighted_delta_without_pair": 0.05421496465565867
+    },
+    {
+      "problem": "MW7",
+      "seed": 4302,
+      "mean_contribution": 0.004375715297904134,
+      "family_weighted_delta_without_pair": 0.047626294694929655
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 4301,
+      "mean_contribution": -0.0009744439141182656,
+      "family_weighted_delta_without_pair": 0.09833305156338112
+    },
+    {
+      "problem": "LIRCMOP1",
+      "seed": 4302,
+      "mean_contribution": 0.04643797797396866,
+      "family_weighted_delta_without_pair": 0.0035082077872072293
+    }
+  ],
+  "identical_finalist_paths": {
+    "gpt": {
+      "development": 1,
+      "mock_validation": 2
+    },
+    "mutation": {
+      "development": 4,
+      "mock_validation": 4
+    }
+  },
+  "decision_sha256": "a04a77eae01f18dcc918adf8aa0a3f66f1c8042c747979c1ae9541aff23bd836",
+  "count": 48,
+  "switches_sha256": "a641705ca5b7e0351bd449b68a0cc727dabed34b31af47d90e3f64beed7325d3",
+  "labels_sha256": "c63fd0f956323916229a474d27416c74685da27fbc288fa24c18c10d66057188"
+}

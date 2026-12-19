@@ -2,7 +2,7 @@
 
 **异构昂贵约束多目标优化 × LLM 离线规则设计**　｜　v1.1　·　2026-12-13
 
-**2026-12-17 进度**　[24 项工程验收](../../m3a_report.md)与[32 项机制先导](pilot-results.md)均已通过。[离线规则设计演练](rehearsal-execution.md)已登记。另见[近邻研究核查](related-work.md)。下文与打印版保留原始计划，清单中的 blocked 表示登记时的状态。
+**2026-12-18 进度**　[24 项工程验收](../../m3a_report.md)和[32 项机制先导](pilot-results.md)均已通过。[双臂演练登记](rehearsal-execution.md)下的[88 次求解与费用复核](rehearsal-results.md)已完成。正式实验仍关闭。另见[校准前的可行性检查](calibration-readiness.md)和[相关研究](related-work.md)。下文与打印版保留原始计划，清单中的 blocked 表示登记时的状态。
 
 **研究假设**　在相同分组评价上限、相同规则语法和单步编辑限制下，LLM 离线提议的规则能否比非 LLM 结构变异，提高独立测试任务上的平均归一化真实可行超体积（HV）？最终求解只执行冻结规则。
 

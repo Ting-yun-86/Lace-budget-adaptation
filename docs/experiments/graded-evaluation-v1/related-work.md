@@ -1,8 +1,10 @@
 # 与近邻研究的区别及检验方式
 
-更新于 2026-12-16。以下按公开原文或出版社摘要核对研究问题。预印本按当前版本理解。检索覆盖有限，不能据此声称首创。
+更新于 2026-12-18。以下按公开原文或出版社摘要核对研究问题。预印本按当前版本理解。检索覆盖有限，不能据此声称首创。
 
 Sider Scholar 的两次主题检索分别返回 24 条和 21 条记录，关键词为 `LLM expensive constrained multi-objective optimization` 与 `heterogeneous evaluation times constrained optimization`。这是筛选前的返回数量，存在不相关结果及潜在重复。另以 arXiv 编号 2610.24855 取回 REP-HO 题录。下表综合主题检索、原计划引文与补充检索，按方法相关性选列，并非系统综述。
+
+12 月 17 日和 18 日用 Sider Scholar 的 OpenAlex 检索补查了 `heterogeneously expensive constraint simulations` 和 `"expensive constraints" "multi-objective" decoupled evaluation`。分别返回 19 和 13 条初筛记录。这些数目未经去重，新增两篇直接影响对照设计的研究。
 
 ## 主问题
 
@@ -13,6 +15,8 @@ Sider Scholar 的两次主题检索分别返回 24 条和 21 条记录，关键�
 | 近邻工作 | 已涉及的问题 | 本实验应保留的区别或对照 |
 |---|---|---|
 | [PESMOC，Neurocomputing，2019](https://doi.org/10.1016/j.neucom.2019.06.025) | 约束多目标贝叶斯优化中将信息采集分解到单个目标与约束，允许解耦评价 | 独立购买本身已有先例。这里另有 M 资格、E 的跨轮队列和不可互相挪用的分项预算。比较前要查清哪些函数允许先买 |
+| [IOC-SAMO-COBRA，Swarm and Evolutionary Computation，2024](https://www.sciencedirect.com/science/article/pii/S2210650224000415) | 在目标和约束费用不一的情形下，利用廉价函数与径向基函数代理开展并行优化 | 若纳入强基线，要列明哪些函数按原价直接调用，哪些必须经 M 放行。不能让比较组免费获得未购买的 E 结果 |
+| [Renganathan 与 Bachman，2026-09 预印本](https://arxiv.org/pdf/2609.32632#page=3) | 利用多任务高斯过程和总相关来决定是否分开评价，即使查询费用相同也考察此策略 | 本实验固定 M 到 E 的先后关系。可在相同资格池内比较排序策略，若允许跳过 M 直接买 E，应作为另一种信息条件单列 |
 | [异构评价时间与混合保真度，Swarm and Evolutionary Computation，2026](https://www.sciencedirect.com/science/article/pii/S2210650225004171) | 依据成本、误差和约束状况分配评价 | 同时报告各项实际调用和终点质量。人工规则应能使用相同的已购历史。若按墙钟分配或可交换预算，则单列结果 |
 | [LECMO，GECCO Companion，2025](https://doi.org/10.1145/3712255.3726732) | 先跨越不可行区，再由 LLM 辅助受约束搜索 | “LLM 加昂贵约束多目标”本身不能支撑新颖性。本实验要测的是离线提议的额外价值 |
 | [REP-HO，2026-10 预印本，正文第 2 页](https://arxiv.org/pdf/2610.24855#page=2) | 每代读取求解状态，跨候选、目标、约束、保真度与成本作评价计划 | 本实验限定 LLM 在设计阶段工作，交付物可脱离大模型执行。若另做在线对照，应单列调用开销、反馈权限和分项约束 |

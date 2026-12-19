@@ -1,0 +1,99 @@
+{
+  "decision": {
+    "id": "RHS-v1.1-20261216",
+    "formal_sample": false,
+    "formal_test_released": false,
+    "source_sha": "24074f229e4b10553ea4db70eced0fdb55a283b5",
+    "release_sha256": "184166de741782332a712e8f90013f972fec51176ca1918b33107302b6bd1fec",
+    "receipts_sha256": "66c461a1790c92552c126fa67ba0e5ca16154dac275bba430e5763030d7ccb3d",
+    "proposals_sha256": "1184eda5f1d7395504c61e5ab1e3f977447fe79dc92f473866be41c08db104aa",
+    "calls_sha256": "56577abf047c1175e3e6ba2c052ae283d11ba21b5a8b8df1e99ecca7cd83eba9",
+    "completed": 88,
+    "unresolved": 0,
+    "counts": {
+      "F": 316800,
+      "M": 132000,
+      "E": 22004
+    },
+    "ticks": 242020,
+    "C": 48404.0,
+    "fits": 1760,
+    "generation_requests": 6,
+    "estimated_usd_nano": 5466750,
+    "winners": {
+      "gpt": "61be90d6d4b24e7e918daefb050bbce5e0785e166825e65b1ffbd8a2ab0e04d4",
+      "mutation": "fdedaa96b51b4b93af1a0651a85d179efa78814cf36b6153d3a407ccf4eb7592"
+    },
+    "verdict": {
+      "passed": true,
+      "by_arm": {
+        "gpt": {
+          "accepted": 6,
+          "changed": 6,
+          "delivered_start": false
+        },
+        "mutation": {
+          "accepted": 6,
+          "changed": 5,
+          "delivered_start": false
+        }
+      },
+      "dispatch_enabled": false
+    }
+  },
+  "mock_test_mean_U": {
+    "gpt": 0.26607283509141855,
+    "mutation": 0.21515220541612434
+  },
+  "mock_difference": 0.050920629675294204,
+  "formal_blocks": 0,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "tokens": {
+    "input_tokens": 5255,
+    "cached_tokens": 0,
+    "output_tokens": 339
+  },
+  "tables": {
+    "cells": {
+      "count": 88,
+      "sha256": "c5c045538e0ccae3c401d3a8f18c6f1525a9f5157ff7451d3983ff15792e8b1b"
+    },
+    "rules": {
+      "count": 22,
+      "sha256": "17f499ccd7419294faa7049d0ac64b19259f3e6fe7847b0b9e391733878fd610"
+    },
+    "proposals": {
+      "count": 12,
+      "sha256": "53490ac564fd4422ad85af5e3eb46468963dcd844d3b422ed495500cdf2d9852"
+    },
+    "usage": {
+      "count": 6,
+      "sha256": "aa344751c466a3b961238b7d25cd69fb9463b231806b3087bd6546ce50a0b764"
+    },
+    "paired": {
+      "count": 4,
+      "sha256": "d334cf78cc93387ae8f693490904beea4354f59d95fccceef8f5ff10114316d9"
+    }
+  },
+  "prompt_sha256": "2e2d7d6f76bf9df826aa590c61d814fc8a2f80bc25ab70c0215f05842ec562b7",
+  "schema_sha256": "72baf7c6f4bca68569091d189cdc339388b505d568ff20a10507b0db63f2b86a",
+  "pilot_sha256": "1b74f9a3d63937a96668265ca0d2f4e96556c9fc8b2c8aa4e7b73d79bb35e670",
+  "scoring": {
+    "transform": "identity",
+    "reference": [
+      2,
+      2
+    ],
+    "scale": 4,
+    "empty": 0,
+    "Q": null,
+    "aggregation": "mean_of_four",
+    "tie_break": [
+      "branches_asc",
+      "sha256_asc"
+    ]
+  },
+  "solves_reused": 0,
+  "automatic_retries": 0,
+  "public_winners": 0
+}
