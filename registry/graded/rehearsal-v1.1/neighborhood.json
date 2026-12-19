@@ -1,0 +1,129 @@
+{
+  "role": "post_hoc_development_only",
+  "formal_blocks": 0,
+  "new_solves": 0,
+  "model_calls": 0,
+  "stages": [
+    "development"
+  ],
+  "start_paths": 8,
+  "source_decision": "a04a77eae01f18dcc918adf8aa0a3f66f1c8042c747979c1ae9541aff23bd836",
+  "starts": [
+    {
+      "start_sha256": "4d43b2ecb38ff61230da5b785704b6c837f199c292c31d4e2faa4d0438ecc6cb",
+      "edits": 1116,
+      "counts": {
+        "dormant": 63,
+        "forced": 163,
+        "same_set": 10,
+        "switch": 880
+      },
+      "probabilities": {
+        "dormant": "7/352",
+        "forced": "61/352",
+        "same_set": "59/15840",
+        "switch": "12721/15840"
+      },
+      "strata": [
+        {
+          "group": "E",
+          "kind": "condition",
+          "dormant": 0,
+          "forced": 0,
+          "same_set": 0,
+          "switch": 10
+        },
+        {
+          "group": "E",
+          "kind": "prune",
+          "dormant": 0,
+          "forced": 1,
+          "same_set": 0,
+          "switch": 1
+        },
+        {
+          "group": "E",
+          "kind": "split",
+          "dormant": 63,
+          "forced": 153,
+          "same_set": 1,
+          "switch": 179
+        },
+        {
+          "group": "E",
+          "kind": "transfer",
+          "dormant": 0,
+          "forced": 9,
+          "same_set": 0,
+          "switch": 9
+        },
+        {
+          "group": "M",
+          "kind": "split",
+          "dormant": 0,
+          "forced": 0,
+          "same_set": 9,
+          "switch": 651
+        },
+        {
+          "group": "M",
+          "kind": "transfer",
+          "dormant": 0,
+          "forced": 0,
+          "same_set": 0,
+          "switch": 30
+        }
+      ]
+    },
+    {
+      "start_sha256": "5e61a0d1e45a3b8623c4a56965f13a93f9e25840d465d377e235265875077461",
+      "edits": 851,
+      "counts": {
+        "dormant": 0,
+        "forced": 24,
+        "same_set": 8,
+        "switch": 819
+      },
+      "probabilities": {
+        "dormant": "0",
+        "forced": "1/44",
+        "same_set": "9/1760",
+        "switch": "1711/1760"
+      },
+      "strata": [
+        {
+          "group": "E",
+          "kind": "split",
+          "dormant": 0,
+          "forced": 24,
+          "same_set": 3,
+          "switch": 237
+        },
+        {
+          "group": "E",
+          "kind": "transfer",
+          "dormant": 0,
+          "forced": 0,
+          "same_set": 0,
+          "switch": 12
+        },
+        {
+          "group": "M",
+          "kind": "split",
+          "dormant": 0,
+          "forced": 0,
+          "same_set": 5,
+          "switch": 545
+        },
+        {
+          "group": "M",
+          "kind": "transfer",
+          "dormant": 0,
+          "forced": 0,
+          "same_set": 0,
+          "switch": 25
+        }
+      ]
+    }
+  ]
+}

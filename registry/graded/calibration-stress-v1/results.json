@@ -1,0 +1,765 @@
+{
+  "role": "synthetic_design_check",
+  "design_sha256": "42fb3f32d62cf36a99de36bf10806f71f0003eefea720bbb9bde697046247a59",
+  "measured_scores_used": false,
+  "formal_blocks_fixed": false,
+  "dispatch_enabled": false,
+  "rows": [
+    {
+      "label": "effect",
+      "parameter": "5/2",
+      "values": [
+        "-5/2",
+        "0",
+        "5/2"
+      ],
+      "probabilities": [
+        "1/5",
+        "1/5",
+        "3/5"
+      ],
+      "mean": "1",
+      "variance": "4",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.29569536,
+          "negative": 0.00090624,
+          "reject": 0.2966016,
+          "nonreject": 0.68659712,
+          "unresolved": 0.01680128,
+          "all_zero": 2.56e-06
+        },
+        {
+          "blocks": 13,
+          "positive": 0.358444353946,
+          "negative": 0.000101927322,
+          "reject": 0.358546281267,
+          "nonreject": 0.640147647693,
+          "unresolved": 0.00130607104,
+          "all_zero": 8.19e-10
+        },
+        {
+          "blocks": 32,
+          "positive": 0.760385564717,
+          "negative": 1.889579e-06,
+          "reject": 0.760387454296,
+          "nonreject": 0.239612466118,
+          "unresolved": 7.9587e-08,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.976766639185,
+          "negative": 1.039e-09,
+          "reject": 0.976766640224,
+          "nonreject": 0.023233359776,
+          "unresolved": 0.0,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "5/2",
+      "values": [
+        "-5/2",
+        "0",
+        "5/2"
+      ],
+      "probabilities": [
+        "2/5",
+        "1/5",
+        "2/5"
+      ],
+      "mean": "0",
+      "variance": "5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.03825664,
+          "negative": 0.03825664,
+          "reject": 0.07651328,
+          "nonreject": 0.92217344,
+          "unresolved": 0.00131328,
+          "all_zero": 2.56e-06
+        },
+        {
+          "blocks": 13,
+          "positive": 0.023123945062,
+          "negative": 0.023123945062,
+          "reject": 0.046247890125,
+          "nonreject": 0.953738687283,
+          "unresolved": 1.3422592e-05,
+          "all_zero": 8.19e-10
+        },
+        {
+          "blocks": 32,
+          "positive": 0.027007958846,
+          "negative": 0.027007958846,
+          "reject": 0.054015917692,
+          "nonreject": 0.945984082307,
+          "unresolved": 0.0,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.02440102832,
+          "negative": 0.02440102832,
+          "reject": 0.048802056641,
+          "nonreject": 0.951197943359,
+          "unresolved": 0.0,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "effect",
+      "parameter": "3",
+      "values": [
+        "-3",
+        "0",
+        "3"
+      ],
+      "probabilities": [
+        "1/9",
+        "4/9",
+        "4/9"
+      ],
+      "mean": "1",
+      "variance": "4",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.270994113582,
+          "negative": 0.000532258891,
+          "reject": 0.271526372473,
+          "nonreject": 0.725428726615,
+          "unresolved": 0.003044900911,
+          "all_zero": 0.00152243884
+        },
+        {
+          "blocks": 13,
+          "positive": 0.351101741647,
+          "negative": 0.000141300213,
+          "reject": 0.351243041861,
+          "nonreject": 0.648704155302,
+          "unresolved": 5.2802838e-05,
+          "all_zero": 2.6401419e-05
+        },
+        {
+          "blocks": 32,
+          "positive": 0.763948835331,
+          "negative": 1.337893e-06,
+          "reject": 0.763950173224,
+          "nonreject": 0.236049826765,
+          "unresolved": 1.1e-11,
+          "all_zero": 5e-12
+        },
+        {
+          "blocks": 71,
+          "positive": 0.98063423758,
+          "negative": 8.25e-10,
+          "reject": 0.980634238405,
+          "nonreject": 0.019365761595,
+          "unresolved": 0.0,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "3",
+      "values": [
+        "-3",
+        "0",
+        "3"
+      ],
+      "probabilities": [
+        "5/18",
+        "4/9",
+        "5/18"
+      ],
+      "mean": "0",
+      "variance": "5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0308462991,
+          "negative": 0.0308462991,
+          "reject": 0.0616925982,
+          "nonreject": 0.936714068876,
+          "unresolved": 0.001593332923,
+          "all_zero": 0.00152243884
+        },
+        {
+          "blocks": 13,
+          "positive": 0.022034215503,
+          "negative": 0.022034215503,
+          "reject": 0.044068431005,
+          "nonreject": 0.95590505033,
+          "unresolved": 2.6518665e-05,
+          "all_zero": 2.6401419e-05
+        },
+        {
+          "blocks": 32,
+          "positive": 0.025585746142,
+          "negative": 0.025585746142,
+          "reject": 0.051171492285,
+          "nonreject": 0.94882850771,
+          "unresolved": 5e-12,
+          "all_zero": 5e-12
+        },
+        {
+          "blocks": 71,
+          "positive": 0.024496136366,
+          "negative": 0.024496136366,
+          "reject": 0.048992272732,
+          "nonreject": 0.951007727268,
+          "unresolved": 0.0,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "effect",
+      "parameter": "4",
+      "values": [
+        "-4",
+        "0",
+        "4"
+      ],
+      "probabilities": [
+        "1/32",
+        "11/16",
+        "9/32"
+      ],
+      "mean": "1",
+      "variance": "4",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.13781923669,
+          "negative": 1.5478778e-05,
+          "reject": 0.137834715468,
+          "nonreject": 0.81221681753,
+          "unresolved": 0.049948467002,
+          "all_zero": 0.049909316236
+        },
+        {
+          "blocks": 13,
+          "positive": 0.372269088962,
+          "negative": 2.5446116e-05,
+          "reject": 0.372294535079,
+          "nonreject": 0.620039814045,
+          "unresolved": 0.007665650876,
+          "all_zero": 0.007665581979
+        },
+        {
+          "blocks": 32,
+          "positive": 0.783348129882,
+          "negative": 1.359942e-06,
+          "reject": 0.783349489823,
+          "nonreject": 0.216644305395,
+          "unresolved": 6.204781e-06,
+          "all_zero": 6.204781e-06
+        },
+        {
+          "blocks": 71,
+          "positive": 0.9905054354,
+          "negative": 2.47e-10,
+          "reject": 0.990505435647,
+          "nonreject": 0.00949456435,
+          "unresolved": 3e-12,
+          "all_zero": 3e-12
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "4",
+      "values": [
+        "-4",
+        "0",
+        "4"
+      ],
+      "probabilities": [
+        "5/32",
+        "11/16",
+        "5/32"
+      ],
+      "mean": "0",
+      "variance": "5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.011311362869,
+          "negative": 0.011311362869,
+          "reject": 0.022622725737,
+          "nonreject": 0.927467247484,
+          "unresolved": 0.049910026779,
+          "all_zero": 0.049909316236
+        },
+        {
+          "blocks": 13,
+          "positive": 0.023563194477,
+          "negative": 0.023563194477,
+          "reject": 0.047126388955,
+          "nonreject": 0.945208029,
+          "unresolved": 0.007665582045,
+          "all_zero": 0.007665581979
+        },
+        {
+          "blocks": 32,
+          "positive": 0.02130161302,
+          "negative": 0.02130161302,
+          "reject": 0.04260322604,
+          "nonreject": 0.957390569178,
+          "unresolved": 6.204781e-06,
+          "all_zero": 6.204781e-06
+        },
+        {
+          "blocks": 71,
+          "positive": 0.02662964487,
+          "negative": 0.02662964487,
+          "reject": 0.05325928974,
+          "nonreject": 0.946740710257,
+          "unresolved": 3e-12,
+          "all_zero": 3e-12
+        }
+      ]
+    },
+    {
+      "label": "effect",
+      "parameter": "5",
+      "values": [
+        "-5",
+        "0",
+        "5"
+      ],
+      "probabilities": [
+        "0",
+        "4/5",
+        "1/5"
+      ],
+      "mean": "1",
+      "variance": "4",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.05627904,
+          "negative": 0.0,
+          "reject": 0.05627904,
+          "nonreject": 0.77594624,
+          "unresolved": 0.16777472,
+          "all_zero": 0.16777216
+        },
+        {
+          "blocks": 13,
+          "positive": 0.252675689677,
+          "negative": 0.0,
+          "reject": 0.252675689677,
+          "nonreject": 0.692348728115,
+          "unresolved": 0.054975582208,
+          "all_zero": 0.054975581389
+        },
+        {
+          "blocks": 32,
+          "positive": 0.906906909046,
+          "negative": 0.0,
+          "reject": 0.906906909046,
+          "nonreject": 0.092300809329,
+          "unresolved": 0.000792281625,
+          "all_zero": 0.000792281625
+        },
+        {
+          "blocks": 71,
+          "positive": 0.999859525333,
+          "negative": 0.0,
+          "reject": 0.999859525333,
+          "nonreject": 0.000140343027,
+          "unresolved": 1.3164e-07,
+          "all_zero": 1.3164e-07
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "5",
+      "values": [
+        "-5",
+        "0",
+        "5"
+      ],
+      "probabilities": [
+        "1/10",
+        "4/5",
+        "1/10"
+      ],
+      "mean": "0",
+      "variance": "5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.00317704,
+          "negative": 0.00317704,
+          "reject": 0.00635408,
+          "nonreject": 0.82587374,
+          "unresolved": 0.16777218,
+          "all_zero": 0.16777216
+        },
+        {
+          "blocks": 13,
+          "positive": 0.01220172964,
+          "negative": 0.01220172964,
+          "reject": 0.02440345928,
+          "nonreject": 0.920620959331,
+          "unresolved": 0.054975581389,
+          "all_zero": 0.054975581389
+        },
+        {
+          "blocks": 32,
+          "positive": 0.02358608058,
+          "negative": 0.02358608058,
+          "reject": 0.047172161161,
+          "nonreject": 0.952035557214,
+          "unresolved": 0.000792281625,
+          "all_zero": 0.000792281625
+        },
+        {
+          "blocks": 71,
+          "positive": 0.023164012686,
+          "negative": 0.023164012686,
+          "reject": 0.046328025372,
+          "nonreject": 0.953671842987,
+          "unresolved": 1.3164e-07,
+          "all_zero": 1.3164e-07
+        }
+      ]
+    },
+    {
+      "label": "skew_null",
+      "parameter": "0",
+      "values": [
+        "-9",
+        "0",
+        "1"
+      ],
+      "probabilities": [
+        "1/10",
+        "0",
+        "9/10"
+      ],
+      "mean": "0",
+      "variance": "9",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.00043164,
+          "reject": 0.00043164,
+          "nonreject": 0.56910114,
+          "unresolved": 0.43046722,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.000920042967,
+          "reject": 0.000920042967,
+          "nonreject": 0.7448933742,
+          "unresolved": 0.254186582833,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.122086535833,
+          "negative": 0.003295380844,
+          "reject": 0.125381916676,
+          "nonreject": 0.840281245121,
+          "unresolved": 0.034336838203,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.065961723999,
+          "negative": 0.009930912982,
+          "reject": 0.075892636981,
+          "nonreject": 0.923543442146,
+          "unresolved": 0.000563920873,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "mirror_null",
+      "parameter": "0",
+      "values": [
+        "-1",
+        "0",
+        "9"
+      ],
+      "probabilities": [
+        "9/10",
+        "0",
+        "1/10"
+      ],
+      "mean": "0",
+      "variance": "9",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.00043164,
+          "negative": 0.0,
+          "reject": 0.00043164,
+          "nonreject": 0.56910114,
+          "unresolved": 0.43046722,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.000920042967,
+          "negative": 0.0,
+          "reject": 0.000920042967,
+          "nonreject": 0.7448933742,
+          "unresolved": 0.254186582833,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.003295380844,
+          "negative": 0.122086535833,
+          "reject": 0.125381916676,
+          "nonreject": 0.840281245121,
+          "unresolved": 0.034336838203,
+          "all_zero": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.009930912982,
+          "negative": 0.065961723999,
+          "reject": 0.075892636981,
+          "nonreject": 0.923543442146,
+          "unresolved": 0.000563920873,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "skew_null",
+      "parameter": "1/2",
+      "values": [
+        "-9",
+        "0",
+        "1"
+      ],
+      "probabilities": [
+        "1/20",
+        "1/2",
+        "9/20"
+      ],
+      "mean": "0",
+      "variance": "9/2",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.38164516875,
+          "negative": 0.000141186094,
+          "reject": 0.381786354844,
+          "nonreject": 0.612625882578,
+          "unresolved": 0.005587762578,
+          "all_zero": 0.00390625
+        },
+        {
+          "blocks": 13,
+          "positive": 0.478597431597,
+          "negative": 0.000359306477,
+          "reject": 0.478956738074,
+          "nonreject": 0.520890162978,
+          "unresolved": 0.000153098948,
+          "all_zero": 0.000122070312
+        },
+        {
+          "blocks": 32,
+          "positive": 0.193710543099,
+          "negative": 0.001766085274,
+          "reject": 0.195476628373,
+          "nonreject": 0.804523371386,
+          "unresolved": 2.41e-10,
+          "all_zero": 2.33e-10
+        },
+        {
+          "blocks": 71,
+          "positive": 0.105513067136,
+          "negative": 0.004715205733,
+          "reject": 0.110228272869,
+          "nonreject": 0.889771727131,
+          "unresolved": 0.0,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "mirror_null",
+      "parameter": "1/2",
+      "values": [
+        "-1",
+        "0",
+        "9"
+      ],
+      "probabilities": [
+        "9/20",
+        "1/2",
+        "1/20"
+      ],
+      "mean": "0",
+      "variance": "9/2",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.000141186094,
+          "negative": 0.38164516875,
+          "reject": 0.381786354844,
+          "nonreject": 0.612625882578,
+          "unresolved": 0.005587762578,
+          "all_zero": 0.00390625
+        },
+        {
+          "blocks": 13,
+          "positive": 0.000359306477,
+          "negative": 0.478597431597,
+          "reject": 0.478956738074,
+          "nonreject": 0.520890162978,
+          "unresolved": 0.000153098948,
+          "all_zero": 0.000122070312
+        },
+        {
+          "blocks": 32,
+          "positive": 0.001766085274,
+          "negative": 0.193710543099,
+          "reject": 0.195476628373,
+          "nonreject": 0.804523371386,
+          "unresolved": 2.41e-10,
+          "all_zero": 2.33e-10
+        },
+        {
+          "blocks": 71,
+          "positive": 0.004715205733,
+          "negative": 0.105513067136,
+          "reject": 0.110228272869,
+          "nonreject": 0.889771727131,
+          "unresolved": 0.0,
+          "all_zero": 0.0
+        }
+      ]
+    },
+    {
+      "label": "skew_null",
+      "parameter": "4/5",
+      "values": [
+        "-9",
+        "0",
+        "1"
+      ],
+      "probabilities": [
+        "1/50",
+        "4/5",
+        "9/50"
+      ],
+      "mean": "0",
+      "variance": "9/5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.036165169226,
+          "negative": 8.886681e-06,
+          "reject": 0.036174055906,
+          "nonreject": 0.796052682098,
+          "unresolved": 0.167773261996,
+          "all_zero": 0.16777216
+        },
+        {
+          "blocks": 13,
+          "positive": 0.157063422809,
+          "negative": 5.004832e-05,
+          "reject": 0.15711347113,
+          "nonreject": 0.787910947273,
+          "unresolved": 0.054975581597,
+          "all_zero": 0.054975581389
+        },
+        {
+          "blocks": 32,
+          "positive": 0.452730308285,
+          "negative": 0.000281297941,
+          "reject": 0.453011606226,
+          "nonreject": 0.546196112149,
+          "unresolved": 0.000792281625,
+          "all_zero": 0.000792281625
+        },
+        {
+          "blocks": 71,
+          "positive": 0.238156296863,
+          "negative": 0.001449510784,
+          "reject": 0.239605807648,
+          "nonreject": 0.760394060712,
+          "unresolved": 1.3164e-07,
+          "all_zero": 1.3164e-07
+        }
+      ]
+    },
+    {
+      "label": "mirror_null",
+      "parameter": "4/5",
+      "values": [
+        "-1",
+        "0",
+        "9"
+      ],
+      "probabilities": [
+        "9/50",
+        "4/5",
+        "1/50"
+      ],
+      "mean": "0",
+      "variance": "9/5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 8.886681e-06,
+          "negative": 0.036165169226,
+          "reject": 0.036174055906,
+          "nonreject": 0.796052682098,
+          "unresolved": 0.167773261996,
+          "all_zero": 0.16777216
+        },
+        {
+          "blocks": 13,
+          "positive": 5.004832e-05,
+          "negative": 0.157063422809,
+          "reject": 0.15711347113,
+          "nonreject": 0.787910947273,
+          "unresolved": 0.054975581597,
+          "all_zero": 0.054975581389
+        },
+        {
+          "blocks": 32,
+          "positive": 0.000281297941,
+          "negative": 0.452730308285,
+          "reject": 0.453011606226,
+          "nonreject": 0.546196112149,
+          "unresolved": 0.000792281625,
+          "all_zero": 0.000792281625
+        },
+        {
+          "blocks": 71,
+          "positive": 0.001449510784,
+          "negative": 0.238156296863,
+          "reject": 0.239605807648,
+          "nonreject": 0.760394060712,
+          "unresolved": 1.3164e-07,
+          "all_zero": 1.3164e-07
+        }
+      ]
+    }
+  ]
+}

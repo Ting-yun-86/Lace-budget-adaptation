@@ -1,0 +1,52 @@
+{
+  "version": "LACE-calibration-stress-20261219",
+  "role": "synthetic_design_check",
+  "formal_sample": false,
+  "model_calls": 0,
+  "solver_evaluations": 0,
+  "calibration_blocks": 0,
+  "inputs": "No measured utilities or solver traces",
+  "sampling_unit": "one independently designed paired block",
+  "blocks": [
+    8,
+    13,
+    32,
+    71
+  ],
+  "alpha_two_sided": "1/20",
+  "target_power": "4/5",
+  "critical_value_digits": 18,
+  "zero_variance": "unresolved, retained in denominator, never reject",
+  "scale": "1/32 synthetic units only, no minimum useful effect registered",
+  "alternatives": {
+    "amplitudes": [
+      "5/2",
+      "3",
+      "4",
+      "5"
+    ],
+    "support": "-a,0,a",
+    "plus": "(5+a)/(2*a*a)",
+    "minus": "(5-a)/(2*a*a)",
+    "mean_units": 1,
+    "variance_units": 4
+  },
+  "symmetric_null": "same nonzero probability, plus and minus equiprobable",
+  "asymmetric_null": {
+    "zero_probabilities": [
+      "0",
+      "1/2",
+      "4/5"
+    ],
+    "support": [
+      -9,
+      0,
+      1
+    ],
+    "conditional_probability_negative": "1/10",
+    "also_reverse_sign": true
+  },
+  "counts": "enumerate all trinomial counts without simulation",
+  "independent_check": "SciPy Student t survival function on each nonconstant count triple and multinomial weights",
+  "primary_grid_size_at_sd_over_delta_2": 32
+}

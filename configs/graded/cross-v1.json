@@ -1,0 +1,68 @@
+{
+  "id": "FX-v1-20261219",
+  "role": "development",
+  "purpose": "frozen component crossing on exposed problems",
+  "source_decision": "a04a77eae01f18dcc918adf8aa0a3f66f1c8042c747979c1ae9541aff23bd836",
+  "formal_sample": false,
+  "formal_test_released": false,
+  "independent_design_blocks": 0,
+  "local_cpu_only": true,
+  "problems": [
+    "MW7",
+    "LIRCMOP1"
+  ],
+  "seeds": [
+    4401,
+    4402,
+    4403,
+    4404,
+    4405,
+    4406,
+    4407,
+    4408
+  ],
+  "arms": [
+    "SS",
+    "GS",
+    "SG",
+    "GG"
+  ],
+  "components": [
+    "M",
+    "E"
+  ],
+  "symbols": {
+    "S": "mutation",
+    "G": "gpt"
+  },
+  "pressure": true,
+  "reference": [
+    2,
+    2
+  ],
+  "scale": 4,
+  "empty_U": 0,
+  "costs": [
+    60,
+    150,
+    300,
+    450,
+    600
+  ],
+  "primary_descriptive": "GG minus SS at C=600",
+  "marginal_M": "(GS-SS+GG-SG)/2",
+  "marginal_E": "(SG-SS+GG-GS)/2",
+  "interaction": "GG-GS-SG+SS",
+  "max_solves": 64,
+  "max_C": 38400,
+  "max_F": 230400,
+  "max_M": 96000,
+  "max_E": 19200,
+  "max_fits": 1280,
+  "max_parallel": 3,
+  "generation_requests": 0,
+  "automatic_retries": 0,
+  "replacements": 0,
+  "reselection": false,
+  "shared_solves": false
+}

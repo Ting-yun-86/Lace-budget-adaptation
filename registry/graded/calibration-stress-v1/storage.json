@@ -1,0 +1,11 @@
+{
+  "mode": "memory_only",
+  "sealed": 88,
+  "raw_bytes": 10855333888,
+  "zstd_bytes": 1627135875,
+  "library": "1.5.7",
+  "level": 3,
+  "chunk": 1048576,
+  "decision_sha256": "a04a77eae01f18dcc918adf8aa0a3f66f1c8042c747979c1ae9541aff23bd836",
+  "persistent_archives": 0
+}

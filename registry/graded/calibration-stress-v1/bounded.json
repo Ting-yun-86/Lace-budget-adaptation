@@ -1,0 +1,788 @@
+{
+  "role": "exploratory_synthetic_sensitivity",
+  "scale": "1/32",
+  "tail_level": "1/40",
+  "target": "4/5",
+  "uniform_necessary_lower_bounds": [
+    {
+      "gap": "1/100",
+      "any_rejection": 279,
+      "positive_tail": 349
+    },
+    {
+      "gap": "1/50",
+      "any_rejection": 141,
+      "positive_tail": 176
+    },
+    {
+      "gap": "1/32",
+      "any_rejection": 91,
+      "positive_tail": 113
+    },
+    {
+      "gap": "1/20",
+      "any_rejection": 57,
+      "positive_tail": 72
+    }
+  ],
+  "rows": [
+    {
+      "label": "effect",
+      "parameter": "5/2",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.00042434100868,
+          "negative": 0.0,
+          "reject": 0.00042434100868
+        },
+        {
+          "blocks": 128,
+          "positive": 0.50484873585044,
+          "negative": 0.0,
+          "reject": 0.50484873585044
+        },
+        {
+          "blocks": 160,
+          "positive": 0.87852829008862,
+          "negative": 0.0,
+          "reject": 0.87852829008862
+        },
+        {
+          "blocks": 200,
+          "positive": 0.98957501374907,
+          "negative": 0.0,
+          "reject": 0.98957501374907
+        },
+        {
+          "blocks": 256,
+          "positive": 0.99984936584164,
+          "negative": 0.0,
+          "reject": 0.99984936584164
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "5/2",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 2.37e-12,
+          "negative": 2.37e-12,
+          "reject": 4.74e-12
+        },
+        {
+          "blocks": 128,
+          "positive": 1.3275808e-07,
+          "negative": 1.3275808e-07,
+          "reject": 2.6551616e-07
+        },
+        {
+          "blocks": 160,
+          "positive": 1.52981868e-06,
+          "negative": 1.52981868e-06,
+          "reject": 3.05963737e-06
+        },
+        {
+          "blocks": 200,
+          "positive": 1.055262473e-05,
+          "negative": 1.055262473e-05,
+          "reject": 2.110524946e-05
+        },
+        {
+          "blocks": 256,
+          "positive": 5.374648751e-05,
+          "negative": 5.374648751e-05,
+          "reject": 0.00010749297502
+        }
+      ]
+    },
+    {
+      "label": "effect",
+      "parameter": "3",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.00049281848596,
+          "negative": 0.0,
+          "reject": 0.00049281848596
+        },
+        {
+          "blocks": 128,
+          "positive": 0.51027179142512,
+          "negative": 0.0,
+          "reject": 0.51027179142512
+        },
+        {
+          "blocks": 160,
+          "positive": 0.88145289184213,
+          "negative": 0.0,
+          "reject": 0.88145289184213
+        },
+        {
+          "blocks": 200,
+          "positive": 0.9907383768349,
+          "negative": 0.0,
+          "reject": 0.9907383768349
+        },
+        {
+          "blocks": 256,
+          "positive": 0.99988358994208,
+          "negative": 0.0,
+          "reject": 0.99988358994208
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "3",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 4.12e-12,
+          "negative": 4.12e-12,
+          "reject": 8.24e-12
+        },
+        {
+          "blocks": 128,
+          "positive": 1.57569e-07,
+          "negative": 1.57569e-07,
+          "reject": 3.1513799e-07
+        },
+        {
+          "blocks": 160,
+          "positive": 1.65642526e-06,
+          "negative": 1.65642526e-06,
+          "reject": 3.31285051e-06
+        },
+        {
+          "blocks": 200,
+          "positive": 1.075484301e-05,
+          "negative": 1.075484301e-05,
+          "reject": 2.150968602e-05
+        },
+        {
+          "blocks": 256,
+          "positive": 5.543566724e-05,
+          "negative": 5.543566724e-05,
+          "reject": 0.00011087133449
+        }
+      ]
+    },
+    {
+      "label": "effect",
+      "parameter": "4",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.00066104373065,
+          "negative": 0.0,
+          "reject": 0.00066104373065
+        },
+        {
+          "blocks": 128,
+          "positive": 0.52058045756794,
+          "negative": 0.0,
+          "reject": 0.52058045756794
+        },
+        {
+          "blocks": 160,
+          "positive": 0.89321700066177,
+          "negative": 0.0,
+          "reject": 0.89321700066177
+        },
+        {
+          "blocks": 200,
+          "positive": 0.99355910093951,
+          "negative": 0.0,
+          "reject": 0.99355910093951
+        },
+        {
+          "blocks": 256,
+          "positive": 0.99995116387817,
+          "negative": 0.0,
+          "reject": 0.99995116387817
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "4",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 1.135e-11,
+          "negative": 1.135e-11,
+          "reject": 2.271e-11
+        },
+        {
+          "blocks": 128,
+          "positive": 1.6006009e-07,
+          "negative": 1.6006009e-07,
+          "reject": 3.2012019e-07
+        },
+        {
+          "blocks": 160,
+          "positive": 1.71833898e-06,
+          "negative": 1.71833898e-06,
+          "reject": 3.43667795e-06
+        },
+        {
+          "blocks": 200,
+          "positive": 1.099511813e-05,
+          "negative": 1.099511813e-05,
+          "reject": 2.199023626e-05
+        },
+        {
+          "blocks": 256,
+          "positive": 5.51022105e-05,
+          "negative": 5.51022105e-05,
+          "reject": 0.00011020442099
+        }
+      ]
+    },
+    {
+      "label": "effect",
+      "parameter": "5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 1.7e-13,
+          "negative": 0.0,
+          "reject": 1.7e-13
+        },
+        {
+          "blocks": 71,
+          "positive": 0.00086178191364,
+          "negative": 0.0,
+          "reject": 0.00086178191364
+        },
+        {
+          "blocks": 128,
+          "positive": 0.49994499332747,
+          "negative": 0.0,
+          "reject": 0.49994499332747
+        },
+        {
+          "blocks": 160,
+          "positive": 0.9031503477211,
+          "negative": 0.0,
+          "reject": 0.9031503477211
+        },
+        {
+          "blocks": 200,
+          "positive": 0.99637124556268,
+          "negative": 0.0,
+          "reject": 0.99637124556268
+        },
+        {
+          "blocks": 256,
+          "positive": 0.99999268805876,
+          "negative": 0.0,
+          "reject": 0.99999268805876
+        }
+      ]
+    },
+    {
+      "label": "balanced_null",
+      "parameter": "5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 2.75e-11,
+          "negative": 2.75e-11,
+          "reject": 5.499e-11
+        },
+        {
+          "blocks": 128,
+          "positive": 1.8145598e-07,
+          "negative": 1.8145598e-07,
+          "reject": 3.6291195e-07
+        },
+        {
+          "blocks": 160,
+          "positive": 1.71817404e-06,
+          "negative": 1.71817404e-06,
+          "reject": 3.43634808e-06
+        },
+        {
+          "blocks": 200,
+          "positive": 1.11682472e-05,
+          "negative": 1.11682472e-05,
+          "reject": 2.23364944e-05
+        },
+        {
+          "blocks": 256,
+          "positive": 5.5620984e-05,
+          "negative": 5.5620984e-05,
+          "reject": 0.00011124196801
+        }
+      ]
+    },
+    {
+      "label": "skew_null",
+      "parameter": "0",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 1.28213e-09,
+          "reject": 1.28213e-09
+        },
+        {
+          "blocks": 71,
+          "positive": 0.0,
+          "negative": 9.2811688e-07,
+          "reject": 9.2811688e-07
+        },
+        {
+          "blocks": 128,
+          "positive": 1.39008452e-06,
+          "negative": 5.749902257e-05,
+          "reject": 5.888910709e-05
+        },
+        {
+          "blocks": 160,
+          "positive": 5.225469377e-05,
+          "negative": 0.00011141089864,
+          "reject": 0.00016366559241
+        },
+        {
+          "blocks": 200,
+          "positive": 0.00014811248262,
+          "negative": 0.00038774226026,
+          "reject": 0.00053585474288
+        },
+        {
+          "blocks": 256,
+          "positive": 0.00062018501042,
+          "negative": 0.00052988694532,
+          "reject": 0.00115007195574
+        }
+      ]
+    },
+    {
+      "label": "mirror_null",
+      "parameter": "0",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 1.28213e-09,
+          "negative": 0.0,
+          "reject": 1.28213e-09
+        },
+        {
+          "blocks": 71,
+          "positive": 9.2811688e-07,
+          "negative": 0.0,
+          "reject": 9.2811688e-07
+        },
+        {
+          "blocks": 128,
+          "positive": 5.749902257e-05,
+          "negative": 1.39008452e-06,
+          "reject": 5.888910709e-05
+        },
+        {
+          "blocks": 160,
+          "positive": 0.00011141089864,
+          "negative": 5.225469377e-05,
+          "reject": 0.00016366559241
+        },
+        {
+          "blocks": 200,
+          "positive": 0.00038774226026,
+          "negative": 0.00014811248262,
+          "reject": 0.00053585474288
+        },
+        {
+          "blocks": 256,
+          "positive": 0.00052988694532,
+          "negative": 0.00062018501042,
+          "reject": 0.00115007195574
+        }
+      ]
+    },
+    {
+      "label": "skew_null",
+      "parameter": "1/2",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 2.9e-13,
+          "reject": 2.9e-13
+        },
+        {
+          "blocks": 71,
+          "positive": 0.0,
+          "negative": 5.01333e-09,
+          "reject": 5.01333e-09
+        },
+        {
+          "blocks": 128,
+          "positive": 0.0,
+          "negative": 7.4201065e-07,
+          "reject": 7.4201065e-07
+        },
+        {
+          "blocks": 160,
+          "positive": 0.0,
+          "negative": 3.62988751e-06,
+          "reject": 3.62988751e-06
+        },
+        {
+          "blocks": 200,
+          "positive": 7.91376e-09,
+          "negative": 1.346368722e-05,
+          "reject": 1.347160097e-05
+        },
+        {
+          "blocks": 256,
+          "positive": 4.8617811e-06,
+          "negative": 4.956217585e-05,
+          "reject": 5.442395695e-05
+        }
+      ]
+    },
+    {
+      "label": "mirror_null",
+      "parameter": "1/2",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 2.9e-13,
+          "negative": 0.0,
+          "reject": 2.9e-13
+        },
+        {
+          "blocks": 71,
+          "positive": 5.01333e-09,
+          "negative": 0.0,
+          "reject": 5.01333e-09
+        },
+        {
+          "blocks": 128,
+          "positive": 7.4201065e-07,
+          "negative": 0.0,
+          "reject": 7.4201065e-07
+        },
+        {
+          "blocks": 160,
+          "positive": 3.62988751e-06,
+          "negative": 0.0,
+          "reject": 3.62988751e-06
+        },
+        {
+          "blocks": 200,
+          "positive": 1.346368722e-05,
+          "negative": 7.91376e-09,
+          "reject": 1.347160097e-05
+        },
+        {
+          "blocks": 256,
+          "positive": 4.956217585e-05,
+          "negative": 4.8617811e-06,
+          "reject": 5.442395695e-05
+        }
+      ]
+    },
+    {
+      "label": "skew_null",
+      "parameter": "4/5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 0.0,
+          "negative": 2.5e-13,
+          "reject": 2.5e-13
+        },
+        {
+          "blocks": 128,
+          "positive": 0.0,
+          "negative": 2.5641e-10,
+          "reject": 2.5641e-10
+        },
+        {
+          "blocks": 160,
+          "positive": 0.0,
+          "negative": 2.53722e-09,
+          "reject": 2.53722e-09
+        },
+        {
+          "blocks": 200,
+          "positive": 0.0,
+          "negative": 2.080452e-08,
+          "reject": 2.080452e-08
+        },
+        {
+          "blocks": 256,
+          "positive": 0.0,
+          "negative": 1.560562e-07,
+          "reject": 1.560562e-07
+        }
+      ]
+    },
+    {
+      "label": "mirror_null",
+      "parameter": "4/5",
+      "results": [
+        {
+          "blocks": 8,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 13,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 32,
+          "positive": 0.0,
+          "negative": 0.0,
+          "reject": 0.0
+        },
+        {
+          "blocks": 71,
+          "positive": 2.5e-13,
+          "negative": 0.0,
+          "reject": 2.5e-13
+        },
+        {
+          "blocks": 128,
+          "positive": 2.5641e-10,
+          "negative": 0.0,
+          "reject": 2.5641e-10
+        },
+        {
+          "blocks": 160,
+          "positive": 2.53722e-09,
+          "negative": 0.0,
+          "reject": 2.53722e-09
+        },
+        {
+          "blocks": 200,
+          "positive": 2.080452e-08,
+          "negative": 0.0,
+          "reject": 2.080452e-08
+        },
+        {
+          "blocks": 256,
+          "positive": 1.560562e-07,
+          "negative": 0.0,
+          "reject": 1.560562e-07
+        }
+      ]
+    }
+  ],
+  "formal_blocks_fixed": false,
+  "dispatch_enabled": false
+}
