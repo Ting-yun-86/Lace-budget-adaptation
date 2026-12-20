@@ -1,5 +1,15 @@
 # 工作日志
 
+## 2026-12-20　单步机制检查与单项消融登记
+
+- [逐轮核对](experiments/graded-evaluation-v1/cross-mechanisms.md)全部 64 条已封存轨迹的 2,560 次 M 与 E 选择。供给压力在 1,050 次适用决策中改变了 1,047 次购买集合。关闭替代项没有改变 GG 的任何一次购买。
+- [单项消融登记](experiments/graded-evaluation-v1/knockout-execution.md)固定两份原规则和三个机制开关。按有无换点启用 5 组，每组完整运行 16 项，最多 80 次求解。未启用的 GG 替代项不计为零效用差。禁止重新选型、解封正式测试或追加 API 请求。
+
+## 2026-12-19　冻结规则的拆分实验完成
+
+- 在 cd8bb12 独立运行并回放[四组对照](experiments/graded-evaluation-v1/cross-results.md)的 64 个任务。新增本地拟合 1,280 次，模拟成本 35,138，未决 0 次。
+- 固定规则的终点均差 GG − SS 为 +0.038050。只有一方成功的任务贡献 +0.039025，双方成功的任务贡献 −0.000975。原开发题上的重复未增加独立设计区组。
+
 ## 2026-12-19　冻结规则的拆分实验登记
 
 - 在[开发实验登记](experiments/graded-evaluation-v1/cross-execution.md)和[配置](../configs/graded/cross-v1.json)中固定 M、E 四种组合。沿用已交付的两份规则和价格，另设开发种子 4401 至 4408，预列全部终点和过程检查。

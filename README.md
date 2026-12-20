@@ -2,6 +2,8 @@
 
 异构昂贵约束多目标优化的 LLM 自动算法设计工作区。
 
+**2026-12-20 进度**　[冻结规则的 64 次对照](docs/experiments/graded-evaluation-v1/cross-results.md)和[逐轮机制检查](docs/experiments/graded-evaluation-v1/cross-mechanisms.md)已完成。在两道开发题的 16 组配对中，GPT 与结构变异原规则分别有 10 组、8 组找到可行点。现在已[登记 80 次本地消融](docs/experiments/graded-evaluation-v1/knockout-execution.md)，不增加 API 请求。
+
 当前按[分级评估实验计划 v1.1](docs/experiments/graded-evaluation-v1/README.md)推进。[Linux 工程验收](docs/m3a_report.md)通过 24 项，[机制先导](docs/experiments/graded-evaluation-v1/pilot-results.md)通过 32 项。[GPT 与结构变异的双臂演练](docs/experiments/graded-evaluation-v1/rehearsal-results.md)已完成 88 次求解和 6 次 GPT 提议。技术检查通过，正式样本为 0。下一步见[校准前的可行性检查](docs/experiments/graded-evaluation-v1/calibration-readiness.md)。
 
 运行 `python -m scripts.rehearsal_public` 与 `python -m scripts.rehearsal_diagnostics` 可离线复算[演练汇总](registry/graded/rehearsal-v1.1)中的选型、费用、配对差和换点计数。两道模拟测试题都曾参与开发，不能据此推断对未知题族的优势。

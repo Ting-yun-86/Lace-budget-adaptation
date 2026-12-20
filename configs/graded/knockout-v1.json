@@ -1,0 +1,99 @@
+{
+  "id": "KO-v1-20261220",
+  "role": "development",
+  "source_id": "FX-v1-20261219",
+  "arms": [
+    "SS",
+    "GG"
+  ],
+  "variants": [
+    "P0",
+    "J0",
+    "D0"
+  ],
+  "problems": [
+    "MW7",
+    "LIRCMOP1"
+  ],
+  "seeds": [
+    4401,
+    4402,
+    4403,
+    4404,
+    4405,
+    4406,
+    4407,
+    4408
+  ],
+  "costs": [
+    60,
+    150,
+    300,
+    450,
+    600
+  ],
+  "gate": "any_first_change_then_all_16",
+  "primary": "base_minus_disabled_at_C600",
+  "reference": [
+    2,
+    2
+  ],
+  "scale": 4,
+  "empty_U": 0,
+  "formal_sample": false,
+  "formal_test_released": false,
+  "independent_design_blocks": 0,
+  "reselection": false,
+  "local_cpu_only": true,
+  "max_parallel": 3,
+  "max_solves": 80,
+  "max_fits": 1600,
+  "max_F": 288000,
+  "max_M": 120000,
+  "max_E": 24000,
+  "max_C": 48000,
+  "generation_requests": 0,
+  "automatic_retries": 0,
+  "replacements": 0,
+  "groups": [
+    {
+      "arm": "SS",
+      "variant": "P0",
+      "changed_paths": 16,
+      "scheduled": 16
+    },
+    {
+      "arm": "SS",
+      "variant": "J0",
+      "changed_paths": 13,
+      "scheduled": 16
+    },
+    {
+      "arm": "SS",
+      "variant": "D0",
+      "changed_paths": 16,
+      "scheduled": 16
+    },
+    {
+      "arm": "GG",
+      "variant": "P0",
+      "changed_paths": 16,
+      "scheduled": 16
+    },
+    {
+      "arm": "GG",
+      "variant": "J0",
+      "changed_paths": 0,
+      "scheduled": 0
+    },
+    {
+      "arm": "GG",
+      "variant": "D0",
+      "changed_paths": 16,
+      "scheduled": 16
+    }
+  ],
+  "source_decision": "df5f99af27b274de2635110af973775ddcf078d7b029b919bb6f07e15110a124",
+  "mechanisms_sha256": "d0e206ea79c3e5e6b338b0bf5d462b6bbbdbe8ba081b87507dee5814ccede9cf",
+  "schedule_sha256": "4c9250489ce669a07b98425df8db073c01b3a0a55044d32dcb44a8bc28e45b2d"
+}
