@@ -2,6 +2,8 @@
 
 异构昂贵约束多目标优化的 LLM 自动算法设计工作区。
 
+**2026-12-20 登记**　[固定实付成本下的供给压力对照](docs/experiments/graded-evaluation-v1/equal-cost-execution.md)预列 96 次本地求解。在 12 个新开发种子上比较实付 150、300 和 320 时的可行超体积，主节点为 320。继续使用两套冻结规则，不发起模型请求。
+
 **2026-12-20 进度**　[80 次消融与同价复核](docs/experiments/graded-evaluation-v1/knockout-results.md)全部完成。按同一任务最后一个实付成本相同的节点，关闭供给压力后，GPT 与结构变异规则的平均效用分别提高 0.040240 和 0.012754。匹配节点随路径而变，两道题均已用于开发。正式样本仍为 0。
 
 参见[四组原规则对照](docs/experiments/graded-evaluation-v1/cross-results.md)和[换点回放](docs/experiments/graded-evaluation-v1/cross-mechanisms.md)。

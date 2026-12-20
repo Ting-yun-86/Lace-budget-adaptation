@@ -1,0 +1,81 @@
+{
+  "id": "EC-v1-20261220",
+  "role": "development",
+  "source_ko": "aa822a3230283da9a371c76a3315b276c5a9fa41",
+  "source_id": "KO-v1-20261220",
+  "source_ko_analysis": "3340abcb9477184e852bb82ca4c00a728f33711579d861ad9abdb2b97a619fe5",
+  "source_fx": "df5f99af27b274de2635110af973775ddcf078d7b029b919bb6f07e15110a124",
+  "description": "Prospective equal-cost pressure switch on two frozen policies and new development seeds",
+  "arms": [
+    "SS",
+    "GG"
+  ],
+  "pressure": [
+    true,
+    false
+  ],
+  "problems": [
+    "MW7",
+    "LIRCMOP1"
+  ],
+  "seeds": [
+    4501,
+    4502,
+    4503,
+    4504,
+    4505,
+    4506,
+    4507,
+    4508,
+    4509,
+    4510,
+    4511,
+    4512
+  ],
+  "rounds": 20,
+  "F_per_round": 179,
+  "M_cycle": [
+    75,
+    75,
+    70,
+    75,
+    75
+  ],
+  "pressure_nominal_batch": 74,
+  "E_release": 14,
+  "initial": 20,
+  "exact_costs": [
+    150,
+    300,
+    320
+  ],
+  "primary_cost": 320,
+  "primary": "U_on_minus_U_off_per_frozen_rule",
+  "secondary": [
+    "feasibility",
+    "early_costs",
+    "full_trajectory_cap_600",
+    "difference_of_pressure_effects"
+  ],
+  "reference": [
+    2,
+    2
+  ],
+  "scale": 4,
+  "empty_U": 0,
+  "formal_sample": false,
+  "formal_test_released": false,
+  "independent_design_blocks": 0,
+  "reselection": false,
+  "local_cpu_only": true,
+  "max_parallel": 3,
+  "max_solves": 96,
+  "max_fits": 1920,
+  "max_F": 345600,
+  "max_M": 144000,
+  "max_E": 28800,
+  "max_C": 57600,
+  "generation_requests": 0,
+  "automatic_retries": 0,
+  "replacements": 0
+}
