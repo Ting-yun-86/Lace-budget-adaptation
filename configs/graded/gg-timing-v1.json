@@ -1,0 +1,97 @@
+{
+  "id": "GT-v1-20261221",
+  "role": "development",
+  "source_ec": "edec331d0407f509d0d979d496babd3ceb856fa1",
+  "source_ec_analysis": "ae048e03bc437826624186f1d9be60834d47db3442dbd44129a16f58fc636ef4",
+  "rule": "GG",
+  "baseline": "off",
+  "modes": {
+    "off": [
+      false,
+      false
+    ],
+    "early": [
+      true,
+      false
+    ],
+    "late": [
+      false,
+      true
+    ],
+    "on": [
+      true,
+      true
+    ]
+  },
+  "switch": "before_M_if_paid_ticks_at_least_750",
+  "targets": [
+    150,
+    300,
+    320
+  ],
+  "primary": 320,
+  "low": 150,
+  "diagnostic": 300,
+  "terminal_cap": 600,
+  "problems": [
+    "MW7",
+    "LIRCMOP1"
+  ],
+  "original": [
+    4501,
+    4502,
+    4503,
+    4504,
+    4505,
+    4506,
+    4507,
+    4508,
+    4509,
+    4510,
+    4511,
+    4512
+  ],
+  "replication": [
+    4601,
+    4602,
+    4603,
+    4604,
+    4605,
+    4606,
+    4607,
+    4608,
+    4609,
+    4610,
+    4611,
+    4612
+  ],
+  "reuse_original": [
+    "off",
+    "on"
+  ],
+  "effects": [
+    "on-off",
+    "early-off",
+    "on-early",
+    "late-off",
+    "on-late",
+    "interaction"
+  ],
+  "change": "(early-off at 320 minus on-off at 150) plus on-early at 320",
+  "independent_design_blocks": 0,
+  "formal_sample": false,
+  "formal_test_released": false,
+  "reselection": false,
+  "generation_requests": 0,
+  "automatic_retries": 0,
+  "replacements": 0,
+  "local_cpu_only": true,
+  "max_parallel": 3,
+  "reused_solves": 48,
+  "max_solves": 144,
+  "max_fits": 2880,
+  "max_F": 518400,
+  "max_M": 216000,
+  "max_E": 43200,
+  "max_C": 86400
+}
