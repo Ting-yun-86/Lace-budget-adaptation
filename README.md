@@ -2,6 +2,8 @@
 
 异构昂贵约束多目标优化的 LLM 自动算法设计工作区。
 
+**2026-12-21 复核（UTC）**　[GG 压力切换与新种子结果](docs/experiments/graded-evaluation-v1/gg-timing-results.md)已核验 192 条轨迹、576 个实付节点。新种子的开减关均差从 150 的 +0.011050 变到 320 的 −0.015376。保留全关作为 320 候选基线和全开低预算对照。
+
 **2026-12-21 登记**　[GG 压力切换实验](docs/experiments/graded-evaluation-v1/gg-timing-execution.md)以全关为实付 320 的候选基线，保留 150 低预算对照。复用 48 条已封存轨迹，新增 144 次开发求解，分开检验前期选择的延续影响和后期继续施压的作用。
 
 **2026-12-21 复核（UTC）**　[固定实付成本实验](docs/experiments/graded-evaluation-v1/equal-cost-results.md)完成 96 次求解和 288 个支付节点的独立回放。实付 320 时，关闭供给压力使 SS、GG 平均效用分别提高 0.031786、0.013149。GG 在 150 时方向相反。结论限于两道开发题和两套冻结规则。
